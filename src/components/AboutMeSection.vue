@@ -40,18 +40,17 @@
       </vue-marquee-slider>
     </v-row>
 
-    <v-row class="pa-10">
-      <v-col cols="12">
-        <h1 class="text-2-subtitle" data-aos="zoom-in">
-          {{ $t("achievementsWork") }}
-        </h1>
-      </v-col>
-      <v-cols cols="12" v-for="(item, index) in achievements" :key="index" data-aos="flip-up">
-        <v-alert :icon="item.icon" prominent text type="info">
-          <strong> {{ item.title }} : </strong> {{ item.text }}
-        </v-alert>
-      </v-cols>
-    </v-row>
+    <section class="achv" :style="themeVars">
+      <h2 class="text-2-subtitle achv-head">{{ $t("achievementsWork") }}</h2>
+      <ul class="achv-grid">
+        <li v-for="(item, index) in achievements" :key="index" class="achv-item">
+          <span class="achv-ic"><v-icon>{{ item.icon }}</v-icon></span>
+          <p class="achv-value">{{ item.value }}</p>
+          <p class="achv-title">{{ item.title }}</p>
+          <p class="achv-text">{{ item.text }}</p>
+        </li>
+      </ul>
+    </section>
 
     <experience-section></experience-section>
   </div>
@@ -60,6 +59,7 @@
 <script>
 import "../style/GeneralStyle.css";
 import ExperienceSection from "./ExperienceSection.vue";
+import caseTheme from "@/data/caseTheme";
 
 export default {
   name: "HomeView",
@@ -90,19 +90,27 @@ export default {
   computed: {
     achievements() {
       return [
-        { title: this.$t("achievementsWork1Title"), text: this.$t("achievementsWork1Des"), icon: "mdi-puzzle" },
-        { title: this.$t("achievementsWork2Title"), text: this.$t("achievementsWork2Des"), icon: "mdi-file-document-alert-outline" },
-        { title: this.$t("achievementsWork3Title"), text: this.$t("achievementsWork3Des"), icon: "mdi-monitor-dashboard" },
-        { title: this.$t("achievementsWork4Title"), text: this.$t("achievementsWork4Des"), icon: "mdi-lightning-bolt" },
-      ];
+        { icon: "mdi-phone-minus-outline" },
+        { icon: "mdi-trophy-outline" },
+        { icon: "mdi-star-four-points-outline" },
+        { icon: "mdi-rocket-launch-outline" },
+      ].map((a, i) => ({
+        ...a,
+        value: this.$t(`achievementsWork${i + 1}Value`),
+        title: this.$t(`achievementsWork${i + 1}Title`),
+        text: this.$t(`achievementsWork${i + 1}Des`),
+      }));
+    },
+    themeVars() {
+      return caseTheme(this.$vuetify.theme.dark);
     },
   },
 
   methods: {
     downloadCV() {
       const link = document.createElement("a");
-      link.href = "/files/FernandoRodriguezRuelas_CV.pdf"; // Directly reference it from public folder
-      link.download = "FernandoRodriguezRuelas_CV.pdf";
+      link.href = `${process.env.BASE_URL}files/Fernando_Rodriguez_CV_UX_Designer_en.pdf`; // Directly reference it from public folder
+      link.download = "Fernando_Rodriguez_CV_UX_Designer_en.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -128,6 +136,69 @@ export default {
 .text-responsive {
     text-align: start !important;
   }
+
+/* Logros */
+.achv {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 72px clamp(16px, 4vw, 56px) 40px;
+}
+.achv-head {
+  margin-bottom: 32px;
+}
+.achv-grid {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+/* Subgrid: los títulos quedan alineados aunque una cifra ocupe dos líneas */
+.achv-item {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: 28px 26px;
+  border-radius: 24px;
+  background: var(--case-soft);
+  color: var(--case-ink);
+}
+.achv-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--case-blue-tint);
+  margin-bottom: 22px;
+}
+.achv-ic .v-icon {
+  color: var(--case-blue) !important;
+}
+.achv-value {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 2.8vw, 44px);
+  line-height: 1;
+  color: var(--case-blue);
+  margin-bottom: 10px !important;
+  align-self: end;
+}
+.achv-title {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 6px !important;
+}
+.achv-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--case-muted);
+  margin: 0 !important;
+}
 
 @media (max-width: 959px) {
   .text-responsive {

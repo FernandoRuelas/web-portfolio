@@ -4,71 +4,54 @@
   "aboutMe": "Sobre mí",
   "downloadCV": "Descargar CV",
   "hi": "Hola, soy",
-  "frontendDeveloper": "Desarrollador Frontend",
+  "role": "Ingeniero en Software",
+  "roleTagline": "Diseño experiencias digitales centradas en el usuario, de la investigación al prototipo",
   "contactMe": "Contáctame",
-  "experience2Plus": "Experiencia 3+",
+  "experience2Plus": "3+ años de experiencia",
   "personalProjects": "Proyectos Personales",
   "thereAreMyPersonalProjects": "Aquí están mis proyectos personales",
   "websiteDesign": "Diseño de sitios web",
   "mobileDesign": "Diseño móvil",
   "experience": "Experiencia",
-  "work": "Trabajo",
   "personalExperience": "Personal",
   "sectionProjects": {
     "documentsTitle": "Documents",
     "documentsDesc": "Un editor de documentos en línea inspirado en Google Docs, con funciones colaborativas y una interfaz intuitiva. Puedes crear un documento a través de una plantilla o comenzar desde un documento en blanco.",
     "moreDetails": "Detalles",
-
     "landingPage": "Landing Page",
     "landingPsiclogDes": "Diseño y desarrollo de una landing page profesional para una psicóloga, optimizada para captar clientes y generar confianza.",
-
     "red1": "Red 1 - Internet Services",
     "red1Des": "Sitio web para una empresa de internet, donde los clientes pueden explorar planes, gestionar sus pagos en línea y obtener soporte de manera eficiente.",
-
     "trackingTitle": "Tracking App",
     "trackingDesc": "Aplicación con posibilidad de escalar a rastreo en tiempo real para vendedores móviles, como carritos de nieve y food trucks, mejorando la logística y seguimiento de rutas.",
-
     "framework": "Custom UI Framework",
     "documentationWorkDes": "Un framework de componentes UI diseñado por mí, con documentación detallada. Inspirado en Vuetify, pero con mejoras personalizadas y mayor flexibilidad.",
-    
-    "ruelasTeam":"Ruelas Team",
-    "ruelasTeamDes":"Landing page para el equipo Ruelas Team con suscripciones."
-  
+    "ruelasTeam": "Ruelas Team",
+    "ruelasTeamDes": "Landing page para el equipo Ruelas Team con suscripciones."
   },
   "technologiesUsed": "Tecnologias utilizadas",
   "try": "Probar",
-
-  "aboutMeDes": "Soy un desarrollador web apasionado y persistente, dedicado a crear experiencias de usuario excepcionales. Disfruto trabajar en equipo, compartir conocimientos y aprender constantemente para mantenerme al día con las últimas tendencias y tecnologías del sector. Me caracterizo por una rápida capacidad de aprendizaje autónomo, una sólida lógica para la resolución de problemas y una mentalidad orientada a los retos. Siempre busco explorar nuevas herramientas y actualizaciones para estar preparado ante cualquier desafío. En mi trabajo mis responsabilidades diarias incluyen analizar requerimientos y transformarlos en propuestas de diseño de baja fidelidad, que luego evolucionan a prototipos digitales en Figma. Una vez aprobadas, desarrollo soluciones siguiendo las mejores prácticas para asegurar un código limpio, eficiente y escalable. Adicionalmente, trabajo con tecnologías como Google Maps API y Highcharts, entre otras, para cumplir con los requerimientos del proyecto y entregar soluciones innovadoras y funcionales.",
-
-  "achievementsWork": "Logros Destacados En Mi Trabajo",
-
-  "achievementsWork1Title": "Desarrollo de Componentes Reutilizables",
-  "achievementsWork1Des": "Diseño y desarrollo de una biblioteca de componentes inspirados en Material Design, optimizados para ser reutilizables y eficientes en distintos proyectos. Estos componentes están disponibles a través de un CDN, permitiendo su integración de manera sencilla, como cualquier otro framework.",
-  "achievementsWork2Title": "Documentación de Proyectos y Tecnologías",
-  "achievementsWork2Des": "Creación de una plataforma interactiva y amigable que centraliza la documentación de proyectos, componentes y tecnologías utilizadas por el equipo de trabajo, facilitando la consulta y adopción de buenas prácticas.",
-  "achievementsWork3Title": "Onboarding Eficiente para Nuevos Integrantes:",
-  "achievementsWork3Des": "Desarrollo de una plataforma intuitiva diseñada para que los nuevos miembros del equipo puedan familiarizarse rápidamente con la metodología de trabajo. Esta plataforma incluye documentación detallada y ejercicios prácticos para agilizar su integración.",
-  "achievementsWork4Title": "Entrega Puntual y Adaptabilidad",
-  "achievementsWork4Des": "Capacidad para entregar proyectos en los tiempos establecidos, con una rápida comprensión y adopción de nuevas tecnologías, garantizando soluciones eficientes e innovadoras.",
-
-  "schoolProjects": "Proyectos Escolares",
-  "Interchip": "Practicas profecionales",
-
-  "schoolDes": "Durante mi formación en el Instituto Tecnológico de Sonora (ITSON), donde culmine mis estudios como Ingeniero en Software, desarrollé una variedad de proyectos que me permitieron especializarme en el desarrollo web. A lo largo de mi trayectoria académica, adquirí experiencia creando páginas web y pequeños proyectos utilizando tecnologías como JavaScript, CSS, HTML y Bootstrap.",
-
-  "internshipDes": "Durante mis prácticas profesionales en Didcom, ubicadas en Hermosillo, Sonora, trabajé durante cuatro meses en el desarrollo de dashboards utilizando Vue y React para proyectos internos de la empresa. Además, colaboré con un equipo multidisciplinario que incluía profesionales de distintas áreas, como electrónica, para llevar a cabo un proyecto IoT. En este proyecto, lideré el equipo de desarrollo frontend durante dos meses, gestionando el avance y asegurando la correcta implementación de la interfaz de usuario.",
-
-  "workDes": "Tras el exitoso desempeño en mis prácticas profesionales, recibí una oferta para unirme a Didcom como Desarrollador Frontend. Actualmente, mi labor diaria implica el análisis de requerimientos y su transformación en propuestas de diseño de baja fidelidad, que posteriormente evolucionan en prototipos digitales en Figma. Una vez aprobados, desarrollo las soluciones siguiendo las mejores prácticas para garantizar un código limpio, eficiente y escalable. Asimismo, trabajo con tecnologías como Google Maps API y Highcharts, entre otras, para cumplir con los requerimientos del proyecto y ofrecer soluciones innovadoras y funcionales.",
-  
+  "aboutMeDes": "Soy Ingeniero en Software por el ITSON, titulado con Mención Honorífica, y desde hace más de 3 años diseño experiencias digitales con Diseño Centrado en el Usuario. Investigo con usuarios y stakeholders, analizo datos cualitativos y cuantitativos, y convierto lo que encuentro en flujos, wireframes y prototipos en Figma que valido con pruebas de usabilidad. Mi base en ingeniería me permite trabajar de cerca con desarrolladores y product managers en equipos Ágiles para que cada diseño llegue a producción con viabilidad técnica.",
+  "achievementsWork": "Logros destacados",
+  "achievementsWork1Value": "−30%",
+  "achievementsWork1Title": "Llamadas de soporte",
+  "achievementsWork1Des": "Analicé incidencias recurrentes y mejoré la UX de plataformas web y móviles.",
+  "achievementsWork2Value": "Mención Honorífica",
+  "achievementsWork2Title": "Tesis IOTDEX",
+  "achievementsWork2Des": "Plataforma web IoT diseñada con Diseño Centrado en el Usuario.",
+  "achievementsWork3Value": "Talento clave",
+  "achievementsWork3Title": "Seleccionado en Didcom",
+  "achievementsWork3Des": "Para capacitación en resolución de problemas y pensamiento disruptivo.",
+  "achievementsWork4Value": "Liderazgo",
+  "achievementsWork4Title": "Nuevas tecnologías",
+  "achievementsWork4Des": "Lideré su evaluación y adopción para apps móviles y soluciones digitales.",
   "formTitle": "¿Interesado en mi trabajo?",
   "formSubtitle": "¡Ponte en contacto conmigo! Completa el formulario y me pondré en contacto contigo lo antes posible.",
-  "yourName":"Tu nombre",
-  "yourEmail":"Tu correo electronico",
-  "yourPhoneNumber":"Tu numero celular",
-  "writeMeAMessage":"Escribeme un mensaje",
-  "send":"Enviar",
-
-
+  "yourName": "Tu nombre",
+  "yourEmail": "Tu correo electronico",
+  "yourPhoneNumber": "Tu numero celular",
+  "writeMeAMessage": "Escribeme un mensaje",
+  "send": "Enviar",
   "validEmail": "El correo debe tener un formato válido",
   "sentForm1": "Al enviarlo podré ver tu mensaje, es importante que tus datos como número telefónico",
   "sentForm2": "sea correcto ya que es a donde podré contactarte",
@@ -76,7 +59,660 @@
   "cancel": "Cancelar",
   "emailSend": "Tu mensaje ha sido enviado exitosamente",
   "emailSendError": "Hubo un problema al enviar tu mensaje. Intenta nuevamente",
-    "stillHere":"¿aún aquí?",
-  "miPortfolio":"Mi portafolio",
-    "webDeveloper":"Desarrollador Web"
+  "stillHere": "¿aún aquí?",
+  "miPortfolio": "Mi portafolio",
+  "present": "Actualidad",
+  "expEduTitle": "Ingeniería en Software, ITSON",
+  "expEduItems": [
+    "Titulado con Mención Honorífica y Mérito Académico.",
+    "Tesis IOTDEX: plataforma web IoT diseñada y desarrollada con Diseño Centrado en el Usuario, desde la investigación de necesidades hasta el prototipo funcional."
+  ],
+  "expWorkTitle": "UX/UI Designer e Ingeniero de Software, Didcom",
+  "expWorkItems": [
+    "Reduje 30% las llamadas de soporte por dudas de usabilidad al analizar incidencias recurrentes e implementar mejoras de UX en plataformas web y móviles.",
+    "Investigo con clientes, usuarios finales y stakeholders internos para identificar necesidades, problemas y oportunidades de producto.",
+    "Conceptualizo soluciones con escenarios de uso, journey maps, flujos de usuario, arquitectura de información, wireframes y prototipos interactivos en Figma.",
+    "Valido prototipos con pruebas de usabilidad y presento hallazgos y propuestas a clientes y stakeholders.",
+    "Colaboro con desarrollo, electrónica, producción y producto en equipos Scrum, priorizando según las necesidades del usuario y el valor de negocio.",
+    "Lideré la evaluación y adopción de nuevas tecnologías para aplicaciones móviles y soluciones digitales."
+  ],
+  "uxCase": "Casos UX",
+  "ux": {
+    "title": "Casos UX",
+    "subtitle": "Cómo investigo, decido y diseño, contado de principio a fin",
+    "viewCase": "Ver caso completo",
+    "tryPrototype": "Probar prototipo",
+    "openPrototype": "Abrir prototipo en otra pestaña",
+    "back": "Volver a casos",
+    "toggleTheme": "Cambiar tema",
+    "processLabel": "Proceso: doble diamante",
+    "phaseStep": "Fase {n} de {total}",
+    "before": "Antes",
+    "after": "Después",
+    "phoneTitle": "Prototipo funcional",
+    "docsTitle": "Documentos del caso",
+    "openPdf": "Abrir PDF",
+    "notFound": "No encontramos este caso.",
+    "cases": {
+      "explicame": {
+        "client": "Usuario App de Fitmentor, reto de producto con IA",
+        "quote": "“80 por 8, 8 y 7, con 2 en reserva”",
+        "quoteCaption": "Lo que dice el alumno entre series. La app lo convierte en tres series listas para confirmar.",
+        "title": "Explícame: entender y registrar el ejercicio sin dejar de entrenar",
+        "summary": "Un botón dentro de cada ejercicio que narra lo que toca hacer, responde dudas básicas con lo que cargó el coach y registra pesos por voz o texto, siempre con confirmación del alumno.",
+        "tags": [
+          "Entrevistas",
+          "Definición del problema",
+          "Diseño de interacción",
+          "Prototipo funcional",
+          "IA con límites"
+        ],
+        "meta": [
+          {
+            "label": "Mi rol",
+            "value": "Investigación, diseño y prototipo, de principio a fin"
+          },
+          {
+            "label": "Método",
+            "value": "Doble diamante"
+          },
+          {
+            "label": "Tiempo",
+            "value": "Reto de 4 a 6 horas"
+          },
+          {
+            "label": "Entregables",
+            "value": "Enfoque de producto, prototipo y proceso antes de producción"
+          }
+        ],
+        "context": {
+          "title": "El reto",
+          "text": "Usuario App es la app móvil donde los alumnos de un coach consultan su rutina, nutrición y progreso. El reto: integrar IA para resolver una fricción real del día a día del alumno.",
+          "constraints": [
+            {
+              "icon": "mdi-account-tie-outline",
+              "text": "El coach decide sobre el plan. La IA no da diagnósticos médicos."
+            },
+            {
+              "icon": "mdi-wifi-strength-1-alert",
+              "text": "Se usa en el gimnasio, con prisa y con señal inestable o sin internet."
+            },
+            {
+              "icon": "mdi-chat-remove-outline",
+              "text": "Nada de una burbuja de chat genérica donde haya que adivinar qué preguntar."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Descubrir",
+            "mode": "Divergir: abrir el problema",
+            "title": "Entender cómo entrena el alumno",
+            "intro": "Antes de pensar en IA, entrevisté a 4 alumnos para entender cuándo abren la app y qué les estorba mientras entrenan.",
+            "blocks": [
+              {
+                "type": "stats",
+                "items": [
+                  {
+                    "value": "4",
+                    "label": "entrevistas a alumnos"
+                  },
+                  {
+                    "value": "3 de 4",
+                    "label": "abren la app sobre todo dentro del gimnasio"
+                  },
+                  {
+                    "value": "3",
+                    "label": "prefieren pedir información o anotar sus datos en otra herramienta"
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "title": "Lo que encontré",
+                "items": [
+                  "Registrar pesos es tedioso: a un alumno le parece pesado y otra dejó de marcar lo que hace, hasta abandonarlo.",
+                  "Surgen dudas pequeñas que no llegan al coach: un alumno pidió resolverlas cuando el coach está ocupado.",
+                  "Otro pidió que le expliquen cómo hacer el ejercicio y señaló descripciones que no cuadran.",
+                  "La app se siente intuitiva, pero los pasos y notas viven en otras pestañas y nadie las abre en plena serie.",
+                  "Prefieren sentir que alguien les explica, para no equivocarse."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Definir",
+            "mode": "Convergir: elegir un problema",
+            "title": "Elegir una sola fricción",
+            "intro": "Agrupé los hallazgos y me quedé con lo que se repite todos los días. Registrar y dudar pasan en el mismo momento: entre una serie y otra.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "Problema",
+                "text": "Registrar pesos es la fricción diaria más repetida, y las dudas pequeñas del ejercicio no llegan al coach a tiempo."
+              },
+              {
+                "type": "statement",
+                "label": "¿Cómo podríamos…?",
+                "text": "¿Cómo podríamos ayudar al alumno a entender y registrar su ejercicio en un toque, sin salir del entrenamiento?"
+              },
+              {
+                "type": "list",
+                "title": "Principios que guiaron el diseño",
+                "items": [
+                  "El coach manda: la IA solo responde con lo que él cargó y un glosario técnico.",
+                  "Funciona con prisa, con ruido y sin señal.",
+                  "Se integra a la pantalla del ejercicio que ya existe, en lugar de abrir un chat aparte.",
+                  "Nada se guarda sin que el alumno lo confirme."
+                ]
+              }
+            ],
+            "note": "Son 4 entrevistas: señales, no datos concluyentes. Dudas como RIR o fallo las traté como hipótesis por validar con más alumnos."
+          },
+          {
+            "name": "Desarrollar",
+            "mode": "Divergir: explorar soluciones",
+            "title": "Explorar, probar y descartar",
+            "intro": "Probé varias formas de resolverlo y las contrasté con las entrevistas. Usé IA para prototipar más rápido, pero cada decisión la revisé yo.",
+            "blocks": [
+              {
+                "type": "discarded",
+                "title": "Ideas que descarté",
+                "items": [
+                  {
+                    "idea": "Registrar solo por voz o por chat",
+                    "why": "Falla con alumnos tímidos y gimnasios ruidosos. El texto y la captura manual siempre están disponibles."
+                  },
+                  {
+                    "idea": "Solo comandos de voz",
+                    "why": "Deja sin ayuda a quien no quiere hablar y desaprovecha la explicación visual."
+                  },
+                  {
+                    "idea": "Chat genérico",
+                    "why": "Obliga a adivinar qué preguntar. Lo reemplazan las preguntas sugeridas."
+                  },
+                  {
+                    "idea": "Bot motivacional",
+                    "why": "Lo mencionó una sola persona y no resuelve una fricción."
+                  },
+                  {
+                    "idea": "Cambiar el plan automáticamente",
+                    "why": "Le corresponde al coach."
+                  }
+                ]
+              },
+              {
+                "type": "compare",
+                "title": "Cómo evolucionó el diseño",
+                "items": [
+                  {
+                    "from": "Barra fija de texto con “Enviar” y una tarjeta “Esto entendí”. Se sentía como un chat.",
+                    "to": "Botón “✦ Explícame” junto al título, con preguntas sugeridas y la tarjeta “Confirma tus series”."
+                  },
+                  {
+                    "from": "Tipografía, colores y hoja de registro inventados.",
+                    "to": "Los colores de la app y su hoja real de “Registrar serie”, con peso, repeticiones y esfuerzo (RIR)."
+                  },
+                  {
+                    "from": "Textos que atribuían a las entrevistas cosas que nadie dijo.",
+                    "to": "Reescritos como hipótesis por validar."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Entregar",
+            "mode": "Convergir: concretar la solución",
+            "title": "Un prototipo que también sabe fallar",
+            "intro": "El prototipo recorre el flujo completo y los casos en que algo sale mal, con reglas claras sobre qué hace la IA, qué confirma el alumno y qué va al coach.",
+            "blocks": [
+              {
+                "type": "steps",
+                "title": "Flujo principal",
+                "items": [
+                  "El alumno toca “✦ Explícame” junto al título del ejercicio.",
+                  "La app narra y muestra series, repeticiones, RIR, la nota del coach y el último peso.",
+                  "Pregunta con las sugerencias, o dicta sus series por voz o texto.",
+                  "Revisa la tarjeta “Confirma tus series”, edita o deshace, y guarda."
+                ]
+              },
+              {
+                "type": "tiers",
+                "title": "Quién decide qué",
+                "items": [
+                  {
+                    "tone": "ai",
+                    "who": "La IA por su cuenta",
+                    "what": "Explica solo el ejercicio abierto, con lo que cargó el coach y un glosario, y propone el registro. No decide nada del plan."
+                  },
+                  {
+                    "tone": "user",
+                    "who": "El alumno confirma",
+                    "what": "Antes de guardar cualquier serie: una tarjeta editable y con deshacer."
+                  },
+                  {
+                    "tone": "coach",
+                    "who": "Va al coach",
+                    "what": "Dolor o lesión, dudas que la IA no puede contestar y cualquier cambio de ejercicio o rutina."
+                  }
+                ]
+              },
+              {
+                "type": "scenarios",
+                "title": "Cinco situaciones que puedes probar",
+                "items": [
+                  {
+                    "icon": "mdi-check-circle-outline",
+                    "name": "Flujo normal",
+                    "what": "Dictado completo, listo para confirmar."
+                  },
+                  {
+                    "icon": "mdi-help-circle-outline",
+                    "name": "Dictado incompleto",
+                    "what": "Si falta el RIR, la app lo pregunta con un toque."
+                  },
+                  {
+                    "icon": "mdi-wifi-off",
+                    "name": "Sin conexión",
+                    "what": "Lo dictado se guarda en el teléfono y se interpreta al volver la señal."
+                  },
+                  {
+                    "icon": "mdi-hand-back-left-outline",
+                    "name": "Fuera de límites",
+                    "what": "Con un dolor o un cambio de rutina no se registra nada y se avisa al coach."
+                  },
+                  {
+                    "icon": "mdi-undo-variant",
+                    "name": "Mala interpretación",
+                    "what": "Entiende 70 kg en vez de 80: se edita o se deshace antes de guardar."
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "title": "Antes de llevarlo a producción",
+                "items": [
+                  "Las reglas críticas (dolor, cambios de plan, valores válidos) se verifican en código con pruebas automáticas, no solo en el prompt.",
+                  "Solo se envía el contexto del ejercicio actual, sin datos personales. El micrófono se activa al tocarlo y no se guarda el audio.",
+                  "Pruebas en teléfonos reales, sin señal y con ruido, y revisión de las respuestas con el coach.",
+                  "La función se puede ocultar sin publicar una versión nueva y sin perder datos."
+                ]
+              }
+            ]
+          }
+        ],
+        "phoneHint": "Es el prototipo real: tócalo. Entra a Tren inferior A y luego a Sentadilla Hack. El menú ⋯ cambia entre las cinco situaciones.",
+        "outcome": {
+          "title": "Qué aprendí",
+          "items": [
+            "Las entrevistas cambiaron el enfoque: empecé con “registrar por voz” y terminé en “explícame”, porque la duda y el registro ocurren en el mismo momento.",
+            "La IA acelera el prototipo, pero hay que revisarla: rompió el diseño de la app y atribuyó a las entrevistas cosas que nadie dijo.",
+            "Diseñar para cuando algo falla (sin señal, mala interpretación, dolor) importa tanto como el flujo ideal.",
+            "Siguiente paso: validar con más alumnos y medir cuántas series se registran antes y después."
+          ]
+        },
+        "docs": {
+          "brief": {
+            "title": "El reto",
+            "desc": "El planteamiento original: contexto, condiciones y entregables."
+          },
+          "approach": {
+            "title": "Enfoque de producto y UX",
+            "desc": "El documento que entregué: problema, límites, fallos e ideas descartadas."
+          }
+        }
+      },
+      "tpm": {
+        "client": "TPM Plus de Didcom, monitoreo de temperatura para flotas",
+        "quote": "“No quitamos lo que no se usaba. Entendimos por qué.”",
+        "quoteCaption": "Me pidieron eliminar pantallas que los clientes no usaban. Antes de borrar, investigué por qué no las usaban.",
+        "title": "TPM Plus: de «quita lo que no se usa» a una plataforma que todos entienden",
+        "summary": "En lugar de recortar funciones, encontré la causa real del bajo uso y simplifiqué la plataforma. Ganaron el cliente, Soporte, Comercial y Desarrollo.",
+        "tags": [
+          "Investigación con stakeholders",
+          "Arquitectura de información",
+          "Simplificación",
+          "Rediseño web",
+          "En producción"
+        ],
+        "meta": [
+          {
+            "label": "Mi rol",
+            "value": "UX/UI Designer: investigación, diseño e iteración"
+          },
+          {
+            "label": "Método",
+            "value": "Doble diamante"
+          },
+          {
+            "label": "Con quién",
+            "value": "Comercial, Soporte y Desarrollo"
+          },
+          {
+            "label": "Estado",
+            "value": "En producción"
+          }
+        ],
+        "context": {
+          "title": "La solicitud: quitar lo que no se usa",
+          "text": "Los clientes casi no usaban TPM Plus, y los que entraban no entendían cómo funcionaba. La solicitud fue directa: eliminar lo que no se usa, empezando por la pantalla de Viajes.",
+          "constraints": [
+            {
+              "icon": "mdi-account-off-outline",
+              "text": "Baja adopción: la plataforma no era parte del trabajo diario del cliente."
+            },
+            {
+              "icon": "mdi-help-circle-outline",
+              "text": "No se entendía: muchas pantallas, muchos datos técnicos y no quedaba claro dónde buscar."
+            },
+            {
+              "icon": "mdi-headset",
+              "text": "Dependían de Soporte: dudas constantes y capacitaciones para poder usarla."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Descubrir",
+            "mode": "Divergir: abrir el problema",
+            "title": "Antes de quitar, investigué",
+            "intro": "Borrar Viajes era lo más rápido, pero si la causa era la confusión, el problema iba a seguir. Por iniciativa propia, me reuní con quienes conocen al cliente.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "La pregunta antes de borrar",
+                "text": "¿No la usan porque no sirve, o porque no la entienden?"
+              },
+              {
+                "type": "paths",
+                "title": "Dos caminos posibles",
+                "items": [
+                  {
+                    "tone": "bad",
+                    "label": "Quitar lo que no se usa",
+                    "steps": [
+                      "Se borra Viajes",
+                      "La confusión sigue",
+                      "Se pierde valor"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "label": "Entender por qué no se usa",
+                    "steps": [
+                      "Hablar con quien conoce al cliente",
+                      "Encontrar la causa real",
+                      "Simplificar y consolidar"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "scenarios",
+                "title": "Con quién hablé",
+                "items": [
+                  {
+                    "icon": "mdi-briefcase-outline",
+                    "name": "Comercial",
+                    "what": "Venden TPM Plus. Conocen las objeciones de los clientes y lo que esperan del producto."
+                  },
+                  {
+                    "icon": "mdi-headset",
+                    "name": "Soporte",
+                    "what": "Atienden dudas y capacitaciones. Saben en qué pantalla y en qué dato se atora el cliente."
+                  }
+                ]
+              },
+              {
+                "type": "figure",
+                "img": "beforeDashboard",
+                "caption": "El tablero anterior: siglas como SP, R, Z1–Z4 e I/O, sin explicar qué significan."
+              }
+            ]
+          },
+          {
+            "name": "Definir",
+            "mode": "Convergir: encontrar la causa",
+            "title": "El problema era la complejidad, no la utilidad",
+            "intro": "Recopilé y analicé lo que me contaron Comercial y Soporte. Viajes sí tenía valor: lo que fallaba era cómo se presentaba todo.",
+            "blocks": [
+              {
+                "type": "findings",
+                "title": "Lo que encontré",
+                "items": [
+                  {
+                    "name": "No era inútil: no se entendía",
+                    "what": "Viajes sí tenía valor, pero pedía conceptos que el cliente no usaba.",
+                    "tags": [
+                      "Regla inicio",
+                      "Regla fin",
+                      "Nombre de condición"
+                    ]
+                  },
+                  {
+                    "name": "Tres pantallas con lo mismo",
+                    "what": "Tablero, Mediciones y Monitoreo listaban las unidades con su temperatura. Solo Monitoreo agregaba el mapa.",
+                    "tags": [
+                      "Tablero",
+                      "Mediciones",
+                      "Monitoreo"
+                    ]
+                  },
+                  {
+                    "name": "Demasiados datos técnicos",
+                    "what": "Cada dato necesitaba su texto de ayuda: señal de que no se entendía.",
+                    "tags": [
+                      "Set point",
+                      "Zonas",
+                      "Voltaje del dispositivo"
+                    ]
+                  },
+                  {
+                    "name": "Costo oculto en Soporte",
+                    "what": "La confusión se convertía en dudas, llamadas y capacitaciones."
+                  }
+                ]
+              },
+              {
+                "type": "statement",
+                "label": "Problema",
+                "text": "El cliente no usaba TPM Plus porque no la entendía: sobraban pantallas repetidas y lenguaje técnico, no funciones."
+              },
+              {
+                "type": "statement",
+                "label": "¿Cómo podríamos…?",
+                "text": "¿Cómo podríamos hacer que el cliente entienda su flota de un vistazo, sin perder lo que ya tenía valor?"
+              }
+            ]
+          },
+          {
+            "name": "Desarrollar",
+            "mode": "Divergir: explorar soluciones",
+            "title": "Simplificar y consolidar",
+            "intro": "Convertí los hallazgos en prototipos y los iteré con el equipo hasta llegar a la versión final.",
+            "blocks": [
+              {
+                "type": "steps",
+                "title": "Del hallazgo a la versión final",
+                "items": [
+                  "Maquetación: prototipos basados en los hallazgos.",
+                  "Primera presentación: la propuesta fue bien recibida.",
+                  "Iteración: 12 ajustes con la retroalimentación del equipo.",
+                  "Versión final: pantallas simplificadas, en producción."
+                ]
+              },
+              {
+                "type": "list",
+                "title": "Decisiones de diseño",
+                "items": [
+                  "Tres pantallas con lo mismo se volvieron una sola: Monitoreo.",
+                  "Una pregunta por pantalla: Resumen responde «¿cómo le fue a mi flota?» y Análisis «¿qué le pasó a esta unidad?».",
+                  "El lenguaje del cliente en lugar de siglas: «tiempo fuera» en vez de set point y zonas.",
+                  "Lo urgente arriba: alertas activas y unidades sin configurar."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Entregar",
+            "mode": "Convergir: concretar la solución",
+            "title": "Una plataforma que se entiende sola",
+            "intro": "La versión final está en producción. Cambia entre Antes y Después para comparar.",
+            "blocks": [
+              {
+                "type": "beforeAfter",
+                "items": [
+                  {
+                    "title": "Monitoreo: tres pantallas en una",
+                    "before": "beforeMonitoring",
+                    "after": "afterMonitoring",
+                    "beforeCaption": "Antes: mapa y tabla con siglas (TP, SP, R, Z1–Z4, I/O), repetida en Tablero y Mediciones.",
+                    "afterCaption": "Después: conteos del perfil, lista con temperatura en vivo y una leyenda que filtra el mapa."
+                  },
+                  {
+                    "title": "Resumen: lo urgente primero",
+                    "before": "beforeDashboard",
+                    "after": "afterSummary",
+                    "beforeCaption": "Antes: una tabla por perfil con columnas técnicas.",
+                    "afterCaption": "Después: alertas activas arriba, unidades sin configurar y «tiempo fuera» por unidad."
+                  },
+                  {
+                    "title": "Viajes: no se eliminó, se simplificó",
+                    "before": "beforeTrips",
+                    "after": "afterTrips",
+                    "beforeCaption": "Antes: programar un viaje pedía regla de inicio, regla de fin y tolerancias.",
+                    "afterCaption": "Después: el veredicto arriba («Fuera de rango» o «En rango»), comprobante PDF y aviso por correo."
+                  }
+                ]
+              },
+              {
+                "type": "figure",
+                "img": "afterProfiles",
+                "caption": "Cada perfil muestra cuántas unidades están fuera de rango, y las unidades sin perfil ya no desaparecen."
+              },
+              {
+                "type": "scenarios",
+                "title": "Nuevo: el cliente se entera sin entrar",
+                "items": [
+                  {
+                    "icon": "mdi-email-outline",
+                    "name": "Inicio y fin del viaje",
+                    "what": "Aviso por correo, hasta 5 destinatarios."
+                  },
+                  {
+                    "icon": "mdi-file-document-outline",
+                    "name": "Comprobante PDF",
+                    "what": "Para compartir con el cliente final."
+                  },
+                  {
+                    "icon": "mdi-bell-outline",
+                    "name": "Alertas de rango",
+                    "what": "Un aviso al salir de rango y otro al regresar, sin duplicados."
+                  }
+                ]
+              },
+              {
+                "type": "versus",
+                "title": "Dos enfoques, dos resultados",
+                "cols": [
+                  "Quitar lo que no se usa",
+                  "Entender por qué no se usa"
+                ],
+                "rows": [
+                  {
+                    "k": "Pantalla de Viajes",
+                    "a": "Se elimina",
+                    "b": "Se simplifica y se conserva"
+                  },
+                  {
+                    "k": "Pantallas duplicadas",
+                    "a": "Se mantienen o se recortan al azar",
+                    "b": "Se consolidan en una"
+                  },
+                  {
+                    "k": "Causa raíz",
+                    "a": "No se resuelve",
+                    "b": "Se resuelve"
+                  },
+                  {
+                    "k": "Valor para el cliente",
+                    "a": "Se pierde funcionalidad",
+                    "b": "Se conserva y mejora"
+                  },
+                  {
+                    "k": "Carga de Soporte",
+                    "a": "Sigue igual",
+                    "b": "Disminuye"
+                  },
+                  {
+                    "k": "Esfuerzo de desarrollo",
+                    "a": "Similar",
+                    "b": "Menor"
+                  }
+                ]
+              },
+              {
+                "type": "groups",
+                "title": "Ganaron todos",
+                "items": [
+                  {
+                    "icon": "mdi-account-outline",
+                    "name": "Cliente",
+                    "points": [
+                      "Una pregunta por pantalla",
+                      "Lo urgente aparece primero",
+                      "Se entera por correo"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-headset",
+                    "name": "Soporte",
+                    "points": [
+                      "Menos dudas",
+                      "Menos capacitaciones"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-briefcase-outline",
+                    "name": "Comercial",
+                    "points": [
+                      "Un producto que se entiende rápido se vende mejor",
+                      "Comprobante para el cliente final"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-code-tags",
+                    "name": "Desarrollo",
+                    "points": [
+                      "Un solo lugar para cada dato",
+                      "Un mismo evaluador para pantallas, alertas y PDF"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "title": "Qué aprendí",
+          "items": [
+            "«Quitar lo que no se usa» parecía lo más rápido, pero no tocaba la causa: la confusión habría seguido.",
+            "Comercial y Soporte ya sabían dónde se atoraba el cliente. Preguntarles fue la investigación más valiosa.",
+            "Simplificar no solo ayudó al cliente: también hizo el desarrollo más rápido y sencillo."
+          ],
+          "next": {
+            "title": "Próximos pasos",
+            "items": [
+              "Medir tickets y capacitaciones antes y después.",
+              "Avisos por WhatsApp.",
+              "Firma digital del comprobante.",
+              "Link temporal para el cliente final."
+            ]
+          }
+        },
+        "docs": {}
+      }
+    }
+  }
 }

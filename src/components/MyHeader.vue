@@ -65,6 +65,7 @@ export default {
       return [
         { title: this.$t("home"), id: "#home" },
         { title: this.$t("projects"), id: "#projects" },
+        { title: this.$t("uxCase"), id: "#ux" },
         { title: this.$t("aboutMe"), id: "#aboutMe" },
         { title: this.$t("contactMe"), id: "#contactMe" },
       ];
@@ -82,8 +83,8 @@ export default {
     },
     downloadCV() {
       const link = document.createElement("a");
-      link.href = "/files/FernandoRodriguezRuelas_CV.pdf"; // Directly reference it from public folder
-      link.download = "FernandoRodriguezRuelas_CV.pdf";
+      link.href = `${process.env.BASE_URL}files/Fernando_Rodriguez_CV_UX_Designer_en.pdf`; // Directly reference it from public folder
+      link.download = "Fernando_Rodriguez_CV_UX_Designer_en.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

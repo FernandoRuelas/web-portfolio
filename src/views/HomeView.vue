@@ -4,6 +4,7 @@
       <my-header></my-header>
       <home-section></home-section>
       <projects-section></projects-section>
+      <ux-section></ux-section>
       <AboutMeSection></AboutMeSection>
       <footer-section></footer-section>
 
@@ -20,6 +21,7 @@ import MyHeader from "@/components/MyHeader.vue";
 import HomeSection from "@/components/HomeSection.vue";
 import AboutMeSection from "@/components/AboutMeSection.vue";
 import ProjectsSection from "@/components/ProjectsSection.vue";
+import UxSection from "@/components/UxSection.vue";
 import BtnScroll from "@/components/BtnScroll.vue";
 import FooterSection from "@/components/FooterSection.vue";
 export default {
@@ -29,6 +31,7 @@ export default {
     HomeSection,
     AboutMeSection,
     ProjectsSection,
+    UxSection,
     BtnScroll,
     FooterSection,
   },

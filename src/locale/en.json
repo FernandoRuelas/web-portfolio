@@ -4,82 +4,715 @@
   "aboutMe": "About me",
   "downloadCV": "Download CV",
   "hi": "Hi, I am",
-  "frontendDeveloper": "Frontend Developer",
+  "role": "Software Engineer",
+  "roleTagline": "I design user-centered digital experiences, from research to prototype",
   "contactMe": "Contact me",
-  "experience2Plus": "Experience 3+",
+  "experience2Plus": "3+ years of experience",
   "personalProjects": "Personal Projects",
   "thereAreMyPersonalProjects": "There are my personal projects",
   "websiteDesign": "Website design",
   "mobileDesign": "Mobile design",
   "experience": "Experience",
-  "work": "Work",
   "personalExperience": "Personal",
   "sectionProjects": {
     "documentsTitle": "Documents",
     "documentsDesc": "An online document editor inspired by Google Docs, featuring collaborative tools and an intuitive interface. You can create a document using a template or start from a blank document.",
     "moreDetails": "Details",
-
     "landingPage": "Landing Page",
     "landingPsiclogDes": "Design and development of a professional landing page for a psychologist, optimized to attract clients and build trust.",
-
     "red1": "Red 1 - Internet Services",
     "red1Des": "Website for an internet service company, where customers can explore plans, manage online payments, and access support efficiently.",
-
     "trackingTitle": "Tracking App",
     "trackingDesc": "A scalable application with real-time tracking capabilities for mobile vendors, such as ice cream carts and food trucks, enhancing logistics and route monitoring.",
-
     "framework": "Custom UI Framework",
     "documentationWorkDes": "A UI component framework designed by me, featuring detailed documentation. Inspired by Vuetify, but with custom improvements and greater flexibility.",
-  
-    "ruelasTeam":"Ruelas Team",
-    "ruelasTeamDes":"Landing page for the Ruelas Team with subscriptions."
+    "ruelasTeam": "Ruelas Team",
+    "ruelasTeamDes": "Landing page for the Ruelas Team with subscriptions."
   },
-  "technologiesUsed":"Technologies used",
-  "try":"Try",
-
-  "aboutMeDes": "I am a passionate and persistent web developer dedicated to creating exceptional user experiences. I enjoy working in teams, sharing knowledge, and continuously learning to stay up to date with the latest trends and technologies in the industry. I have a fast autonomous learning ability, strong problem-solving logic, and a challenge-oriented mindset. I am always exploring new tools and updates to be prepared for any challenge. In my work my daily responsibilities include analyzing requirements and transforming them into low-fidelity design proposals, which later evolve into digital prototypes in Figma. Once approved, I develop solutions following best practices to ensure clean, efficient, and scalable code. Additionally, I work with technologies such as Google Maps API and Highcharts, among others, to meet project requirements and deliver innovative and functional solutions.",
-
-  "achievementsWork": "Key Achievements In My Work",
-
-  "achievementsWork1Title": "Development of Reusable Components",
-  "achievementsWork1Des": "Designed and developed a library of components inspired by Material Design, optimized for reusability and efficiency across various projects. These components are available via a CDN, allowing seamless integration like any other framework.",
-
-  "achievementsWork2Title": "Project and Technology Documentation",
-  "achievementsWork2Des": "Created an interactive and user-friendly platform that centralizes documentation for projects, components, and technologies used by the team, facilitating knowledge sharing and best practice adoption.",
-
-  "achievementsWork3Title": "Efficient Onboarding for New Team Members",
-  "achievementsWork3Des": "Developed an intuitive platform designed to help new team members quickly familiarize themselves with the workflow. This platform includes detailed documentation and practical exercises to accelerate their integration.",
-
-  "achievementsWork4Title": "Timely Delivery and Adaptability",
-  "achievementsWork4Des": "Consistently delivers projects on time with a fast understanding and adoption of new technologies, ensuring efficient and innovative solutions.",
-
-  "schoolProjects":"School Projects",
-  "Interchip":"Interchip",
-
-  "schoolDes": "During my studies at the Instituto Tecnológico de Sonora (ITSON), where I earned my degree as a Software Engineer, I developed a variety of projects that allowed me to specialize in web development. Throughout my academic journey, I gained experience creating web pages and small projects using technologies such as JavaScript, CSS, HTML, and Bootstrap.",
-  
-  "internshipDes": "During my professional internship at Didcom, located in Hermosillo, Sonora, I worked for four months developing dashboards using Vue and React for the company's internal projects. Additionally, I collaborated with a multidisciplinary team that included professionals from various fields, such as electronics, to carry out an IoT project. In this project, I led the frontend development team for two months, managing progress and ensuring the correct implementation of the user interface.",
-
-  "workDes": "Following my successful performance during my internship, I received an offer to join Didcom as a Frontend Developer. Currently, my daily responsibilities include analyzing requirements and transforming them into low-fidelity design proposals, which later evolve into digital prototypes in Figma. Once approved, I develop solutions following best practices to ensure clean, efficient, and scalable code. Additionally, I work with technologies such as Google Maps API and Highcharts, among others, to meet project requirements and deliver innovative and functional solutions.",
-
-  "formTitle":"Interested in my work?",
-  "formSubtitle":"Get in touch! Fill out the form and I'll get back to you as soon as possible.",
-  
+  "technologiesUsed": "Technologies used",
+  "try": "Try",
+  "aboutMeDes": "I am a Software Engineer from ITSON, graduated with Honorable Mention, and for over 3 years I have designed digital experiences through User-Centered Design. I research with users and stakeholders, analyze qualitative and quantitative data, and turn what I find into flows, wireframes and Figma prototypes that I validate with usability testing. My engineering background lets me work closely with developers and product managers in Agile teams so every design reaches production with technical feasibility.",
+  "achievementsWork": "Key achievements",
+  "achievementsWork1Value": "−30%",
+  "achievementsWork1Title": "Support calls",
+  "achievementsWork1Des": "Analyzed recurring issues and improved the UX of web and mobile platforms.",
+  "achievementsWork2Value": "Honorable Mention",
+  "achievementsWork2Title": "IOTDEX thesis",
+  "achievementsWork2Des": "An IoT web platform designed with User-Centered Design.",
+  "achievementsWork3Value": "Key talent",
+  "achievementsWork3Title": "Selected at Didcom",
+  "achievementsWork3Des": "For training in problem solving and disruptive thinking.",
+  "achievementsWork4Value": "Leadership",
+  "achievementsWork4Title": "New technologies",
+  "achievementsWork4Des": "Led their evaluation and adoption for mobile apps and digital solutions.",
+  "formTitle": "Interested in my work?",
+  "formSubtitle": "Get in touch! Fill out the form and I'll get back to you as soon as possible.",
   "yourName": "Your name",
   "yourEmail": "Your email",
   "yourPhoneNumber": "Your phone number",
   "writeMeAMessage": "Write me a message",
-    "send":"Send",
-
-    "validEmail": "The email must be in a valid format",
+  "send": "Send",
+  "validEmail": "The email must be in a valid format",
   "sentForm1": "By sending it, I will be able to see your message. It is important that your details, such as your phone number,",
   "sentForm2": "are correct, as that is where I will be able to contact you",
   "sentFormQuestion": "Are you sure you want to send the message?",
   "cancel": "Cancel",
   "emailSend": "Your message has been successfully sent",
   "emailSendError": "There was a problem sending your message. Please try again",
-
-  "stillHere":"Still here?",
-  "miPortfolio":"My portfolio",
-  "webDeveloper":"Web Developer"
+  "stillHere": "Still here?",
+  "miPortfolio": "My portfolio",
+  "present": "Present",
+  "expEduTitle": "Software Engineering, ITSON",
+  "expEduItems": [
+    "Graduated with Honorable Mention and Academic Merit.",
+    "IOTDEX thesis: an IoT web platform designed and built with User-Centered Design, from needs research to a working prototype."
+  ],
+  "expWorkTitle": "UX/UI Designer and Software Engineer, Didcom",
+  "expWorkItems": [
+    "Reduced usability-related support calls by 30% by analyzing recurring issues and shipping UX improvements across web and mobile platforms.",
+    "Research with customers, end users and internal stakeholders to identify needs, problems and product opportunities.",
+    "Shape solutions through use scenarios, journey maps, user flows, information architecture, wireframes and interactive Figma prototypes.",
+    "Validate prototypes with usability testing and present findings and proposals to customers and stakeholders.",
+    "Collaborate with development, electronics, production and product in Scrum teams, prioritizing by user needs and business value.",
+    "Led the evaluation and adoption of new technologies for mobile apps and digital solutions."
+  ],
+  "uxCase": "UX cases",
+  "ux": {
+    "title": "UX cases",
+    "subtitle": "How I research, decide and design, told from start to finish",
+    "viewCase": "View full case",
+    "tryPrototype": "Try prototype",
+    "openPrototype": "Open prototype in a new tab",
+    "back": "Back to cases",
+    "toggleTheme": "Toggle theme",
+    "processLabel": "Process: Double Diamond",
+    "phaseStep": "Phase {n} of {total}",
+    "before": "Before",
+    "after": "After",
+    "phoneTitle": "Working prototype",
+    "docsTitle": "Case documents",
+    "openPdf": "Open PDF",
+    "notFound": "We couldn't find this case.",
+    "cases": {
+      "explicame": {
+        "client": "Usuario App by Fitmentor, AI product challenge",
+        "quote": "“80 for 8, 8 and 7, 2 in reserve”",
+        "quoteCaption": "What a trainee says between sets. The app turns it into three sets ready to confirm. The prototype itself is in Spanish.",
+        "title": "Explain it: understand and log the exercise without stopping the workout",
+        "summary": "A button inside each exercise that narrates what to do, answers basic questions with what the coach loaded, and logs weights by voice or text, always with the trainee's confirmation.",
+        "tags": [
+          "Interviews",
+          "Problem definition",
+          "Interaction design",
+          "Working prototype",
+          "AI with limits"
+        ],
+        "meta": [
+          {
+            "label": "My role",
+            "value": "Research, design and prototype, end to end"
+          },
+          {
+            "label": "Method",
+            "value": "Double Diamond"
+          },
+          {
+            "label": "Time",
+            "value": "4 to 6 hour challenge"
+          },
+          {
+            "label": "Deliverables",
+            "value": "Product approach, prototype and pre-production process"
+          }
+        ],
+        "context": {
+          "title": "The challenge",
+          "text": "Usuario App is the mobile app where a coach's trainees check their routine, nutrition and progress. The challenge: integrate AI to solve a real everyday friction for the trainee.",
+          "constraints": [
+            {
+              "icon": "mdi-account-tie-outline",
+              "text": "The coach owns the plan. The AI gives no medical diagnoses."
+            },
+            {
+              "icon": "mdi-wifi-strength-1-alert",
+              "text": "It's used at the gym, in a hurry, with unstable or no signal."
+            },
+            {
+              "icon": "mdi-chat-remove-outline",
+              "text": "No generic chat bubble where people have to guess what to ask."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Discover",
+            "mode": "Diverge: open up the problem",
+            "title": "Understanding how trainees work out",
+            "intro": "Before thinking about AI, I interviewed 4 trainees to learn when they open the app and what gets in their way while training.",
+            "blocks": [
+              {
+                "type": "stats",
+                "items": [
+                  {
+                    "value": "4",
+                    "label": "trainee interviews"
+                  },
+                  {
+                    "value": "3 of 4",
+                    "label": "open the app mostly at the gym"
+                  },
+                  {
+                    "value": "3",
+                    "label": "prefer asking for information or noting their data in another tool"
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "title": "What I found",
+                "items": [
+                  "Logging weights is tedious: one trainee finds it a chore and another stopped tracking until she gave up.",
+                  "Small questions come up that never reach the coach: one trainee asked to solve them when the coach is busy.",
+                  "Another asked to be shown how to do the exercise and pointed out descriptions that didn't match.",
+                  "The app feels intuitive, but steps and notes live in other tabs and nobody opens them mid-set.",
+                  "They prefer feeling that someone explains things, so they don't get it wrong."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Define",
+            "mode": "Converge: pick one problem",
+            "title": "Choosing a single friction",
+            "intro": "I grouped the findings and kept what happens every day. Logging and doubting happen at the same moment: between one set and the next.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "Problem",
+                "text": "Logging weights is the most repeated daily friction, and small exercise questions don't reach the coach in time."
+              },
+              {
+                "type": "statement",
+                "label": "How might we…?",
+                "text": "How might we help trainees understand and log their exercise in one tap, without leaving the workout?"
+              },
+              {
+                "type": "list",
+                "title": "Principles that guided the design",
+                "items": [
+                  "The coach is in charge: the AI only answers with what the coach loaded and a technical glossary.",
+                  "It works in a hurry, with noise and without signal.",
+                  "It fits into the existing exercise screen instead of opening a separate chat.",
+                  "Nothing is saved without the trainee's confirmation."
+                ]
+              }
+            ],
+            "note": "These are 4 interviews: signals, not conclusive data. Questions about RIR or failure were treated as hypotheses to validate with more trainees."
+          },
+          {
+            "name": "Develop",
+            "mode": "Diverge: explore solutions",
+            "title": "Explore, test and discard",
+            "intro": "I tried several ways to solve it and checked them against the interviews. I used AI to prototype faster, but I reviewed every decision myself.",
+            "blocks": [
+              {
+                "type": "discarded",
+                "title": "Ideas I discarded",
+                "items": [
+                  {
+                    "idea": "Voice-only or chat-only logging",
+                    "why": "Fails with shy trainees and noisy gyms. Text and manual entry are always available."
+                  },
+                  {
+                    "idea": "Voice commands only",
+                    "why": "Leaves out people who don't want to talk and wastes the visual explanation."
+                  },
+                  {
+                    "idea": "Generic chat",
+                    "why": "Forces people to guess what to ask. Replaced by suggested questions."
+                  },
+                  {
+                    "idea": "Motivational bot",
+                    "why": "Mentioned by a single person and doesn't solve a friction."
+                  },
+                  {
+                    "idea": "Changing the plan automatically",
+                    "why": "That's the coach's job."
+                  }
+                ]
+              },
+              {
+                "type": "compare",
+                "title": "How the design evolved",
+                "items": [
+                  {
+                    "from": "A fixed text bar with “Send” and a “Here's what I understood” card. It felt like a chat.",
+                    "to": "An “✦ Explain it” button next to the title, with suggested questions and a “Confirm your sets” card."
+                  },
+                  {
+                    "from": "Made-up fonts, colors and logging sheet.",
+                    "to": "The app's own colors and its real “Log set” sheet, with weight, reps and effort (RIR)."
+                  },
+                  {
+                    "from": "Copy that attributed to the interviews things nobody said.",
+                    "to": "Rewritten as hypotheses to validate."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Deliver",
+            "mode": "Converge: make the solution concrete",
+            "title": "A prototype that also knows how to fail",
+            "intro": "The prototype covers the full flow and the cases where something goes wrong, with clear rules on what the AI does, what the trainee confirms and what goes to the coach.",
+            "blocks": [
+              {
+                "type": "steps",
+                "title": "Main flow",
+                "items": [
+                  "The trainee taps “✦ Explain it” next to the exercise title.",
+                  "The app narrates and shows sets, reps, RIR, the coach's note and the last weight.",
+                  "They ask using the suggestions, or dictate their sets by voice or text.",
+                  "They review the “Confirm your sets” card, edit or undo, and save."
+                ]
+              },
+              {
+                "type": "tiers",
+                "title": "Who decides what",
+                "items": [
+                  {
+                    "tone": "ai",
+                    "who": "The AI on its own",
+                    "what": "Explains only the open exercise, using what the coach loaded and a glossary, and proposes the log. It decides nothing about the plan."
+                  },
+                  {
+                    "tone": "user",
+                    "who": "The trainee confirms",
+                    "what": "Before saving any set: an editable card with undo."
+                  },
+                  {
+                    "tone": "coach",
+                    "who": "Goes to the coach",
+                    "what": "Pain or injury, questions the AI can't answer and any exercise or routine change."
+                  }
+                ]
+              },
+              {
+                "type": "scenarios",
+                "title": "Five situations you can try",
+                "items": [
+                  {
+                    "icon": "mdi-check-circle-outline",
+                    "name": "Normal flow",
+                    "what": "Complete dictation, ready to confirm."
+                  },
+                  {
+                    "icon": "mdi-help-circle-outline",
+                    "name": "Incomplete dictation",
+                    "what": "If RIR is missing, the app asks for it with one tap."
+                  },
+                  {
+                    "icon": "mdi-wifi-off",
+                    "name": "Offline",
+                    "what": "The dictation is stored on the phone and interpreted when the signal returns."
+                  },
+                  {
+                    "icon": "mdi-hand-back-left-outline",
+                    "name": "Out of bounds",
+                    "what": "With pain or a routine change nothing is logged and the coach is notified."
+                  },
+                  {
+                    "icon": "mdi-undo-variant",
+                    "name": "Misinterpretation",
+                    "what": "It hears 70 kg instead of 80: edit or undo before saving."
+                  }
+                ]
+              },
+              {
+                "type": "list",
+                "title": "Before going to production",
+                "items": [
+                  "Critical rules (pain, plan changes, valid values) are checked in code with automated tests, not only in the prompt.",
+                  "Only the current exercise's context is sent, with no personal data. The mic turns on when tapped and audio isn't stored.",
+                  "Testing on real phones, offline and with noise, and reviewing answers with the coach.",
+                  "The feature can be hidden without shipping a new version and without losing data."
+                ]
+              }
+            ]
+          }
+        ],
+        "phoneHint": "This is the real prototype: tap it. Open Tren inferior A, then Sentadilla Hack. The ⋯ menu switches between the five situations.",
+        "outcome": {
+          "title": "What I learned",
+          "items": [
+            "The interviews changed the focus: I started with “log by voice” and ended with “explain it”, because questions and logging happen at the same moment.",
+            "AI speeds up prototyping, but it needs review: it broke the app's design and attributed to the interviews things nobody said.",
+            "Designing for failure (no signal, misinterpretation, pain) matters as much as the ideal flow.",
+            "Next step: validate with more trainees and measure how many sets get logged before and after."
+          ]
+        },
+        "docs": {
+          "brief": {
+            "title": "The challenge",
+            "desc": "The original brief: context, conditions and deliverables (Spanish)."
+          },
+          "approach": {
+            "title": "Product and UX approach",
+            "desc": "The document I delivered: problem, limits, failures and discarded ideas (Spanish)."
+          }
+        }
+      },
+      "tpm": {
+        "client": "TPM Plus by Didcom, temperature monitoring for fleets",
+        "quote": "“We didn't remove what wasn't used. We understood why.”",
+        "quoteCaption": "I was asked to delete screens customers didn't use. Before deleting, I looked into why they weren't using them.",
+        "title": "TPM Plus: from “remove what isn't used” to a platform everyone understands",
+        "summary": "Instead of cutting features, I found the real cause of low adoption and simplified the platform. Customers, Support, Sales and Development all came out ahead.",
+        "tags": [
+          "Stakeholder research",
+          "Information architecture",
+          "Simplification",
+          "Web redesign",
+          "In production"
+        ],
+        "meta": [
+          {
+            "label": "My role",
+            "value": "UX/UI Designer: research, design and iteration"
+          },
+          {
+            "label": "Method",
+            "value": "Double Diamond"
+          },
+          {
+            "label": "Worked with",
+            "value": "Sales, Support and Development"
+          },
+          {
+            "label": "Status",
+            "value": "In production"
+          }
+        ],
+        "context": {
+          "title": "The request: remove what isn't used",
+          "text": "Customers barely used TPM Plus, and those who did didn't understand how it worked. The request was direct: delete what isn't used, starting with the Trips screen.",
+          "constraints": [
+            {
+              "icon": "mdi-account-off-outline",
+              "text": "Low adoption: the platform wasn't part of the customer's daily work."
+            },
+            {
+              "icon": "mdi-help-circle-outline",
+              "text": "Hard to understand: many screens, lots of technical data and no clear place to look."
+            },
+            {
+              "icon": "mdi-headset",
+              "text": "Reliance on Support: constant questions and training sessions just to use it."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Discover",
+            "mode": "Diverge: open up the problem",
+            "title": "Before removing, I researched",
+            "intro": "Deleting Trips was the fastest option, but if the cause was confusion, the problem would remain. On my own initiative, I met with the people who know the customer.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "The question before deleting",
+                "text": "Do they not use it because it's useless, or because they don't understand it?"
+              },
+              {
+                "type": "paths",
+                "title": "Two possible paths",
+                "items": [
+                  {
+                    "tone": "bad",
+                    "label": "Remove what isn't used",
+                    "steps": [
+                      "Trips gets deleted",
+                      "The confusion remains",
+                      "Value is lost"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "label": "Understand why it isn't used",
+                    "steps": [
+                      "Talk to who knows the customer",
+                      "Find the real cause",
+                      "Simplify and consolidate"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "scenarios",
+                "title": "Who I talked to",
+                "items": [
+                  {
+                    "icon": "mdi-briefcase-outline",
+                    "name": "Sales",
+                    "what": "They sell TPM Plus. They know customers' objections and what they expect from the product."
+                  },
+                  {
+                    "icon": "mdi-headset",
+                    "name": "Support",
+                    "what": "They handle questions and training. They know which screen and which data point customers get stuck on."
+                  }
+                ]
+              },
+              {
+                "type": "figure",
+                "img": "beforeDashboard",
+                "caption": "The previous dashboard: acronyms like SP, R, Z1–Z4 and I/O, with no explanation of what they mean."
+              }
+            ]
+          },
+          {
+            "name": "Define",
+            "mode": "Converge: find the cause",
+            "title": "The problem was complexity, not usefulness",
+            "intro": "I gathered and analyzed what Sales and Support told me. Trips did have value: what failed was how everything was presented.",
+            "blocks": [
+              {
+                "type": "findings",
+                "title": "What I found",
+                "items": [
+                  {
+                    "name": "Not useless: misunderstood",
+                    "what": "Trips had value, but it required concepts customers didn't use.",
+                    "tags": [
+                      "Start rule",
+                      "End rule",
+                      "Condition name"
+                    ]
+                  },
+                  {
+                    "name": "Three screens showing the same thing",
+                    "what": "Dashboard, Measurements and Monitoring all listed units with their temperature. Only Monitoring added the map.",
+                    "tags": [
+                      "Dashboard",
+                      "Measurements",
+                      "Monitoring"
+                    ]
+                  },
+                  {
+                    "name": "Too much technical data",
+                    "what": "Every data point needed its own help text: a sign it wasn't understood.",
+                    "tags": [
+                      "Set point",
+                      "Zones",
+                      "Device voltage"
+                    ]
+                  },
+                  {
+                    "name": "Hidden cost in Support",
+                    "what": "Confusion turned into questions, calls and training sessions."
+                  }
+                ]
+              },
+              {
+                "type": "statement",
+                "label": "Problem",
+                "text": "Customers didn't use TPM Plus because they didn't understand it: the excess was repeated screens and technical language, not features."
+              },
+              {
+                "type": "statement",
+                "label": "How might we…?",
+                "text": "How might we help customers understand their fleet at a glance, without losing what already had value?"
+              }
+            ]
+          },
+          {
+            "name": "Develop",
+            "mode": "Diverge: explore solutions",
+            "title": "Simplify and consolidate",
+            "intro": "I turned the findings into prototypes and iterated them with the team until the final version.",
+            "blocks": [
+              {
+                "type": "steps",
+                "title": "From finding to final version",
+                "items": [
+                  "Mockups: prototypes based on the findings.",
+                  "First presentation: the proposal was well received.",
+                  "Iteration: 12 adjustments from the team's feedback.",
+                  "Final version: simplified screens, in production."
+                ]
+              },
+              {
+                "type": "list",
+                "title": "Design decisions",
+                "items": [
+                  "Three screens showing the same thing became one: Monitoring.",
+                  "One question per screen: Summary answers “how did my fleet do?” and Analysis “what happened to this unit?”.",
+                  "The customer's language instead of acronyms: “time out of range” instead of set point and zones.",
+                  "Urgent things first: active alerts and unconfigured units."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Deliver",
+            "mode": "Converge: make the solution concrete",
+            "title": "A platform that explains itself",
+            "intro": "The final version is in production. Switch between Before and After to compare. The screens are in Spanish.",
+            "blocks": [
+              {
+                "type": "beforeAfter",
+                "items": [
+                  {
+                    "title": "Monitoring: three screens in one",
+                    "before": "beforeMonitoring",
+                    "after": "afterMonitoring",
+                    "beforeCaption": "Before: map and table full of acronyms (TP, SP, R, Z1–Z4, I/O), repeated in Dashboard and Measurements.",
+                    "afterCaption": "After: profile counts, a list with live temperature and a legend that filters the map."
+                  },
+                  {
+                    "title": "Summary: urgent things first",
+                    "before": "beforeDashboard",
+                    "after": "afterSummary",
+                    "beforeCaption": "Before: one table per profile with technical columns.",
+                    "afterCaption": "After: active alerts on top, unconfigured units and “time out of range” per unit."
+                  },
+                  {
+                    "title": "Trips: not removed, simplified",
+                    "before": "beforeTrips",
+                    "after": "afterTrips",
+                    "beforeCaption": "Before: scheduling a trip required a start rule, an end rule and tolerances.",
+                    "afterCaption": "After: the verdict on top (“Out of range” or “In range”), a PDF receipt and email notices."
+                  }
+                ]
+              },
+              {
+                "type": "figure",
+                "img": "afterProfiles",
+                "caption": "Each profile shows how many units are out of range, and units without a profile no longer disappear."
+              },
+              {
+                "type": "scenarios",
+                "title": "New: customers find out without logging in",
+                "items": [
+                  {
+                    "icon": "mdi-email-outline",
+                    "name": "Trip start and end",
+                    "what": "Email notice, up to 5 recipients."
+                  },
+                  {
+                    "icon": "mdi-file-document-outline",
+                    "name": "PDF receipt",
+                    "what": "To share with the end customer."
+                  },
+                  {
+                    "icon": "mdi-bell-outline",
+                    "name": "Range alerts",
+                    "what": "One notice when leaving the range and another when coming back, never duplicated."
+                  }
+                ]
+              },
+              {
+                "type": "versus",
+                "title": "Two approaches, two outcomes",
+                "cols": [
+                  "Remove what isn't used",
+                  "Understand why it isn't used"
+                ],
+                "rows": [
+                  {
+                    "k": "Trips screen",
+                    "a": "Deleted",
+                    "b": "Simplified and kept"
+                  },
+                  {
+                    "k": "Duplicate screens",
+                    "a": "Kept or cut at random",
+                    "b": "Consolidated into one"
+                  },
+                  {
+                    "k": "Root cause",
+                    "a": "Not solved",
+                    "b": "Solved"
+                  },
+                  {
+                    "k": "Value for the customer",
+                    "a": "Functionality is lost",
+                    "b": "Kept and improved"
+                  },
+                  {
+                    "k": "Support load",
+                    "a": "Stays the same",
+                    "b": "Goes down"
+                  },
+                  {
+                    "k": "Development effort",
+                    "a": "Similar",
+                    "b": "Lower"
+                  }
+                ]
+              },
+              {
+                "type": "groups",
+                "title": "Everyone came out ahead",
+                "items": [
+                  {
+                    "icon": "mdi-account-outline",
+                    "name": "Customer",
+                    "points": [
+                      "One question per screen",
+                      "Urgent things show up first",
+                      "Notified by email"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-headset",
+                    "name": "Support",
+                    "points": [
+                      "Fewer questions",
+                      "Fewer training sessions"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-briefcase-outline",
+                    "name": "Sales",
+                    "points": [
+                      "A product that's quick to understand sells better",
+                      "A receipt for the end customer"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-code-tags",
+                    "name": "Development",
+                    "points": [
+                      "One place for each data point",
+                      "One evaluator for screens, alerts and PDF"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "title": "What I learned",
+          "items": [
+            "“Remove what isn't used” looked like the fastest path, but it didn't address the cause: the confusion would have remained.",
+            "Sales and Support already knew where customers got stuck. Asking them was the most valuable research.",
+            "Simplifying didn't only help customers: it also made development faster and simpler."
+          ],
+          "next": {
+            "title": "Next steps",
+            "items": [
+              "Measure tickets and training sessions before and after.",
+              "WhatsApp notifications.",
+              "Digital signature for the receipt.",
+              "Temporary link for the end customer."
+            ]
+          }
+        },
+        "docs": {}
+      }
+    }
+  }
 }

@@ -11,9 +11,9 @@
           <h2 :class="`headline font-weight-light mb-4 ${year.color}--text`">
             {{ year.title }}
           </h2>
-          <div>
-            {{ year.description }}
-          </div>
+          <ul class="exp-list">
+            <li v-for="(item, j) in year.items" :key="j">{{ item }}</li>
+          </ul>
         </div>
       </v-timeline-item>
     </v-timeline>
@@ -26,30 +26,37 @@ export default {
   data: () => ({}),
   computed: {
     years() {
+      // Mismo contenido y orden que el CV
+      const list = (key) => this.$i18n.messages[this.$i18n.locale][key] || this.$i18n.messages.en[key];
       return [
+        {
+          color: "green",
+          year: "2023",
+          endYear: this.$t("present"),
+          title: this.$t("expWorkTitle"),
+          items: list("expWorkItems"),
+        },
         {
           color: "cyan",
           year: "2019",
           endYear: "2023",
-          title: this.$t("schoolProjects"),
-          description: this.$t("schoolDes"),
-        },
-        {
-          color: "orange",
-          year: "2023",
-          endYear: "2023",
-          title: this.$t("Interchip"),
-          description: this.$t("internshipDes"),
-        },
-        {
-          color: "green",
-          year: "2023",
-          endYear: "Present",
-          title: this.$t("work"),
-          description: this.$t("workDes"),
+          title: this.$t("expEduTitle"),
+          items: list("expEduItems"),
         },
       ];
     },
   },
 };
 </script>
+
+<style scoped>
+.exp-list {
+  text-align: left;
+  padding-left: 22px !important;
+  padding-right: 8px;
+}
+.exp-list li {
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+</style>

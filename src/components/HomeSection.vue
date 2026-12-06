@@ -7,7 +7,8 @@
       </div>
 
       <!-- <typewriter :replace="replace" :type-interval="100" :replace-interval="1000"> -->
-        <h1 class="text-1">{{ $t("webDeveloper") }}</h1>
+        <h1 class="text-1">{{ $t("role") }}</h1>
+        <p class="role-tagline mb-2">{{ $t("roleTagline") }}</p>
       <!-- </typewriter> -->
       
       <div class="d-flex" style="gap: 5px">
@@ -53,16 +54,11 @@ export default {
   },
   data: () => ({}),
 
-  computed: {
-    replace() {
-      return [{ from: this.$t("webDeveloper"), to: this.$t("frontendDeveloper") }];
-    },
-  },
   methods: {
     downloadCV() {
       const link = document.createElement("a");
-      link.href = "/files/FernandoRodriguezRuelas_CV.pdf"; // Directly reference it from public folder
-      link.download = "FernandoRodriguezRuelas_CV.pdf";
+      link.href = `${process.env.BASE_URL}files/Fernando_Rodriguez_CV_UX_Designer_en.pdf`; // Directly reference it from public folder
+      link.download = "Fernando_Rodriguez_CV_UX_Designer_en.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -72,6 +68,12 @@ export default {
 </script>
 
 <style>
+.role-tagline {
+  font-size: clamp(16px, 1.4vw, 19px);
+  color: #5b6474;
+  max-width: 42ch;
+  text-align: left;
+}
 .text-1 {
   font-size: clamp(25px, 4vw, 50px);
   color: #0000ff;
