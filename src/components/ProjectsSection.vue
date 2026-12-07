@@ -21,7 +21,7 @@
           <li v-for="(item, index) in projects" :key="index" class="proj">
             <button type="button" class="proj-btn" @click="openDialog(item)">
               <span class="proj-media">
-                <img :src="item.img" alt="" loading="lazy" class="proj-still" />
+                <img :src="item.img" alt="" loading="lazy" class="proj-still" :class="{ ready: imgReady[index] }" @load="$set(imgReady, index, true)" />
                 <img :src="item.gif" alt="" loading="lazy" class="proj-motion" />
               </span>
               <span class="proj-title">{{ item.title }}</span>
@@ -34,7 +34,10 @@
         <div v-for="d in figmaDesigns" :id="'proj-' + d.id" :key="d.id" class="proj-block">
           <h3 class="proj-head">{{ d.label }}</h3>
           <!-- El iframe de Figma pesa: se carga solo cuando lo piden -->
-          <iframe v-if="figmaOn[d.id]" :title="d.label" :src="d.src" allowfullscreen class="figma-frame"></iframe>
+          <div v-if="figmaOn[d.id]" class="figma-wrap">
+            <p class="figma-loading" aria-live="polite">{{ $t("loadingFigma") }}</p>
+            <iframe :title="d.label" :src="d.src" allowfullscreen class="figma-frame" :class="{ ready: figmaReady[d.id] }" @load="$set(figmaReady, d.id, true)"></iframe>
+          </div>
           <button v-else type="button" class="figma-poster" @click="$set(figmaOn, d.id, true)">
             <v-icon large>mdi-vector-square</v-icon>
             <span class="btn btn-ghost">{{ $t("loadFigma") }}</span>
@@ -44,7 +47,7 @@
       </div>
     </div>
 
-    <v-dialog v-model="dialog" max-width="560" content-class="proj-dialog">
+    <v-dialog v-model="dialog" max-width="560" content-class="proj-dialog" transition="pd-pop">
       <div class="pd">
         <img class="pd-media" :src="modalInfo.gif" alt="" />
         <div class="pd-body">
@@ -84,6 +87,8 @@ export default {
       src: null,
     },
     figmaOn: {},
+    figmaReady: {},
+    imgReady: {},
   }),
   created() {
     this.initText();
@@ -259,7 +264,7 @@ export default {
   gap: 10px;
   min-height: 44px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--t-small);
   color: var(--ink-2);
   transition: color 160ms ease;
 }
@@ -317,13 +322,28 @@ export default {
   object-fit: contain;
   object-position: center top;
 }
+/* La captura aparece con un fundido al terminar de cargar, en vez de saltar */
+.proj-still {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.proj-still.ready {
+  opacity: 1;
+}
 .proj-motion {
   opacity: 0;
   transition: opacity 200ms ease;
 }
+.proj-btn:active .proj-media {
+  transform: scale(0.98);
+  transition-duration: 120ms;
+}
+.seg-btn:active .seg-dot {
+  transform: scale(0.9);
+}
 .proj-title {
   font-weight: 800;
-  font-size: 18px;
+  font-size: var(--t-name);
   line-height: 1.3;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -342,7 +362,7 @@ export default {
   scroll-margin-top: 96px;
 }
 .proj-head {
-  font-size: clamp(20px, 1.8vw, 24px);
+  font-size: var(--t-item);
   font-weight: 800;
   letter-spacing: -0.015em;
   margin-bottom: 20px;
@@ -352,6 +372,32 @@ export default {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 24px;
   margin-top: 72px;
+}
+.figma-wrap {
+  position: relative;
+}
+.figma-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0 !important;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.figma-frame {
+  position: relative;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.figma-frame.ready {
+  opacity: 1;
+}
+.figma-poster {
+  transition: transform 160ms var(--ease-out);
+}
+.figma-poster:active {
+  transform: scale(0.98);
 }
 .figma-frame,
 .figma-poster {
@@ -374,7 +420,7 @@ export default {
   color: var(--line) !important;
 }
 .figma-hint {
-  font-size: 14px;
+  font-size: var(--t-label);
   color: var(--ink-2);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -384,6 +430,24 @@ export default {
 }
 .proj-dialog {
   border-radius: 20px !important;
+}
+/* El diálogo aparece desde casi su tamaño, centrado; sale más rápido de lo que entra */
+.pd-pop-enter-active {
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
+}
+.pd-pop-leave-active {
+  transition: opacity 150ms ease, transform 180ms var(--ease-out);
+}
+.pd-pop-enter,
+.pd-pop-leave-to {
+  opacity: 0;
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-pop-enter,
+  .pd-pop-leave-to {
+    transform: none;
+  }
 }
 .pd {
   background: var(--panel);
@@ -401,7 +465,7 @@ export default {
   padding: 24px 28px 28px;
 }
 .pd-title {
-  font-size: 26px;
+  font-size: var(--t-item);
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 10px;
@@ -427,7 +491,7 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--t-label);
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 999px;

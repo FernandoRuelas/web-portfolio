@@ -194,16 +194,16 @@ export default {
 }
 /* Las paradas se llenan en orden al pasar el cursor; al salir se vacían juntas */
 .case-card:hover .case-line li:nth-child(2) .cl-dot {
-  transition-delay: 90ms;
+  transition-delay: 60ms;
 }
 .case-card:hover .case-line li:nth-child(3) .cl-dot {
-  transition-delay: 180ms;
+  transition-delay: 120ms;
 }
 .case-card:hover .case-line li:nth-child(4) .cl-dot {
-  transition-delay: 270ms;
+  transition-delay: 180ms;
 }
 .cl-name {
-  font-size: 13px;
+  font-size: var(--t-label);
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -215,14 +215,14 @@ export default {
   padding: 22px clamp(22px, 2.5vw, 34px) 28px;
 }
 .case-client {
-  font-size: 14px;
+  font-size: var(--t-label);
   font-weight: 600;
   color: var(--ink-2);
   margin-bottom: 10px !important;
 }
 .case-quote {
   font-weight: 800;
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: var(--t-title);
   line-height: 1.08;
   letter-spacing: -0.025em;
   margin-bottom: 14px;
@@ -240,7 +240,7 @@ export default {
   z-index: 1;
 }
 .case-summary {
-  font-size: 16px;
+  font-size: var(--t-body);
   line-height: 1.6;
   color: var(--ink-2);
   margin-bottom: 24px !important;
@@ -273,13 +273,19 @@ export default {
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  font-size: 14px;
+  font-size: var(--t-label);
   font-weight: 700;
   color: var(--ink) !important;
   text-decoration: none;
   padding: 0 14px;
   border-radius: 999px;
   border: 2px solid var(--rule);
+}
+.case-proto {
+  transition: transform 160ms var(--ease-out), border-color 160ms ease;
+}
+.case-proto:active {
+  transform: scale(0.97);
 }
 .case-proto .v-icon {
   color: inherit !important;

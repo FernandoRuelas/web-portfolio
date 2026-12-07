@@ -10,11 +10,11 @@ export default new Vuetify({
     dark: isDarkMode, // Inicialmente en el estado guardado en localStorage
     themes: {
       light: {
-        primary: "#C8195F",
+        primary: "#1f5fd6",
         customBlue: "#E3F2FD",
       },
       dark: {
-        primary: "#FF4D8D",
+        primary: "#5b8dff",
         card: "#1A2431",
         customBlue: "#11111E",
       },

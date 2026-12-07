@@ -7,10 +7,10 @@ colors:
   ground: "#f1f4f8"
   panel: "#ffffff"
   rule: "#d5dce6"
-  line-cases: "#c8195f"
+  line-cases: "#1f5fd6"
   line-projects: "#e39a00"
   line-exp: "#11834a"
-  line-contact: "#1c57c7"
+  line-contact: "#6b3fc9"
   line-case-tpm: "#0f8b8d"
   on-line: "#ffffff"
   ink-dark: "#eef1f3"
@@ -18,52 +18,70 @@ colors:
   ground-dark: "#121a24"
   panel-dark: "#1a2431"
   rule-dark: "#2c3a4b"
-  line-cases-dark: "#ff4d8d"
+  line-cases-dark: "#5b8dff"
   line-projects-dark: "#ffb627"
   line-exp-dark: "#2fbf73"
-  line-contact-dark: "#5b8dff"
+  line-contact-dark: "#a487ff"
   on-line-dark: "#0f1215"
 typography:
   display:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
     fontSize: "clamp(48px, 7.2vw, 96px)"
     fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
     fontSize: "clamp(34px, 4.4vw, 60px)"
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.03em"
   title:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
     fontSize: "clamp(26px, 2.4vw, 34px)"
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.025em"
+  figure:
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
+    fontSize: "clamp(30px, 2.8vw, 40px)"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   subhead:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
     fontSize: "clamp(24px, 2.2vw, 30px)"
     fontWeight: 800
     letterSpacing: "-0.02em"
+  item:
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
+    fontSize: "clamp(20px, 1.8vw, 24px)"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.4vw, 20px)"
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
+    fontSize: "clamp(18px, 1.5vw, 21px)"
     fontWeight: 400
     lineHeight: 1.5
+  name:
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 800
+    lineHeight: 1.3
   body:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
-  label:
-    fontFamily: "Overpass, system-ui, sans-serif"
+  small:
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
     fontSize: "15px"
-    fontWeight: 700
-  label-sm:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Overpass, Overpass Fallback, system-ui, sans-serif"
+    fontSize: "14px"
     fontWeight: 700
 rounded:
   pill: "999px"
@@ -143,14 +161,14 @@ Motion belongs to the line: the hero route draws once on load and ends at the pr
 A neutral cool platform carrying four flat signal colors, one per line, plus per-case lines.
 
 ### Primary
-- **Case Magenta** (`line-cases`; dark `line-cases-dark`): the line of the UX cases station and the hero process route, and the default line for any case without its own. Also the Vuetify `primary` and the text selection color. It is the portfolio's main voice because cases are the main destination.
+- **Case Blue** (`line-cases`; dark `line-cases-dark`): the line of the UX cases station and the hero process route, and the default line for any case without its own. Also the Vuetify `primary` and the text selection color. It is the portfolio's main voice because cases are the main destination. It also paints the global keyboard focus outline (3px, 3px offset) on every station.
 
 ### Secondary
 - **Project Amber** (`line-projects`; dark `line-projects-dark`): the line of the Projects station, its collection selector and its dialog's primary action.
 - **Experience Green** (`line-exp`; dark `line-exp-dark`): the line of the About station: achievements route and the vertical career line.
 
 ### Tertiary
-- **Contact Blue** (`line-contact`; dark `line-contact-dark`): the line of the Contact station and the end-of-line dot in the footer. It also paints the global keyboard focus outline (3px, 3px offset) on every station, so focus stays one recognizable color.
+- **Contact Violet** (`line-contact`; dark `line-contact-dark`): the line of the Contact station and the end-of-line dot in the footer.
 - **TPM Teal** (`line-case-tpm`): the TPM Plus case's own line on its card and on its case page. Per-case lines are a system rule (each case is its own line); this one is a raw value in `src/data/cases.js` with no dark counterpart yet.
 
 ### Neutral
@@ -175,13 +193,20 @@ A neutral cool platform carrying four flat signal colors, one per line, plus per
 **Character:** A highway-signage sans used at heavy weight for every name a visitor navigates by, and at regular weight for reading. One family, contrast carried by weight and size.
 
 ### Hierarchy
-- **Display** (800, clamp(48px, 7.2vw, 96px), 0.95, -0.04em): the hero role line only. Balanced wrapping.
-- **Headline** (800, clamp(34px, 4.4vw, 60px), 1, -0.03em): station sign titles.
-- **Title** (800, clamp(26px, 2.4vw, 34px), 1.08, -0.025em): case card headlines; dialog titles at 26px.
-- **Subhead** (800, clamp(24px, 2.2vw, 30px), -0.02em): sub-blocks inside a station (achievements, skills, experience). Career entries step down to clamp(22px, 2vw, 28px).
-- **Lead** (400, clamp(17px, 1.4vw, 20px), 1.5): station subtitles, capped at 60ch; hero tagline at clamp(18px, 1.6vw, 22px), 34ch; about text up to 21px, 64ch.
-- **Body** (400, 16px, 1.6): summaries, career bullets (72ch max), dialog text.
-- **Label** (700, 13–15px): stop names, metadata, buttons (16px), chips (15px / 600). Sentence case, no uppercase tracking.
+Every size is a token in `src/style/tokens.css` (`--t-*`), named for its job. Each role has one size; adjacent roles differ by size and weight together.
+- **Display** (`--t-display`, 800, clamp(48px, 7.2vw, 96px), 0.95, -0.04em): the hero role line only.
+- **Headline** (`--t-headline`, 800, clamp(34px, 4.4vw, 60px), 1, -0.03em): station sign titles.
+- **Title** (`--t-title`, 800, clamp(26px, 2.4vw, 34px), 1.08, -0.025em): case card headlines.
+- **Figure** (`--t-figure`, 800, clamp(30px, 2.8vw, 40px), 1.05, -0.03em): achievement values.
+- **Subhead** (`--t-subhead`, 800, clamp(24px, 2.2vw, 30px), -0.02em): blocks inside a station (achievements, skills, experience).
+- **Item** (`--t-item`, 800, clamp(20px, 1.8vw, 24px), 1.2): the title of one thing: a career entry, a project collection, the open project dialog.
+- **Lead** (`--t-lead`, 400, clamp(18px, 1.5vw, 21px), 1.5–1.6): hero tagline (34ch), station subtitles (60ch), about text (66ch).
+- **Name** (`--t-name`, 800, 18px): names you scan along: the brand, project titles, achievement titles, the portrait band, contact heading, mobile menu stops.
+- **Body** (`--t-body`, 400, 16px, 1.6): summaries, career bullets (72ch max), dialog text, buttons at 700.
+- **Small** (`--t-small`, 15px): supporting text under achievements, skill chips (600), hero stop names and station selector (700), career dates (800, tabular).
+- **Label** (`--t-label`, 14px, 600–700): metadata (case client, footer), header and case-line stop names, small actions. Sentence case, no uppercase tracking.
+
+Headings use `text-wrap: balance`, paragraphs and list items `text-wrap: pretty`. In dark theme, reading text gets +0.01em tracking. The fallback face "Overpass Fallback" (local Arial, ascent 88%, descent 38%, size-adjust 100%, measured in Chrome) keeps the swap from reflowing.
 
 ### Named Rules
 **The Heavy Names Rule.** Anything you navigate by (station titles, stop names, the brand, buttons, active map stop) is set at 700–800. Reading copy stays at 400 in `ink-2`.
@@ -215,7 +240,7 @@ Two geometries do all the work: the circle and the rounded stroke. Stops, discs,
 ### Buttons
 Rounded, heavy and signal-colored only when primary.
 - **Shape:** full pill (999px), min-height 48px (52px at the hero route end, 42px in the header), 0 22px padding, 2px border, 16px / 700 label with an optional small trailing or leading icon.
-- **Line (primary):** background is the station's `--line`, falling back to Case Magenta; text `on-line`. Hover brightens 8% on fine pointers.
+- **Line (primary):** background is the station's `--line`, falling back to Case Blue; text `on-line`. Hover brightens 8% on fine pointers.
 - **Ghost (secondary):** transparent, `ink` text, 2px `rule` border; hover turns the border `ink`.
 - **Press:** scale 0.97 over 160ms ease-out. Disabled is 45% opacity, no press.
 - **Icon button:** 44px circle, `ink` pictogram, hover fills `rule`. Used for theme, language and social links.
@@ -230,7 +255,7 @@ Rounded, heavy and signal-colored only when primary.
 - **Project tile:** 16:10 media frame, 16px corners, `rule` border; hover lifts 3px with the shadow and crossfades the still to its animated preview.
 
 ### Inputs / Fields
-Vuetify outlined fields stacked in a 16px grid, focus color `primary` (Case Magenta). Submit is a line button inheriting Contact Blue.
+Vuetify outlined fields stacked in a 16px grid, focus color `primary` (Case Blue). Submit is a line button inheriting Contact Violet.
 
 ### Navigation
 - **Header line map:** sticky, transparent at the top, `ground` with a 1px `rule` underline once scrolled. Five stations at 108px pitch on a 3px `rule` rail; each stop is a 21px hollow ring with a 14px / 600 name. Active and hovered stops ring in their own line color, the active name turns `ink` at 800.

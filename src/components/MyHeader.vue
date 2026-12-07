@@ -2,7 +2,9 @@
   <header class="hdr" :class="{ scrolled: haveScroll }">
     <div class="hdr-in">
       <button type="button" class="hdr-icon d-md-none" :aria-label="$t('menu')" :aria-expanded="String(drawer)" @click="drawer = !drawer">
-        <v-icon>{{ drawer ? "mdi-close" : "mdi-menu" }}</v-icon>
+        <transition name="icon-swap" mode="out-in">
+          <v-icon :key="String(drawer)">{{ drawer ? "mdi-close" : "mdi-menu" }}</v-icon>
+        </transition>
       </button>
 
       <a href="#home" class="brand" @click.prevent="go('#home')">Fernando R. Ruelas</a>
@@ -32,7 +34,9 @@
           {{ $i18n.locale === "es" ? "EN" : "ES" }}
         </button>
         <button type="button" class="hdr-icon" :aria-label="$t('theme')" @click="toggleDarkMode">
-          <v-icon>{{ isDark ? "mdi-weather-sunny" : "mdi-weather-night" }}</v-icon>
+          <transition name="icon-swap" mode="out-in">
+            <v-icon :key="String(isDark)">{{ isDark ? "mdi-weather-sunny" : "mdi-weather-night" }}</v-icon>
+          </transition>
         </button>
         <a class="btn btn-ghost hdr-cv d-none d-sm-inline-flex" :href="cvUrl" download="Fernando_Rodriguez_CV_UX_Designer_en.pdf">
           <v-icon small>mdi-download</v-icon>{{ $t("downloadCV") }}
@@ -117,7 +121,8 @@ export default {
       for (const section of this.items) {
         const el = document.querySelector(section.id);
         if (el) {
-          const top = el.offsetTop - 120;
+          // La estación se activa cuando su inicio cruza el 40% superior de la pantalla
+          const top = el.getBoundingClientRect().top + y - window.innerHeight * 0.4;
           if (y >= top && y < top + el.offsetHeight) this.activeSection = section.id;
         }
       }
@@ -148,7 +153,7 @@ export default {
 }
 .brand {
   font-weight: 800;
-  font-size: 18px;
+  font-size: var(--t-name);
   letter-spacing: -0.01em;
   color: var(--ink) !important;
   text-decoration: none;
@@ -183,7 +188,7 @@ export default {
   height: 21px;
   pointer-events: none;
   transform: translateX(calc(var(--at) * 108px));
-  transition: transform 420ms var(--ease-in-out);
+  transition: transform 360ms var(--ease-in-out);
 }
 .line-map li.train::before {
   content: "";
@@ -218,7 +223,7 @@ export default {
   padding: 0 14px;
   text-decoration: none;
   color: var(--ink-2) !important;
-  font-size: 14px;
+  font-size: var(--t-label);
   font-weight: 600;
 }
 .stop-dot {
@@ -258,9 +263,12 @@ export default {
   place-items: center;
   color: var(--ink);
   font-weight: 800;
-  font-size: 14px;
+  font-size: var(--t-label);
   text-decoration: none !important;
-  transition: background-color 160ms ease;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.hdr-icon:active {
+  transform: scale(0.95);
 }
 .hdr-icon .v-icon {
   color: var(--ink) !important;
@@ -302,7 +310,7 @@ export default {
   flex-direction: row;
   gap: 16px;
   padding: 10px 0;
-  font-size: 18px;
+  font-size: var(--t-name);
 }
 .drop-enter-active {
   transition: opacity 200ms ease, transform 240ms var(--ease-out);
@@ -315,7 +323,26 @@ export default {
   opacity: 0;
   transform: translateY(-6px);
 }
+/* Cambio de tema: el icono gira al salir y al entrar */
+.icon-swap-enter-active {
+  transition: opacity 140ms ease, transform 180ms var(--ease-out);
+}
+.icon-swap-leave-active {
+  transition: opacity 100ms ease, transform 120ms var(--ease-out);
+}
+.icon-swap-enter {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.9);
+}
+.icon-swap-leave-to {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.9);
+}
 @media (prefers-reduced-motion: reduce) {
+  .icon-swap-enter,
+  .icon-swap-leave-to {
+    transform: none;
+  }
   .stop-dot,
   .line-map li.train,
   .line-map li.train::before,

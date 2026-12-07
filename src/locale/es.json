@@ -783,5 +783,7 @@
     }
   },
   "loadFigma": "Ver diseño en Figma",
-  "figmaHint": "Se carga al hacer clic para que la página sea más rápida."
+  "figmaHint": "Se carga al hacer clic para que la página sea más rápida.",
+  "sending": "Enviando…",
+  "loadingFigma": "Cargando diseño…"
 }

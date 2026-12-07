@@ -107,7 +107,7 @@
 }
 .direct-title {
   font-weight: 800;
-  font-size: 18px;
+  font-size: var(--t-name);
   margin-bottom: 14px !important;
 }
 .direct ul {
@@ -115,14 +115,19 @@
   padding: 0 !important;
   margin: 0;
 }
+.direct-link:active {
+  transform: scale(0.98);
+}
 .direct-link {
+  transition: transform 160ms var(--ease-out);
   display: flex;
   align-items: center;
   gap: 12px;
   min-height: 48px;
   width: 100%;
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--t-body);
+  font-variant-numeric: tabular-nums;
   color: var(--ink) !important;
   text-decoration: none;
   text-align: left;
@@ -150,7 +155,7 @@
 }
 .foot-in p {
   margin: 0 !important;
-  font-size: 14px;
+  font-size: var(--t-label);
   font-weight: 600;
   color: var(--ink-2);
 }

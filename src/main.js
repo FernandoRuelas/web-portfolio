@@ -6,6 +6,10 @@ var VueScrollTo = require('vue-scrollto');
 import i18n from './i18n';
 import "./style/tokens.css";
 import VueMarqueeSlider from 'vue-marquee-slider';
+import drawRoute from './directives/drawRoute';
+
+Vue.directive('draw-route', drawRoute);
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 Vue.use(VueMarqueeSlider)
@@ -13,8 +17,9 @@ Vue.use(VueMarqueeSlider)
 // You can also pass in the default options
 Vue.use(VueScrollTo, {
      container: "body",
-     duration: 500,
-     easing: "ease",
+     // Desplazamiento entre estaciones: acelera y frena como un tren; sin animación con movimiento reducido
+     duration: reduceMotion ? 0 : 600,
+     easing: [0.77, 0, 0.175, 1],
      offset: -60,
      force: true,
      cancelable: true,

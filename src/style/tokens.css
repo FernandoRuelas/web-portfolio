@@ -1,4 +1,13 @@
 /* Sistema visual: señalética de transporte. Cada sección es una estación y tiene su línea de color. */
+/* Respaldo con las métricas de Overpass (medidas en Chrome): el texto no salta cuando carga la fuente */
+@font-face {
+  font-family: "Overpass Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 88%;
+  descent-override: 38%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: "Overpass";
   font-style: normal;
@@ -23,10 +32,10 @@
   --ground: #f1f4f8;
   --panel: #ffffff;
   --rule: #d5dce6;
-  --l-cases: #c8195f;
+  --l-cases: #1f5fd6;
   --l-projects: #e39a00;
   --l-exp: #11834a;
-  --l-contact: #1c57c7;
+  --l-contact: #6b3fc9;
   --on-line: #ffffff;
   --shadow: 0 18px 40px -24px rgba(19, 22, 26, 0.35);
 }
@@ -36,16 +45,29 @@
   --ground: #121a24;
   --panel: #1a2431;
   --rule: #2c3a4b;
-  --l-cases: #ff4d8d;
+  --l-cases: #5b8dff;
   --l-projects: #ffb627;
   --l-exp: #2fbf73;
-  --l-contact: #5b8dff;
+  --l-contact: #a487ff;
   --on-line: #0f1215;
   --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
 
 :root {
-  --font: "Overpass", system-ui, sans-serif;
+  --font: "Overpass", "Overpass Fallback", system-ui, sans-serif;
+
+  /* Escala tipográfica por función: cada tamaño tiene un solo trabajo */
+  --t-display: clamp(48px, 7.2vw, 96px); /* el título de la portada */
+  --t-headline: clamp(34px, 4.4vw, 60px); /* nombre de cada estación */
+  --t-title: clamp(26px, 2.4vw, 34px); /* frase de cada caso */
+  --t-figure: clamp(30px, 2.8vw, 40px); /* cifras y logros */
+  --t-subhead: clamp(24px, 2.2vw, 30px); /* subtítulos dentro de una estación */
+  --t-item: clamp(20px, 1.8vw, 24px); /* título de un elemento: puesto, colección, proyecto abierto */
+  --t-lead: clamp(18px, 1.5vw, 21px); /* texto de entrada */
+  --t-name: 18px; /* nombres que se recorren: marca, proyecto, logro */
+  --t-body: 16px;
+  --t-small: 15px; /* texto de apoyo, etiquetas de habilidades, paradas de la portada */
+  --t-label: 14px; /* metadatos y nombres de paradas pequeñas */
   --wrap: 1240px;
   --gutter: clamp(20px, 4vw, 56px);
   --section: clamp(88px, 11vw, 152px);
@@ -68,12 +90,29 @@
   font-family: var(--font) !important;
 }
 
+/* Cortes de línea: títulos equilibrados, párrafos sin palabras sueltas */
+.v-application h1,
+.v-application h2,
+.v-application h3,
+.v-application h4 {
+  text-wrap: balance;
+}
+.v-application p,
+.v-application li {
+  text-wrap: pretty;
+}
+/* Texto claro sobre fondo oscuro: un poco más de aire */
+.v-application.theme--dark p,
+.v-application.theme--dark li {
+  letter-spacing: 0.01em;
+}
+
 ::selection {
   background: var(--l-cases);
   color: var(--on-line);
 }
 :focus-visible {
-  outline: 3px solid var(--l-contact);
+  outline: 3px solid var(--l-cases);
   outline-offset: 3px;
 }
 html {
@@ -114,7 +153,7 @@ html {
   font-size: 28px !important;
 }
 .sign-title {
-  font-size: clamp(34px, 4.4vw, 60px);
+  font-size: var(--t-headline);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -122,7 +161,7 @@ html {
   text-wrap: balance;
 }
 .sign-sub {
-  font-size: clamp(17px, 1.4vw, 20px);
+  font-size: var(--t-lead);
   line-height: 1.5;
   color: var(--ink-2);
   max-width: 60ch;
@@ -151,7 +190,7 @@ html {
   border-radius: 999px;
   font-family: var(--font);
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--t-body);
   text-decoration: none !important;
   cursor: pointer;
   transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;

@@ -78,7 +78,7 @@ export default {
   gap: clamp(32px, 5vw, 80px);
 }
 .hero-title {
-  font-size: clamp(48px, 7.2vw, 96px);
+  font-size: var(--t-display);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -86,7 +86,7 @@ export default {
   text-wrap: balance;
 }
 .hero-tag {
-  font-size: clamp(18px, 1.6vw, 22px);
+  font-size: var(--t-lead);
   line-height: 1.45;
   color: var(--ink-2);
   max-width: 34ch;
@@ -119,7 +119,8 @@ export default {
   border-radius: var(--route);
   background: var(--line);
   transform-origin: left center;
-  animation: route-draw 900ms var(--ease-out) 150ms both;
+  /* Acelera y frena como un tren: 800ms con ease-in-out */
+  animation: route-draw 800ms var(--ease-in-out) 150ms both;
 }
 .route-stops li {
   position: relative;
@@ -136,11 +137,23 @@ export default {
   border-radius: 50%;
   background: var(--ground);
   border: 5px solid var(--line);
-  animation: dot-in 320ms var(--ease-out) both;
-  animation-delay: calc(250ms + var(--i) * 140ms);
+  animation: dot-in 240ms var(--ease-out) both;
+}
+/* Cada parada aparece justo cuando la línea la alcanza (tiempos calculados sobre la curva) */
+.route-stops li:nth-child(1) .r-dot {
+  animation-delay: 420ms;
+}
+.route-stops li:nth-child(2) .r-dot {
+  animation-delay: 510ms;
+}
+.route-stops li:nth-child(3) .r-dot {
+  animation-delay: 550ms;
+}
+.route-stops li:nth-child(4) .r-dot {
+  animation-delay: 635ms;
 }
 .r-name {
-  font-size: 15px;
+  font-size: var(--t-small);
   font-weight: 700;
   color: var(--ink);
 }
@@ -149,7 +162,7 @@ export default {
   margin-left: 14px;
   position: relative;
   /* Llega al final, cuando el riel ya alcanzó el botón */
-  animation: end-in 420ms var(--ease-out) 820ms both;
+  animation: end-in 300ms var(--ease-out) 800ms both;
 }
 @keyframes end-in {
   from {
@@ -164,7 +177,7 @@ export default {
 }
 @keyframes dot-in {
   from {
-    transform: scale(0.6);
+    transform: scale(0.7);
     opacity: 0;
   }
 }
@@ -222,7 +235,7 @@ export default {
   background: var(--line);
   color: var(--on-line);
   font-weight: 800;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: var(--t-name);
 }
 @media (max-width: 959px) {
   .hero-grid {

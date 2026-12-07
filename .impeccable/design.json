@@ -81,7 +81,7 @@
       },
       "line-cases": {
         "role": "primary",
-        "displayName": "Case Magenta",
+        "displayName": "Case Blue",
         "tonalRamp": [
           "oklch(15% 0.095 0)",
           "oklch(25% 0.124 0)",
@@ -126,7 +126,7 @@
       },
       "line-contact": {
         "role": "tertiary",
-        "displayName": "Contact Blue",
+        "displayName": "Contact Violet",
         "tonalRamp": [
           "oklch(15% 0.082 262)",
           "oklch(25% 0.106 262)",
@@ -246,7 +246,7 @@
       },
       "line-cases-dark": {
         "role": "primary",
-        "displayName": "Case Magenta (dark)",
+        "displayName": "Case Blue (dark)",
         "theme": "dark",
         "tonalRamp": [
           "oklch(15% 0.095 0)",
@@ -291,7 +291,7 @@
       },
       "line-contact-dark": {
         "role": "tertiary",
-        "displayName": "Contact Blue (dark)",
+        "displayName": "Contact Violet (dark)",
         "theme": "dark",
         "tonalRamp": [
           "oklch(15% 0.082 262)",
@@ -431,7 +431,7 @@
       "refersTo": "button-line",
       "description": "Primary action; takes the station's line color.",
       "html": "<a class=\"ds-btn-line\" href=\"#\">Ver casos <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z\"/></svg></a>",
-      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--font,'Overpass',system-ui,sans-serif);font-weight:700;font-size:16px;text-decoration:none;background:var(--line,var(--l-cases,#c8195f));color:var(--on-line,#fff);border:2px solid transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}.ds-btn-line:hover{filter:brightness(1.08)}.ds-btn-line:active{transform:scale(0.97)}.ds-btn-line:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn-line{transition:none}}"
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--font,'Overpass',system-ui,sans-serif);font-weight:700;font-size:16px;text-decoration:none;background:var(--line,var(--l-cases,#1f5fd6));color:var(--on-line,#fff);border:2px solid transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}.ds-btn-line:hover{filter:brightness(1.08)}.ds-btn-line:active{transform:scale(0.97)}.ds-btn-line:focus-visible{outline:3px solid var(--l-contact,#6b3fc9);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn-line{transition:none}}"
     },
     {
       "name": "Ghost Button",
@@ -439,14 +439,14 @@
       "refersTo": "button-ghost",
       "description": "Secondary action such as Download CV.",
       "html": "<a class=\"ds-btn-ghost\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z\"/></svg>Descargar CV</a>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--font,'Overpass',system-ui,sans-serif);font-weight:700;font-size:16px;text-decoration:none;background:transparent;color:var(--ink,#13161a);border:2px solid var(--rule,#d5dce6);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease}.ds-btn-ghost:hover{border-color:var(--ink,#13161a)}.ds-btn-ghost:active{transform:scale(0.97)}.ds-btn-ghost:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn-ghost{transition:none}}"
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--font,'Overpass',system-ui,sans-serif);font-weight:700;font-size:16px;text-decoration:none;background:transparent;color:var(--ink,#13161a);border:2px solid var(--rule,#d5dce6);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease}.ds-btn-ghost:hover{border-color:var(--ink,#13161a)}.ds-btn-ghost:active{transform:scale(0.97)}.ds-btn-ghost:focus-visible{outline:3px solid var(--l-contact,#6b3fc9);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn-ghost{transition:none}}"
     },
     {
       "name": "Station Sign",
       "kind": "custom",
       "refersTo": "sign-disc",
       "description": "Section header: line-colored disc with one pictogram beside the station title.",
-      "html": "<div class=\"ds-sign\" style=\"--line:var(--l-cases,#c8195f)\"><span class=\"ds-sign-disc\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><path d=\"M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5\"/></svg></span><h2 class=\"ds-sign-title\">Casos UX</h2></div>",
+      "html": "<div class=\"ds-sign\" style=\"--line:var(--l-cases,#1f5fd6)\"><span class=\"ds-sign-disc\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><path d=\"M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5\"/></svg></span><h2 class=\"ds-sign-title\">Casos UX</h2></div>",
       "css": ".ds-sign{display:flex;align-items:center;gap:18px;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-sign-disc{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--on-line,#fff)}.ds-sign-title{margin:0;font-size:clamp(34px,4.4vw,60px);font-weight:800;line-height:1;letter-spacing:-0.03em;color:var(--ink,#13161a)}"
     },
     {
@@ -454,7 +454,7 @@
       "kind": "custom",
       "refersTo": "route-stop",
       "description": "Any ordered sequence: 6px rounded route with 26px ringed stops.",
-      "html": "<ol class=\"ds-route\" style=\"--line:var(--l-cases,#c8195f)\"><li><span class=\"ds-dot\"></span>Descubrir</li><li><span class=\"ds-dot\"></span>Definir</li><li><span class=\"ds-dot\"></span>Desarrollar</li><li class=\"on\"><span class=\"ds-dot\"></span>Entregar</li></ol>",
+      "html": "<ol class=\"ds-route\" style=\"--line:var(--l-cases,#1f5fd6)\"><li><span class=\"ds-dot\"></span>Descubrir</li><li><span class=\"ds-dot\"></span>Definir</li><li><span class=\"ds-dot\"></span>Desarrollar</li><li class=\"on\"><span class=\"ds-dot\"></span>Entregar</li></ol>",
       "css": ".ds-route{position:relative;display:flex;list-style:none;padding:0;margin:0;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-route::before{content:'';position:absolute;left:50px;right:50px;top:10px;height:6px;border-radius:6px;background:var(--line)}.ds-route li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:100px;font-size:15px;font-weight:700;color:var(--ink,#13161a)}.ds-dot{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:5px solid var(--line);transition:background-color 160ms ease}.ds-route li.on .ds-dot,.ds-route li:hover .ds-dot{background:var(--line)}"
     },
     {
@@ -462,7 +462,7 @@
       "kind": "card",
       "refersTo": "case-card",
       "description": "UX case entry: preview well, the case's own line across the edge, headline and summary.",
-      "html": "<article class=\"ds-case\" style=\"--line:var(--l-cases,#c8195f)\" tabindex=\"0\"><div class=\"ds-case-visual\"></div><ol class=\"ds-case-line\"><li><i></i>Descubrir</li><li><i></i>Definir</li><li><i></i>Desarrollar</li><li><i></i>Entregar</li></ol><div class=\"ds-case-body\"><p class=\"ds-case-client\">Fitmentor AI</p><h3 class=\"ds-case-quote\">Una decisión de producto, contada entera</h3><p class=\"ds-case-summary\">Resumen de tres líneas del problema, la investigación y la decisión.</p><span class=\"ds-case-more\">Ver caso &rarr;</span></div></article>",
+      "html": "<article class=\"ds-case\" style=\"--line:var(--l-cases,#1f5fd6)\" tabindex=\"0\"><div class=\"ds-case-visual\"></div><ol class=\"ds-case-line\"><li><i></i>Descubrir</li><li><i></i>Definir</li><li><i></i>Desarrollar</li><li><i></i>Entregar</li></ol><div class=\"ds-case-body\"><p class=\"ds-case-client\">Fitmentor AI</p><h3 class=\"ds-case-quote\">Una decisión de producto, contada entera</h3><p class=\"ds-case-summary\">Resumen de tres líneas del problema, la investigación y la decisión.</p><span class=\"ds-case-more\">Ver caso &rarr;</span></div></article>",
       "css": ".ds-case{position:relative;display:flex;flex-direction:column;max-width:440px;background:var(--panel,#fff);border:1px solid var(--rule,#d5dce6);border-radius:24px;overflow:hidden;font-family:var(--font,'Overpass',system-ui,sans-serif);color:var(--ink,#13161a);transition:box-shadow 240ms cubic-bezier(0.23,1,0.32,1),border-color 240ms ease}.ds-case:hover{box-shadow:var(--shadow,0 18px 40px -24px rgba(19,22,26,.35));border-color:var(--line)}.ds-case:focus-visible{outline:3px solid var(--line);outline-offset:3px}.ds-case-visual{height:180px;background:var(--ground,#f1f4f8)}.ds-case-line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:-13px 0 0;padding:0 24px}.ds-case-line::before{content:'';position:absolute;left:24px;right:24px;top:10px;height:6px;border-radius:6px;background:var(--line)}.ds-case-line li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2,#48505c)}.ds-case-line li:first-child{align-items:flex-start}.ds-case-line li:last-child{align-items:flex-end}.ds-case-line i{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--panel,#fff);border:5px solid var(--line);transition:background-color 160ms ease}.ds-case:hover .ds-case-line i{background:var(--line)}.ds-case:hover li:nth-child(2) i{transition-delay:90ms}.ds-case:hover li:nth-child(3) i{transition-delay:180ms}.ds-case:hover li:nth-child(4) i{transition-delay:270ms}.ds-case-body{padding:22px 28px 28px}.ds-case-client{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink-2,#48505c)}.ds-case-quote{margin:0 0 14px;font-size:clamp(26px,2.4vw,34px);font-weight:800;line-height:1.08;letter-spacing:-0.025em}.ds-case-summary{margin:0 0 24px;font-size:16px;line-height:1.6;color:var(--ink-2,#48505c)}.ds-case-more{font-weight:800}@media (prefers-reduced-motion:reduce){.ds-case:hover li i{transition-delay:0ms!important}}"
     },
     {
@@ -471,15 +471,15 @@
       "refersTo": "route-stop",
       "description": "Collection switch drawn as three stops on a short route.",
       "html": "<div class=\"ds-seg\" role=\"tablist\" style=\"--line:var(--l-projects,#e39a00)\"><button class=\"ds-seg-btn on\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-seg-dot\"></span>Proyectos</button><button class=\"ds-seg-btn\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-seg-dot\"></span>Diseño web</button><button class=\"ds-seg-btn\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-seg-dot\"></span>Diseño móvil</button></div>",
-      "css": ".ds-seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-seg::before{content:'';position:absolute;left:16.66%;right:16.66%;top:11px;height:6px;border-radius:6px;background:var(--line)}.ds-seg-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:44px;background:none;border:0;font:inherit;font-weight:700;font-size:15px;color:var(--ink-2,#48505c);cursor:pointer;transition:color 160ms ease}.ds-seg-btn:hover{color:var(--ink,#13161a)}.ds-seg-btn:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}.ds-seg-dot{width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:5px solid var(--line);transition:background-color 160ms ease,transform 200ms cubic-bezier(0.23,1,0.32,1)}.ds-seg-btn.on{color:var(--ink,#13161a);font-weight:800}.ds-seg-btn.on .ds-seg-dot{background:var(--line);transform:scale(1.12)}"
+      "css": ".ds-seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-seg::before{content:'';position:absolute;left:16.66%;right:16.66%;top:11px;height:6px;border-radius:6px;background:var(--line)}.ds-seg-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:44px;background:none;border:0;font:inherit;font-weight:700;font-size:15px;color:var(--ink-2,#48505c);cursor:pointer;transition:color 160ms ease}.ds-seg-btn:hover{color:var(--ink,#13161a)}.ds-seg-btn:focus-visible{outline:3px solid var(--l-contact,#6b3fc9);outline-offset:3px}.ds-seg-dot{width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:5px solid var(--line);transition:background-color 160ms ease,transform 200ms cubic-bezier(0.23,1,0.32,1)}.ds-seg-btn.on{color:var(--ink,#13161a);font-weight:800}.ds-seg-btn.on .ds-seg-dot{background:var(--line);transform:scale(1.12)}"
     },
     {
       "name": "Header Line Map",
       "kind": "nav",
       "refersTo": "route-stop",
       "description": "Sticky header navigation: stations on a 3px rail with a sliding train marker.",
-      "html": "<nav class=\"ds-map\"><ol style=\"--at:1\"><li class=\"ds-train\" style=\"--line:var(--l-cases,#c8195f)\"></li><li style=\"--line:var(--ink,#13161a)\"><a href=\"#\"><span class=\"ds-stop\"></span>Inicio</a></li><li style=\"--line:var(--l-cases,#c8195f)\"><a href=\"#\" class=\"on\"><span class=\"ds-stop\"></span>Casos UX</a></li><li style=\"--line:var(--l-projects,#e39a00)\"><a href=\"#\"><span class=\"ds-stop\"></span>Proyectos</a></li><li style=\"--line:var(--l-exp,#11834a)\"><a href=\"#\"><span class=\"ds-stop\"></span>Sobre mí</a></li><li style=\"--line:var(--l-contact,#1c57c7)\"><a href=\"#\"><span class=\"ds-stop\"></span>Contacto</a></li></ol></nav>",
-      "css": ".ds-map ol{position:relative;display:flex;list-style:none;margin:0;padding:0;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-map li{position:relative;width:108px}.ds-map li:not(.ds-train):not(:last-child)::after{content:'';position:absolute;left:50%;width:100%;top:9px;height:3px;background:var(--rule,#d5dce6)}.ds-map a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink-2,#48505c);text-decoration:none}.ds-map a:hover,.ds-map a.on{color:var(--ink,#13161a)}.ds-map a.on{font-weight:800}.ds-map a:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}.ds-stop{width:21px;height:21px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:3px solid var(--rule,#d5dce6);transition:border-color 220ms cubic-bezier(0.23,1,0.32,1)}.ds-map a:hover .ds-stop,.ds-map a.on .ds-stop{border-color:var(--line)}.ds-map li.ds-train{position:absolute;z-index:2;left:0;top:0;height:21px;pointer-events:none;transform:translateX(calc(var(--at)*108px));transition:transform 420ms cubic-bezier(0.77,0,0.175,1)}.ds-train::before{content:'';position:absolute;left:50%;top:0;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;background:var(--line);transform:scale(1.1)}@media (prefers-reduced-motion:reduce){.ds-map li.ds-train,.ds-stop{transition:none}}"
+      "html": "<nav class=\"ds-map\"><ol style=\"--at:1\"><li class=\"ds-train\" style=\"--line:var(--l-cases,#1f5fd6)\"></li><li style=\"--line:var(--ink,#13161a)\"><a href=\"#\"><span class=\"ds-stop\"></span>Inicio</a></li><li style=\"--line:var(--l-cases,#1f5fd6)\"><a href=\"#\" class=\"on\"><span class=\"ds-stop\"></span>Casos UX</a></li><li style=\"--line:var(--l-projects,#e39a00)\"><a href=\"#\"><span class=\"ds-stop\"></span>Proyectos</a></li><li style=\"--line:var(--l-exp,#11834a)\"><a href=\"#\"><span class=\"ds-stop\"></span>Sobre mí</a></li><li style=\"--line:var(--l-contact,#6b3fc9)\"><a href=\"#\"><span class=\"ds-stop\"></span>Contacto</a></li></ol></nav>",
+      "css": ".ds-map ol{position:relative;display:flex;list-style:none;margin:0;padding:0;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-map li{position:relative;width:108px}.ds-map li:not(.ds-train):not(:last-child)::after{content:'';position:absolute;left:50%;width:100%;top:9px;height:3px;background:var(--rule,#d5dce6)}.ds-map a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink-2,#48505c);text-decoration:none}.ds-map a:hover,.ds-map a.on{color:var(--ink,#13161a)}.ds-map a.on{font-weight:800}.ds-map a:focus-visible{outline:3px solid var(--l-contact,#6b3fc9);outline-offset:3px}.ds-stop{width:21px;height:21px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:3px solid var(--rule,#d5dce6);transition:border-color 220ms cubic-bezier(0.23,1,0.32,1)}.ds-map a:hover .ds-stop,.ds-map a.on .ds-stop{border-color:var(--line)}.ds-map li.ds-train{position:absolute;z-index:2;left:0;top:0;height:21px;pointer-events:none;transform:translateX(calc(var(--at)*108px));transition:transform 420ms cubic-bezier(0.77,0,0.175,1)}.ds-train::before{content:'';position:absolute;left:50%;top:0;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;background:var(--line);transform:scale(1.1)}@media (prefers-reduced-motion:reduce){.ds-map li.ds-train,.ds-stop{transition:none}}"
     },
     {
       "name": "Chip",

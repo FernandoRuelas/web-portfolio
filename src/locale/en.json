@@ -783,5 +783,7 @@
     }
   },
   "loadFigma": "View design in Figma",
-  "figmaHint": "Loads on click so the page stays fast."
+  "figmaHint": "Loads on click so the page stays fast.",
+  "sending": "Sending…",
+  "loadingFigma": "Loading design…"
 }

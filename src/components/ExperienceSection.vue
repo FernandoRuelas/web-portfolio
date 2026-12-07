@@ -3,8 +3,8 @@
     <h3 class="sub-title">{{ $t("experience") }}</h3>
 
     <!-- Trayectoria como línea vertical: cada etapa es una estación -->
-    <ol class="exp-line">
-      <li v-for="(year, i) in years" :key="i" class="exp-stop">
+    <ol v-draw-route class="exp-line">
+      <li v-for="(year, i) in years" :key="i" class="exp-stop" :style="{ '--k': i }">
         <span class="exp-dot" aria-hidden="true"></span>
         <p class="exp-when">{{ year.year }} – {{ year.endYear }}</p>
         <h4 class="exp-title">{{ year.title }}</h4>
@@ -50,6 +50,8 @@ export default {
   margin: 0;
 }
 .exp-line::before {
+  transform-origin: center top;
+  transition: transform 800ms var(--ease-in-out);
   content: "";
   position: absolute;
   left: 10px;
@@ -75,16 +77,26 @@ export default {
   border-radius: 50%;
   background: var(--ground);
   border: 5px solid var(--line);
+  transition: opacity 200ms ease, transform 240ms var(--ease-out);
+  transition-delay: calc(80ms + var(--k) * 420ms);
+}
+.exp-line.route-pending::before {
+  transform: scaleY(0);
+}
+.exp-line.route-pending .exp-dot {
+  opacity: 0;
+  transform: scale(0.7);
+  transition-delay: 0ms;
 }
 .exp-when {
   font-weight: 800;
-  font-size: 15px;
+  font-size: var(--t-small);
   color: var(--ink-2);
   margin-bottom: 6px !important;
   font-variant-numeric: tabular-nums;
 }
 .exp-title {
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: var(--t-item);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -95,7 +107,7 @@ export default {
   max-width: 72ch;
 }
 .exp-list li {
-  font-size: 16px;
+  font-size: var(--t-body);
   line-height: 1.6;
   color: var(--ink-2);
   margin-bottom: 8px;

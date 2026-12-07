@@ -15,8 +15,8 @@
 
       <!-- Logros: cuatro paradas sobre la misma línea -->
       <h3 class="sub-title">{{ $t("achievementsWork") }}</h3>
-      <ol class="achv">
-        <li v-for="(item, index) in achievements" :key="index">
+      <ol v-draw-route class="achv">
+        <li v-for="(item, index) in achievements" :key="index" :style="{ '--k': index }">
           <span class="achv-dot" aria-hidden="true"></span>
           <p class="achv-value">{{ item.value }}</p>
           <p class="achv-title">{{ item.title }}</p>
@@ -75,13 +75,13 @@ export default {
   margin: 8px 0 0 70px;
 }
 .about-text {
-  font-size: clamp(18px, 1.5vw, 21px);
-  line-height: 1.65;
-  max-width: 64ch;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  max-width: 66ch;
   margin: 0 !important;
 }
 .sub-title {
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: var(--t-subhead);
   font-weight: 800;
   letter-spacing: -0.02em;
   margin: clamp(72px, 8vw, 104px) 0 28px;
@@ -97,7 +97,10 @@ export default {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
 }
+/* Se dibuja una vez al entrar en pantalla (ver v-draw-route) */
 .achv::before {
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-in-out);
   content: "";
   position: absolute;
   left: 0;
@@ -111,6 +114,18 @@ export default {
   position: relative;
 }
 .achv-dot {
+  transition: opacity 200ms ease, transform 240ms var(--ease-out);
+  transition-delay: calc(120ms + var(--k) * 160ms);
+}
+.achv.route-pending::before {
+  transform: scaleX(0);
+}
+.achv.route-pending .achv-dot {
+  opacity: 0;
+  transform: scale(0.7);
+  transition-delay: 0ms;
+}
+.achv-dot {
   display: block;
   width: 26px;
   height: 26px;
@@ -120,7 +135,7 @@ export default {
   margin-bottom: 22px;
 }
 .achv-value {
-  font-size: clamp(30px, 2.8vw, 40px);
+  font-size: var(--t-figure);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -131,11 +146,11 @@ export default {
 }
 .achv-title {
   font-weight: 800;
-  font-size: 17px;
+  font-size: var(--t-name);
   margin-bottom: 6px !important;
 }
 .achv-text {
-  font-size: 15px;
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--ink-2);
   margin: 0 !important;
@@ -167,7 +182,7 @@ export default {
   gap: 8px;
 }
 .skill-row li {
-  font-size: 15px;
+  font-size: var(--t-small);
   font-weight: 600;
   padding: 5px 12px;
   border-radius: 999px;
@@ -199,6 +214,10 @@ export default {
     bottom: 12px;
     width: var(--route);
     height: auto;
+    transform-origin: center top;
+  }
+  .achv.route-pending::before {
+    transform: scaleY(0);
   }
   .achv li {
     padding-left: 52px;
