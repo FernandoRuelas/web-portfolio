@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T02:08:06.249Z",
+  "title": "Design System: Fernando R. Ruelas — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Signal Ink",
+        "tonalRamp": [
+          "oklch(15% 0.005 250)",
+          "oklch(25% 0.006 250)",
+          "oklch(35% 0.007 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.006 250)",
+          "oklch(95% 0.005 250)"
+        ],
+        "darkCounterpart": "ink-dark"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Platform Grey Ink",
+        "tonalRamp": [
+          "oklch(15% 0.009 255)",
+          "oklch(25% 0.012 255)",
+          "oklch(35% 0.015 255)",
+          "oklch(48% 0.018 255)",
+          "oklch(60% 0.019 255)",
+          "oklch(72% 0.015 255)",
+          "oklch(84% 0.012 255)",
+          "oklch(95% 0.009 255)"
+        ],
+        "darkCounterpart": "ink-2-dark"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Platform Ground",
+        "tonalRamp": [
+          "oklch(15% 0.005 250)",
+          "oklch(25% 0.006 250)",
+          "oklch(35% 0.007 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.006 250)",
+          "oklch(95% 0.005 250)"
+        ],
+        "darkCounterpart": "ground-dark"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "tonalRamp": [
+          "oklch(15% 0.002 250)",
+          "oklch(25% 0.003 250)",
+          "oklch(35% 0.004 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.005 250)",
+          "oklch(72% 0.004 250)",
+          "oklch(84% 0.003 250)",
+          "oklch(95% 0.002 250)"
+        ],
+        "darkCounterpart": "panel-dark"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rail Grey",
+        "tonalRamp": [
+          "oklch(15% 0.009 255)",
+          "oklch(25% 0.012 255)",
+          "oklch(35% 0.015 255)",
+          "oklch(48% 0.018 255)",
+          "oklch(60% 0.019 255)",
+          "oklch(72% 0.015 255)",
+          "oklch(84% 0.012 255)",
+          "oklch(95% 0.009 255)"
+        ],
+        "darkCounterpart": "rule-dark"
+      },
+      "line-cases": {
+        "role": "primary",
+        "displayName": "Case Magenta",
+        "tonalRamp": [
+          "oklch(15% 0.095 0)",
+          "oklch(25% 0.124 0)",
+          "oklch(35% 0.153 0)",
+          "oklch(48% 0.190 0)",
+          "oklch(60% 0.196 0)",
+          "oklch(72% 0.161 0)",
+          "oklch(84% 0.127 0)",
+          "oklch(95% 0.095 0)"
+        ],
+        "darkCounterpart": "line-cases-dark"
+      },
+      "line-projects": {
+        "role": "secondary",
+        "displayName": "Project Amber",
+        "tonalRamp": [
+          "oklch(15% 0.077 72)",
+          "oklch(25% 0.100 72)",
+          "oklch(35% 0.124 72)",
+          "oklch(48% 0.154 72)",
+          "oklch(60% 0.158 72)",
+          "oklch(72% 0.131 72)",
+          "oklch(84% 0.103 72)",
+          "oklch(95% 0.077 72)"
+        ],
+        "darkCounterpart": "line-projects-dark"
+      },
+      "line-exp": {
+        "role": "secondary",
+        "displayName": "Experience Green",
+        "tonalRamp": [
+          "oklch(15% 0.064 155)",
+          "oklch(25% 0.083 155)",
+          "oklch(35% 0.102 155)",
+          "oklch(48% 0.127 155)",
+          "oklch(60% 0.130 155)",
+          "oklch(72% 0.108 155)",
+          "oklch(84% 0.085 155)",
+          "oklch(95% 0.064 155)"
+        ],
+        "darkCounterpart": "line-exp-dark"
+      },
+      "line-contact": {
+        "role": "tertiary",
+        "displayName": "Contact Blue",
+        "tonalRamp": [
+          "oklch(15% 0.082 262)",
+          "oklch(25% 0.106 262)",
+          "oklch(35% 0.131 262)",
+          "oklch(48% 0.163 262)",
+          "oklch(60% 0.168 262)",
+          "oklch(72% 0.138 262)",
+          "oklch(84% 0.109 262)",
+          "oklch(95% 0.082 262)"
+        ],
+        "darkCounterpart": "line-contact-dark"
+      },
+      "line-case-tpm": {
+        "role": "tertiary",
+        "displayName": "TPM Teal",
+        "tonalRamp": [
+          "oklch(15% 0.045 195)",
+          "oklch(25% 0.059 195)",
+          "oklch(35% 0.073 195)",
+          "oklch(48% 0.090 195)",
+          "oklch(60% 0.093 195)",
+          "oklch(72% 0.077 195)",
+          "oklch(84% 0.060 195)",
+          "oklch(95% 0.045 195)"
+        ],
+        "note": "Raw value in src/data/cases.js; no dark counterpart yet."
+      },
+      "on-line": {
+        "role": "neutral Amber is the exception: in the Projects station --on-line is ink (#13161a), because white on amber falls below 3:1.",
+        "displayName": "On-Line",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(25% 0.000 250)",
+          "oklch(35% 0.000 250)",
+          "oklch(48% 0.000 250)",
+          "oklch(60% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ],
+        "darkCounterpart": "on-line-dark"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Signal Ink (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.005 250)",
+          "oklch(25% 0.006 250)",
+          "oklch(35% 0.007 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.006 250)",
+          "oklch(95% 0.005 250)"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Platform Grey Ink (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.009 255)",
+          "oklch(25% 0.012 255)",
+          "oklch(35% 0.015 255)",
+          "oklch(48% 0.018 255)",
+          "oklch(60% 0.019 255)",
+          "oklch(72% 0.015 255)",
+          "oklch(84% 0.012 255)",
+          "oklch(95% 0.009 255)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Deep Slate Ground",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.005 250)",
+          "oklch(25% 0.006 250)",
+          "oklch(35% 0.007 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.006 250)",
+          "oklch(95% 0.005 250)"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Slate Panel",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.002 250)",
+          "oklch(25% 0.003 250)",
+          "oklch(35% 0.004 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.005 250)",
+          "oklch(72% 0.004 250)",
+          "oklch(84% 0.003 250)",
+          "oklch(95% 0.002 250)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rail Slate",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.009 255)",
+          "oklch(25% 0.012 255)",
+          "oklch(35% 0.015 255)",
+          "oklch(48% 0.018 255)",
+          "oklch(60% 0.019 255)",
+          "oklch(72% 0.015 255)",
+          "oklch(84% 0.012 255)",
+          "oklch(95% 0.009 255)"
+        ]
+      },
+      "line-cases-dark": {
+        "role": "primary",
+        "displayName": "Case Magenta (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.095 0)",
+          "oklch(25% 0.124 0)",
+          "oklch(35% 0.153 0)",
+          "oklch(48% 0.190 0)",
+          "oklch(60% 0.196 0)",
+          "oklch(72% 0.161 0)",
+          "oklch(84% 0.127 0)",
+          "oklch(95% 0.095 0)"
+        ]
+      },
+      "line-projects-dark": {
+        "role": "secondary",
+        "displayName": "Project Amber (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.077 72)",
+          "oklch(25% 0.100 72)",
+          "oklch(35% 0.124 72)",
+          "oklch(48% 0.154 72)",
+          "oklch(60% 0.158 72)",
+          "oklch(72% 0.131 72)",
+          "oklch(84% 0.103 72)",
+          "oklch(95% 0.077 72)"
+        ]
+      },
+      "line-exp-dark": {
+        "role": "secondary",
+        "displayName": "Experience Green (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.064 155)",
+          "oklch(25% 0.083 155)",
+          "oklch(35% 0.102 155)",
+          "oklch(48% 0.127 155)",
+          "oklch(60% 0.130 155)",
+          "oklch(72% 0.108 155)",
+          "oklch(84% 0.085 155)",
+          "oklch(95% 0.064 155)"
+        ]
+      },
+      "line-contact-dark": {
+        "role": "tertiary",
+        "displayName": "Contact Blue (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.082 262)",
+          "oklch(25% 0.106 262)",
+          "oklch(35% 0.131 262)",
+          "oklch(48% 0.163 262)",
+          "oklch(60% 0.168 262)",
+          "oklch(72% 0.138 262)",
+          "oklch(84% 0.109 262)",
+          "oklch(95% 0.082 262)"
+        ]
+      },
+      "on-line-dark": {
+        "role": "neutral",
+        "displayName": "On-Line (dark)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.000 250)",
+          "oklch(25% 0.000 250)",
+          "oklch(35% 0.000 250)",
+          "oklch(48% 0.000 250)",
+          "oklch(60% 0.000 250)",
+          "oklch(72% 0.000 250)",
+          "oklch(84% 0.000 250)",
+          "oklch(95% 0.000 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero role line only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Station sign titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Case card headlines and dialog titles."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Sub-blocks inside a station: achievements, skills, experience."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Station subtitles (60ch) and hero tagline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries, career bullets, dialog copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stop names, metadata, button labels; sentence case."
+      },
+      "label-sm": {
+        "displayName": "Small Label",
+        "purpose": "Stop names on case-card lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 18px 40px -24px rgba(19, 22, 26, 0.35)",
+        "purpose": "Hover lift on case cards and project tiles; resting on back-to-top. Dark: 0 18px 40px -24px rgba(0, 0, 0, 0.8)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "State changes: press, hover, stop fill, entrances."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Travel along the line: the header train marker."
+      },
+      {
+        "name": "press",
+        "value": "160ms ease-out, scale(0.97)",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "hover",
+        "value": "220-240ms ease-out",
+        "purpose": "Card border and shadow, preview rise (6px), stop rings."
+      },
+      {
+        "name": "stop-traversal",
+        "value": "160ms fill, 90ms step delay",
+        "purpose": "Case-card stops fill in order on hover and empty together on leave."
+      },
+      {
+        "name": "train",
+        "value": "420ms ease-in-out transform; 320ms color",
+        "purpose": "Header marker slides to the active station."
+      },
+      {
+        "name": "route-draw",
+        "value": "900ms ease-out, 150ms delay, scaleX from 0",
+        "purpose": "Hero route draws once on load."
+      },
+      {
+        "name": "stop-in",
+        "value": "320ms ease-out, delay 250ms + i*140ms",
+        "purpose": "Hero stops appear in sequence behind the draw."
+      },
+      {
+        "name": "end-in",
+        "value": "420ms ease-out, 820ms delay, translateX(-10px) with fade",
+        "purpose": "Hero primary action arrives as the route reaches it."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions none; route and stops static; hero action fades 300ms",
+        "purpose": "prefers-reduced-motion: reduce behavior across all components."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Primary action; takes the station's line color.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Ver casos <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z\"/></svg></a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--font,'Overpass',system-ui,sans-serif);font-weight:700;font-size:16px;text-decoration:none;background:var(--line,var(--l-cases,#c8195f));color:var(--on-line,#fff);border:2px solid transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}.ds-btn-line:hover{filter:brightness(1.08)}.ds-btn-line:active{transform:scale(0.97)}.ds-btn-line:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn-line{transition:none}}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action such as Download CV.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z\"/></svg>Descargar CV</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--font,'Overpass',system-ui,sans-serif);font-weight:700;font-size:16px;text-decoration:none;background:transparent;color:var(--ink,#13161a);border:2px solid var(--rule,#d5dce6);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease}.ds-btn-ghost:hover{border-color:var(--ink,#13161a)}.ds-btn-ghost:active{transform:scale(0.97)}.ds-btn-ghost:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn-ghost{transition:none}}"
+    },
+    {
+      "name": "Station Sign",
+      "kind": "custom",
+      "refersTo": "sign-disc",
+      "description": "Section header: line-colored disc with one pictogram beside the station title.",
+      "html": "<div class=\"ds-sign\" style=\"--line:var(--l-cases,#c8195f)\"><span class=\"ds-sign-disc\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><path d=\"M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5\"/></svg></span><h2 class=\"ds-sign-title\">Casos UX</h2></div>",
+      "css": ".ds-sign{display:flex;align-items:center;gap:18px;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-sign-disc{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--on-line,#fff)}.ds-sign-title{margin:0;font-size:clamp(34px,4.4vw,60px);font-weight:800;line-height:1;letter-spacing:-0.03em;color:var(--ink,#13161a)}"
+    },
+    {
+      "name": "Route and Stops",
+      "kind": "custom",
+      "refersTo": "route-stop",
+      "description": "Any ordered sequence: 6px rounded route with 26px ringed stops.",
+      "html": "<ol class=\"ds-route\" style=\"--line:var(--l-cases,#c8195f)\"><li><span class=\"ds-dot\"></span>Descubrir</li><li><span class=\"ds-dot\"></span>Definir</li><li><span class=\"ds-dot\"></span>Desarrollar</li><li class=\"on\"><span class=\"ds-dot\"></span>Entregar</li></ol>",
+      "css": ".ds-route{position:relative;display:flex;list-style:none;padding:0;margin:0;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-route::before{content:'';position:absolute;left:50px;right:50px;top:10px;height:6px;border-radius:6px;background:var(--line)}.ds-route li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:100px;font-size:15px;font-weight:700;color:var(--ink,#13161a)}.ds-dot{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:5px solid var(--line);transition:background-color 160ms ease}.ds-route li.on .ds-dot,.ds-route li:hover .ds-dot{background:var(--line)}"
+    },
+    {
+      "name": "Case Card",
+      "kind": "card",
+      "refersTo": "case-card",
+      "description": "UX case entry: preview well, the case's own line across the edge, headline and summary.",
+      "html": "<article class=\"ds-case\" style=\"--line:var(--l-cases,#c8195f)\" tabindex=\"0\"><div class=\"ds-case-visual\"></div><ol class=\"ds-case-line\"><li><i></i>Descubrir</li><li><i></i>Definir</li><li><i></i>Desarrollar</li><li><i></i>Entregar</li></ol><div class=\"ds-case-body\"><p class=\"ds-case-client\">Fitmentor AI</p><h3 class=\"ds-case-quote\">Una decisión de producto, contada entera</h3><p class=\"ds-case-summary\">Resumen de tres líneas del problema, la investigación y la decisión.</p><span class=\"ds-case-more\">Ver caso &rarr;</span></div></article>",
+      "css": ".ds-case{position:relative;display:flex;flex-direction:column;max-width:440px;background:var(--panel,#fff);border:1px solid var(--rule,#d5dce6);border-radius:24px;overflow:hidden;font-family:var(--font,'Overpass',system-ui,sans-serif);color:var(--ink,#13161a);transition:box-shadow 240ms cubic-bezier(0.23,1,0.32,1),border-color 240ms ease}.ds-case:hover{box-shadow:var(--shadow,0 18px 40px -24px rgba(19,22,26,.35));border-color:var(--line)}.ds-case:focus-visible{outline:3px solid var(--line);outline-offset:3px}.ds-case-visual{height:180px;background:var(--ground,#f1f4f8)}.ds-case-line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:-13px 0 0;padding:0 24px}.ds-case-line::before{content:'';position:absolute;left:24px;right:24px;top:10px;height:6px;border-radius:6px;background:var(--line)}.ds-case-line li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2,#48505c)}.ds-case-line li:first-child{align-items:flex-start}.ds-case-line li:last-child{align-items:flex-end}.ds-case-line i{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--panel,#fff);border:5px solid var(--line);transition:background-color 160ms ease}.ds-case:hover .ds-case-line i{background:var(--line)}.ds-case:hover li:nth-child(2) i{transition-delay:90ms}.ds-case:hover li:nth-child(3) i{transition-delay:180ms}.ds-case:hover li:nth-child(4) i{transition-delay:270ms}.ds-case-body{padding:22px 28px 28px}.ds-case-client{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink-2,#48505c)}.ds-case-quote{margin:0 0 14px;font-size:clamp(26px,2.4vw,34px);font-weight:800;line-height:1.08;letter-spacing:-0.025em}.ds-case-summary{margin:0 0 24px;font-size:16px;line-height:1.6;color:var(--ink-2,#48505c)}.ds-case-more{font-weight:800}@media (prefers-reduced-motion:reduce){.ds-case:hover li i{transition-delay:0ms!important}}"
+    },
+    {
+      "name": "Station Selector",
+      "kind": "chip",
+      "refersTo": "route-stop",
+      "description": "Collection switch drawn as three stops on a short route.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\" style=\"--line:var(--l-projects,#e39a00)\"><button class=\"ds-seg-btn on\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-seg-dot\"></span>Proyectos</button><button class=\"ds-seg-btn\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-seg-dot\"></span>Diseño web</button><button class=\"ds-seg-btn\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-seg-dot\"></span>Diseño móvil</button></div>",
+      "css": ".ds-seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-seg::before{content:'';position:absolute;left:16.66%;right:16.66%;top:11px;height:6px;border-radius:6px;background:var(--line)}.ds-seg-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:44px;background:none;border:0;font:inherit;font-weight:700;font-size:15px;color:var(--ink-2,#48505c);cursor:pointer;transition:color 160ms ease}.ds-seg-btn:hover{color:var(--ink,#13161a)}.ds-seg-btn:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}.ds-seg-dot{width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:5px solid var(--line);transition:background-color 160ms ease,transform 200ms cubic-bezier(0.23,1,0.32,1)}.ds-seg-btn.on{color:var(--ink,#13161a);font-weight:800}.ds-seg-btn.on .ds-seg-dot{background:var(--line);transform:scale(1.12)}"
+    },
+    {
+      "name": "Header Line Map",
+      "kind": "nav",
+      "refersTo": "route-stop",
+      "description": "Sticky header navigation: stations on a 3px rail with a sliding train marker.",
+      "html": "<nav class=\"ds-map\"><ol style=\"--at:1\"><li class=\"ds-train\" style=\"--line:var(--l-cases,#c8195f)\"></li><li style=\"--line:var(--ink,#13161a)\"><a href=\"#\"><span class=\"ds-stop\"></span>Inicio</a></li><li style=\"--line:var(--l-cases,#c8195f)\"><a href=\"#\" class=\"on\"><span class=\"ds-stop\"></span>Casos UX</a></li><li style=\"--line:var(--l-projects,#e39a00)\"><a href=\"#\"><span class=\"ds-stop\"></span>Proyectos</a></li><li style=\"--line:var(--l-exp,#11834a)\"><a href=\"#\"><span class=\"ds-stop\"></span>Sobre mí</a></li><li style=\"--line:var(--l-contact,#1c57c7)\"><a href=\"#\"><span class=\"ds-stop\"></span>Contacto</a></li></ol></nav>",
+      "css": ".ds-map ol{position:relative;display:flex;list-style:none;margin:0;padding:0;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-map li{position:relative;width:108px}.ds-map li:not(.ds-train):not(:last-child)::after{content:'';position:absolute;left:50%;width:100%;top:9px;height:3px;background:var(--rule,#d5dce6)}.ds-map a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink-2,#48505c);text-decoration:none}.ds-map a:hover,.ds-map a.on{color:var(--ink,#13161a)}.ds-map a.on{font-weight:800}.ds-map a:focus-visible{outline:3px solid var(--l-contact,#1c57c7);outline-offset:3px}.ds-stop{width:21px;height:21px;box-sizing:border-box;border-radius:50%;background:var(--ground,#f1f4f8);border:3px solid var(--rule,#d5dce6);transition:border-color 220ms cubic-bezier(0.23,1,0.32,1)}.ds-map a:hover .ds-stop,.ds-map a.on .ds-stop{border-color:var(--line)}.ds-map li.ds-train{position:absolute;z-index:2;left:0;top:0;height:21px;pointer-events:none;transform:translateX(calc(var(--at)*108px));transition:transform 420ms cubic-bezier(0.77,0,0.175,1)}.ds-train::before{content:'';position:absolute;left:50%;top:0;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;background:var(--line);transform:scale(1.1)}@media (prefers-reduced-motion:reduce){.ds-map li.ds-train,.ds-stop{transition:none}}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static skill or technology tag.",
+      "html": "<ul class=\"ds-chips\"><li>Figma</li><li>Investigación de usuarios</li><li>Vue</li></ul>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;font-family:var(--font,'Overpass',system-ui,sans-serif)}.ds-chips li{font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--panel,#fff);border:1px solid var(--rule,#d5dce6);color:var(--ink,#13161a)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Transit Line",
+    "overview": "The portfolio reads as a metro wayfinding system. The page is a line and each section is a station, announced by a sign: a flat colored disc carrying one pictogram, beside the station name in heavy Overpass. Inside the stations, anything with sequence (the four-stop design process, a case's double diamond, achievements, career years, project collections) is drawn as a thick rounded route with circular stops. The header is the line map, and a train marker slides along it to the current station.\n\nColor is signal, not decoration. Each station owns one line color, set once on the section as `--line`, and that color only paints route strokes, stop rings, sign discs, the primary button and small accent icons. Everything else sits on a cool white platform ground (deep slate in dark) with near-black ink and one quiet rule color. Density is generous: large section rhythm, a single 1240px column, cards and panels with soft corners and hairline borders.\n\nMotion belongs to the line: the hero route draws once on load and ends at the primary action, case stops fill in order on hover, and the train glides between stations. Nothing else floats, bounces or reveals on scroll.",
+    "keyCharacteristics": [
+      "One line color per station, scoped through a single `--line` custom property.",
+      "Thick rounded route (6px) with ringed circular stops (26px, 5px ring) for every sequence.",
+      "Station signs: colored disc plus pictogram plus heavy title, never a small label above the title.",
+      "Overpass alone, weights 400 / 600 / 700 / 800, tight negative tracking on display sizes.",
+      "Flat surfaces; one soft shadow, reserved for hover lift and the floating back-to-top control.",
+      "Full light and dark parity: every token has a dark counterpart, line colors brighten in dark."
+    ],
+    "rules": [
+      {
+        "name": "The Signal-Only Rule",
+        "body": "A line color appears only on route strokes, stop rings and fills, sign discs, the `btn-line` button, the station name band and small accent icons inside that station. Never as a section background, gradient, tint wash or decorative blob.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Line Per Station Rule",
+        "body": "A station sets `--line` once on its root and every route element inside inherits it. Do not mix two line colors inside one station; the header map is the only place all lines meet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy Names Rule",
+        "body": "Anything you navigate by (station titles, stop names, the brand, buttons, active map stop) is set at 700–800. Reading copy stays at 400 in `ink-2`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase, letterspaced labels. Station identity comes from the sign disc, not from a label above the title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift-On-Intent Rule",
+        "body": "Surfaces rest flat. The lift shadow appears on hover of a pointer device, never at rest on content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set `--line` once on a station root and let routes, stops, discs and the primary button inherit it.",
+      "Do draw any ordered sequence as a 6px rounded route with 26px ringed stops.",
+      "Do open every station with the sign: line-colored disc, one pictogram, heavy title.",
+      "Do give every new UX case its own line color, defined for both light and dark.",
+      "Do use ease-out `cubic-bezier(0.23, 1, 0.32, 1)` for state changes (160ms press and color, 220–240ms hover) and ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` for travel along the line.",
+      "Do gate hover effects behind `(hover: hover) and (pointer: fine)`.",
+      "Do honor `prefers-reduced-motion`: remove transitions and the route draw, keep stops static, and let the hero action fade in only."
+    ],
+    "donts": [
+      "Don't use a line color as a background fill, gradient, tint or decoration; it belongs to strokes, discs and the primary action.",
+      "Don't put a small uppercase label or eyebrow above a station title; the sign disc is the identifier.",
+      "Don't translate a case card on hover; lift the preview inside it and let its stops fill.",
+      "Don't add shadows at rest or hard offset shadows; the single lift shadow is for intent.",
+      "Don't introduce a second typeface; Overpass carries display and text.",
+      "Don't fill a stop solid at rest unless it means current or selected; the hover traversal on case cards is the one transient exception."
+    ]
+  }
+}

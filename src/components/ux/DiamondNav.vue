@@ -72,7 +72,7 @@ export default {
   stroke-width: 3.5;
 }
 .dnav-num {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font);
   font-size: 22px;
   font-weight: 700;
   fill: var(--case-blue);
@@ -81,7 +81,7 @@ export default {
   fill: #fff;
 }
 .dnav-name {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font);
   font-size: 17px;
   font-weight: 600;
   fill: var(--case-muted);

@@ -1,37 +1,18 @@
 <template>
-  <v-container id="FormEmail" class="mt-10" data-aos="zoom-in">
-    <v-card class="elevation-0" color="card">
-      <v-card-title class="headline"
-        ><p style="text-align: center; width: 100%">
-          {{ $t("formTitle") }}
-        </p></v-card-title
-      >
-      <v-card-subtitle style="text-align: center">
-        {{ $t("formSubtitle") }}
-      </v-card-subtitle>
-
-      <v-card-text>
-        <v-form v-model="valid" @submit.prevent="verifyForm">
-          <v-text-field v-model="form.name" :label="`${$t('yourName')} *`" outlined required dense></v-text-field>
-
-          <v-text-field v-model="form.email" :label="$t('yourEmail')" outlined type="email" :rules="[emailRule]" dense></v-text-field>
-
-          <v-text-field v-model="form.tel" :label="`${$t('yourPhoneNumber')} *`" outlined required type="tel" dense></v-text-field>
-
-          <v-textarea v-model="form.message" :label="`${$t('writeMeAMessage')} *`" outlined required rows="4" dense></v-textarea>
-          <div class="d-flex justify-center">
-            <v-btn :disabled="!isFormValid" color="primary" type="submit"> {{ $t("send") }} </v-btn>
-          </div>
-        </v-form>
-      </v-card-text>
-    </v-card>
-  </v-container>
+  <v-form id="FormEmail" v-model="valid" class="contact-form" @submit.prevent="verifyForm">
+    <v-text-field v-model="form.name" :label="`${$t('yourName')} *`" outlined required hide-details="auto" color="primary"></v-text-field>
+    <v-text-field v-model="form.email" :label="$t('yourEmail')" outlined type="email" :rules="[emailRule]" hide-details="auto" color="primary"></v-text-field>
+    <v-text-field v-model="form.tel" :label="`${$t('yourPhoneNumber')} *`" outlined required type="tel" hide-details="auto" color="primary"></v-text-field>
+    <v-textarea v-model="form.message" :label="`${$t('writeMeAMessage')} *`" outlined required rows="4" hide-details="auto" color="primary"></v-textarea>
+    <button type="submit" class="btn btn-line contact-send" :disabled="!isFormValid">
+      {{ $t("send") }}<v-icon small>mdi-send</v-icon>
+    </button>
+  </v-form>
 </template>
 
-<script scoped>
+<script>
 import emailjs from "@emailjs/browser";
 import Swal from "sweetalert2";
-import "../style/GeneralStyle.css";
 
 export default {
   data() {
@@ -72,7 +53,7 @@ export default {
         text: message,
         icon: "warning",
         showCancelButton: true,
-        confirmButtonColor: "blue",
+        confirmButtonColor: "#1c57c7",
         cancelButtonColor: "#757575",
         confirmButtonText: `<span style="color: white;">${self.$t("send")}</span>`,
         cancelButtonText: `<span style="color: white;">${self.$t("cancel")}</span>`,
@@ -137,3 +118,19 @@ export default {
   },
 };
 </script>
+
+<style>
+.contact-form {
+  display: grid;
+  gap: 16px;
+}
+.contact-send {
+  justify-self: start;
+  margin-top: 4px;
+}
+.contact-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+</style>

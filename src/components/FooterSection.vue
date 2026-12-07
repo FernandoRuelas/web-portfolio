@@ -1,44 +1,51 @@
 <template>
-    <div id="contactMe">
-      <v-row class="d-flex align-center" style="margin: 0px 50px">
-        <v-col cols="12">
-          <formulario-section></formulario-section>
-        </v-col>
-        
-      </v-row>
-      <v-row style="background-color: blue" aling="center" class="pa-5">
-        <!-- Primer elemento: Facebook -->
-        <!-- <v-col cols="12" sm="6" md="3" class="d-flex align-center justify-center mb-3">
-          <v-icon color="white">mdi-facebook</v-icon>
-          <a class="white--text mb-0 ml-2" href="https://www.facebook.com/share/12B8e4gqzmk/?mibextid=wwXIfr" target="_blank"
-            >fernando_ruelas03</a
-          >
-        </v-col> -->
-  
-        <!-- Segundo elemento: Instagram -->
-        <v-col cols="12" sm="6" md="4" class="d-flex justify-center align-center mb-3">
-          <v-icon color="white">mdi-instagram</v-icon>
-          <a class="white--text mb-0 ml-2" target="_blank" href="https://www.instagram.com/psic_ruelas?igsh=MTNxeng3c3o2am5pMQ=="
-            >fernando_ruelas03</a
-          >
-        </v-col>
-  
-        <!-- Tercer elemento: Email -->
-        <v-col cols="12" sm="6" md="4" class="d-flex justify-center align-center mb-3" @click="sendEmail">
-          <v-icon color="white">mdi-email</v-icon>
-          <a class="white--text mb-0 ml-2">fernandor.ruelas@gmail.com</a>
-        </v-col>
-  
-        <!-- Cuarto elemento: Phone -->
-        <v-col cols="12" sm="6" md="4" class="d-flex justify-center align-center mb-3">
-          <v-icon color="white">mdi-phone</v-icon>
-          <p class="white--text mb-0 ml-2" @click="call">6221562893</p>
-        </v-col>
-      </v-row>
+  <section id="contactMe" class="station" :style="{ '--line': 'var(--l-contact)' }">
+    <div class="wrap">
+      <div class="sign">
+        <span class="sign-disc" aria-hidden="true"><v-icon>mdi-email-outline</v-icon></span>
+        <h2 class="sign-title">{{ $t("formTitle") }}</h2>
+      </div>
+      <p class="sign-sub">{{ $t("formSubtitle") }}</p>
+
+      <div class="contact">
+        <formulario-section></formulario-section>
+
+        <aside class="direct">
+          <p class="direct-title">{{ $t("directContact") }}</p>
+          <ul>
+            <li>
+              <button type="button" class="direct-link" @click="sendEmail">
+                <v-icon>mdi-email-outline</v-icon>fernandor.ruelas@gmail.com
+              </button>
+            </li>
+            <li>
+              <a class="direct-link" href="https://www.linkedin.com/in/fernando-rodriguez-ruelas" target="_blank" rel="noopener">
+                <v-icon>mdi-linkedin</v-icon>LinkedIn
+              </a>
+            </li>
+            <li>
+              <a class="direct-link" href="tel:+526221562893"><v-icon>mdi-phone-outline</v-icon>622 156 2893</a>
+            </li>
+          </ul>
+        </aside>
+      </div>
     </div>
-  </template>
-  
-  <script>
+
+    <!-- Fin de la línea -->
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span class="foot-end" aria-hidden="true"></span>
+        <p>{{ $t("rights") }}, {{ new Date().getFullYear() }}</p>
+        <div class="foot-social">
+          <a href="https://github.com/FernandoRuelas" target="_blank" rel="noopener" aria-label="GitHub" class="hdr-icon"><v-icon>mdi-github</v-icon></a>
+          <a href="https://www.instagram.com/fernando_ruelas03?igsh=MWZjNml4OG1ydDF4Ng==" target="_blank" rel="noopener" aria-label="Instagram" class="hdr-icon"><v-icon>mdi-instagram</v-icon></a>
+        </div>
+      </div>
+    </footer>
+  </section>
+</template>
+
+<script>
   import FormularioSection from "./FormularioSection.vue"
   export default {
     name: "ContactUs",
@@ -84,4 +91,82 @@
     },
   };
   </script>
-  
+
+<style>
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.direct {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+.direct-title {
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 14px !important;
+}
+.direct ul {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+.direct-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  width: 100%;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink) !important;
+  text-decoration: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.direct-link .v-icon {
+  color: var(--line) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .direct-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.foot {
+  margin-top: var(--section);
+  border-top: 1px solid var(--rule);
+}
+.foot-in {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.foot-in p {
+  margin: 0 !important;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.foot-end {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--l-contact);
+}
+.foot-social {
+  display: flex;
+  margin-left: auto;
+}
+@media (max-width: 959px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

@@ -9,7 +9,7 @@
   "contactMe": "Contáctame",
   "experience2Plus": "3+ años de experiencia",
   "personalProjects": "Proyectos Personales",
-  "thereAreMyPersonalProjects": "Aquí están mis proyectos personales",
+  "thereAreMyPersonalProjects": "Sitios y apps que diseñé y construí, de la idea a producción",
   "websiteDesign": "Diseño de sitios web",
   "mobileDesign": "Diseño móvil",
   "experience": "Experiencia",
@@ -27,7 +27,10 @@
     "framework": "Custom UI Framework",
     "documentationWorkDes": "Un framework de componentes UI diseñado por mí, con documentación detallada. Inspirado en Vuetify, pero con mejoras personalizadas y mayor flexibilidad.",
     "ruelasTeam": "Ruelas Team",
-    "ruelasTeamDes": "Landing page para el equipo Ruelas Team con suscripciones."
+    "ruelasTeamDes": "Landing page para el equipo Ruelas Team con suscripciones.",
+    "red1v2": "Red 1 - Sitio renovado",
+    "landingBrenda": "Psicóloga Brenda Ruelas",
+    "landingPsych": "Landing de psicología"
   },
   "technologiesUsed": "Tecnologias utilizadas",
   "try": "Probar",
@@ -48,9 +51,9 @@
   "formTitle": "¿Interesado en mi trabajo?",
   "formSubtitle": "¡Ponte en contacto conmigo! Completa el formulario y me pondré en contacto contigo lo antes posible.",
   "yourName": "Tu nombre",
-  "yourEmail": "Tu correo electronico",
-  "yourPhoneNumber": "Tu numero celular",
-  "writeMeAMessage": "Escribeme un mensaje",
+  "yourEmail": "Tu correo electrónico",
+  "yourPhoneNumber": "Tu número celular",
+  "writeMeAMessage": "Escríbeme un mensaje",
   "send": "Enviar",
   "validEmail": "El correo debe tener un formato válido",
   "sentForm1": "Al enviarlo podré ver tu mensaje, es importante que tus datos como número telefónico",
@@ -76,6 +79,70 @@
     "Colaboro con desarrollo, electrónica, producción y producto en equipos Scrum, priorizando según las necesidades del usuario y el valor de negocio.",
     "Lideré la evaluación y adopción de nuevas tecnologías para aplicaciones móviles y soluciones digitales."
   ],
+  "seeCases": "Ver casos UX",
+  "heroSteps": [
+    "Investigar",
+    "Definir",
+    "Diseñar",
+    "Entregar"
+  ],
+  "processLabel": "Mi forma de trabajar",
+  "skillsTitle": "Habilidades",
+  "skillGroups": [
+    {
+      "name": "UX y producto",
+      "items": [
+        "Diseño centrado en el usuario",
+        "Investigación cualitativa y cuantitativa",
+        "Entrevistas",
+        "Journey maps",
+        "Flujos de usuario",
+        "Arquitectura de información",
+        "Wireframes",
+        "Prototipado",
+        "Pruebas de usabilidad",
+        "Sistemas de diseño"
+      ]
+    },
+    {
+      "name": "Herramientas",
+      "items": [
+        "Figma",
+        "Jira",
+        "Postman",
+        "IA para análisis e ideación"
+      ]
+    },
+    {
+      "name": "Metodologías",
+      "items": [
+        "Agile",
+        "Scrum",
+        "OKRs",
+        "Mejora continua"
+      ]
+    },
+    {
+      "name": "Ingeniería",
+      "items": [
+        "HTML5",
+        "CSS",
+        "JavaScript",
+        "Vue.js",
+        "Vuetify",
+        "C#",
+        ".NET MAUI",
+        "SQL"
+      ]
+    }
+  ],
+  "directContact": "Contacto directo",
+  "openLink": "Abrir",
+  "rights": "Hecho por Fernando R. Ruelas",
+  "menu": "Menú",
+  "language": "Cambiar idioma",
+  "theme": "Cambiar tema",
+  "backToTop": "Volver arriba",
   "uxCase": "Casos UX",
   "ux": {
     "title": "Casos UX",
@@ -714,5 +781,7 @@
         "docs": {}
       }
     }
-  }
+  },
+  "loadFigma": "Ver diseño en Figma",
+  "figmaHint": "Se carga al hacer clic para que la página sea más rápida."
 }

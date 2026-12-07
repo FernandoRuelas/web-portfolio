@@ -3,18 +3,13 @@ import App from './App.vue'
 import vuetify from './plugins/vuetify'
 import router from './router'
 var VueScrollTo = require('vue-scrollto');
-import "aos/dist/aos.css";  
-import AOS from 'aos';
 import i18n from './i18n';
+import "./style/tokens.css";
 import VueMarqueeSlider from 'vue-marquee-slider';
 
 
 Vue.use(VueMarqueeSlider)
 
-AOS.init({
-  duration:1200,
-  once:false
-})
 // You can also pass in the default options
 Vue.use(VueScrollTo, {
      container: "body",

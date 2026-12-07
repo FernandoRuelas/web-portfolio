@@ -9,7 +9,7 @@
   "contactMe": "Contact me",
   "experience2Plus": "3+ years of experience",
   "personalProjects": "Personal Projects",
-  "thereAreMyPersonalProjects": "There are my personal projects",
+  "thereAreMyPersonalProjects": "Sites and apps I designed and built, from idea to production",
   "websiteDesign": "Website design",
   "mobileDesign": "Mobile design",
   "experience": "Experience",
@@ -27,7 +27,10 @@
     "framework": "Custom UI Framework",
     "documentationWorkDes": "A UI component framework designed by me, featuring detailed documentation. Inspired by Vuetify, but with custom improvements and greater flexibility.",
     "ruelasTeam": "Ruelas Team",
-    "ruelasTeamDes": "Landing page for the Ruelas Team with subscriptions."
+    "ruelasTeamDes": "Landing page for the Ruelas Team with subscriptions.",
+    "red1v2": "Red 1 - Redesigned site",
+    "landingBrenda": "Psychologist Brenda Ruelas",
+    "landingPsych": "Psychology landing page"
   },
   "technologiesUsed": "Technologies used",
   "try": "Try",
@@ -76,6 +79,70 @@
     "Collaborate with development, electronics, production and product in Scrum teams, prioritizing by user needs and business value.",
     "Led the evaluation and adoption of new technologies for mobile apps and digital solutions."
   ],
+  "seeCases": "See UX cases",
+  "heroSteps": [
+    "Research",
+    "Define",
+    "Design",
+    "Deliver"
+  ],
+  "processLabel": "How I work",
+  "skillsTitle": "Skills",
+  "skillGroups": [
+    {
+      "name": "UX and product",
+      "items": [
+        "User-centered design",
+        "Qualitative and quantitative research",
+        "Interviews",
+        "Journey maps",
+        "User flows",
+        "Information architecture",
+        "Wireframes",
+        "Prototyping",
+        "Usability testing",
+        "Design systems"
+      ]
+    },
+    {
+      "name": "Tools",
+      "items": [
+        "Figma",
+        "Jira",
+        "Postman",
+        "AI for analysis and ideation"
+      ]
+    },
+    {
+      "name": "Methods",
+      "items": [
+        "Agile",
+        "Scrum",
+        "OKRs",
+        "Continuous improvement"
+      ]
+    },
+    {
+      "name": "Engineering",
+      "items": [
+        "HTML5",
+        "CSS",
+        "JavaScript",
+        "Vue.js",
+        "Vuetify",
+        "C#",
+        ".NET MAUI",
+        "SQL"
+      ]
+    }
+  ],
+  "directContact": "Direct contact",
+  "openLink": "Open",
+  "rights": "Made by Fernando R. Ruelas",
+  "menu": "Menu",
+  "language": "Change language",
+  "theme": "Change theme",
+  "backToTop": "Back to top",
   "uxCase": "UX cases",
   "ux": {
     "title": "UX cases",
@@ -714,5 +781,7 @@
         "docs": {}
       }
     }
-  }
+  },
+  "loadFigma": "View design in Figma",
+  "figmaHint": "Loads on click so the page stays fast."
 }

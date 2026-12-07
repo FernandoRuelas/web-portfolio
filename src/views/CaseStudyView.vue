@@ -292,7 +292,7 @@ export default {
       return this.t.phases.map((p) => p.name);
     },
     themeVars() {
-      return caseTheme(this.$vuetify.theme.dark);
+      return { ...caseTheme(this.$vuetify.theme.dark), "--case-accent": this.c && this.c.line };
     },
     // El teléfono cabe completo en la ventana, entre 0.62 y 0.85 de escala.
     phoneScale() {
@@ -413,12 +413,12 @@ export default {
   margin-bottom: 18px;
 }
 .hero-quote {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 600;
-  font-size: clamp(46px, 6.6vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.015em;
-  color: var(--case-blue);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--case-accent, var(--case-blue));
   margin-bottom: 14px;
   max-width: 14ch;
 }
@@ -521,7 +521,7 @@ export default {
   padding-top: 24px;
 }
 .sec-title {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font);
   font-weight: 700;
   font-size: clamp(34px, 3.4vw, 50px);
   line-height: 1.02;
@@ -613,11 +613,18 @@ export default {
 .stat {
   display: flex;
   flex-direction: column;
-  border-left: 3px solid var(--case-blue);
-  padding-left: 16px;
+}
+/* Cada cifra es una parada: punto de línea arriba */
+.stat::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 5px solid var(--case-blue);
+  margin-bottom: 14px;
 }
 .stat-num {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font);
   font-weight: 700;
   font-size: 56px;
   line-height: 1;
@@ -669,7 +676,7 @@ export default {
   place-items: center;
   background: var(--case-blue);
   color: #fff;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font);
   font-weight: 700;
   font-size: 20px;
 }
@@ -743,7 +750,7 @@ export default {
   gap: 20px;
   padding: 18px 22px;
   border-radius: 16px;
-  border-left: 5px solid;
+  border: 2px solid;
 }
 .tier p {
   margin: 0;
