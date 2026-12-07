@@ -3,8 +3,8 @@
     <div class="home">
       <my-header></my-header>
       <home-section></home-section>
-      <projects-section></projects-section>
       <ux-section></ux-section>
+      <projects-section></projects-section>
       <AboutMeSection></AboutMeSection>
       <footer-section></footer-section>
 
@@ -39,9 +39,6 @@ export default {
     
   }),
   mounted() {
-    if (!localStorage.getItem("isDarkMode")) {
-      localStorage.setItem("isDarkMode", true);
-    }
     document.addEventListener("visibilitychange", this.handleTabChange);
   },
   beforeDestroy() {

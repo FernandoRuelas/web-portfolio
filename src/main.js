@@ -3,23 +3,23 @@ import App from './App.vue'
 import vuetify from './plugins/vuetify'
 import router from './router'
 var VueScrollTo = require('vue-scrollto');
-import "aos/dist/aos.css";  
-import AOS from 'aos';
 import i18n from './i18n';
+import "./style/tokens.css";
 import VueMarqueeSlider from 'vue-marquee-slider';
+import drawRoute from './directives/drawRoute';
+
+Vue.directive('draw-route', drawRoute);
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 Vue.use(VueMarqueeSlider)
 
-AOS.init({
-  duration:1200,
-  once:false
-})
 // You can also pass in the default options
 Vue.use(VueScrollTo, {
      container: "body",
-     duration: 500,
-     easing: "ease",
+     // Desplazamiento entre estaciones: acelera y frena como un tren; sin animación con movimiento reducido
+     duration: reduceMotion ? 0 : 600,
+     easing: [0.77, 0, 0.175, 1],
      offset: -60,
      force: true,
      cancelable: true,

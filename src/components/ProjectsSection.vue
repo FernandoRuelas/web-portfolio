@@ -1,142 +1,82 @@
 <template>
-  <div id="projects" class="d-flex flex-column justify-center" data-aos="fade-up">
-    <h1 class="text-1-subtitle">{{ $t("personalProjects") }}</h1>
-    <p class="text-2-subtitle">{{ $t("thereAreMyPersonalProjects") }}</p>
+  <section id="projects" class="station" :style="{ '--line': 'var(--l-projects)', '--on-line': '#13161a' }">
+    <div class="wrap">
+      <div class="sign">
+        <span class="sign-disc" aria-hidden="true"><v-icon>mdi-view-grid-outline</v-icon></span>
+        <h2 class="sign-title">{{ $t("personalProjects") }}</h2>
+      </div>
+      <p class="sign-sub">{{ $t("thereAreMyPersonalProjects") }}</p>
 
-    <v-tabs v-model="tab" centered background-color="card" data-aos="fade-up">
-      <v-tabs-slider></v-tabs-slider>
+      <!-- Línea ámbar con tres estaciones: cada una lleva a su colección; todas están a la vista -->
+      <nav class="seg" :aria-label="$t('personalProjects')">
+        <a v-for="t in tabs" :key="t.id" :href="'#proj-' + t.id" class="seg-btn" @click.prevent="$scrollTo('#proj-' + t.id)">
+          <span class="seg-dot" aria-hidden="true"></span>
+          <span class="seg-name">{{ t.label }}</span>
+        </a>
+      </nav>
 
-      <v-tab href="#tab-1">
-        <p class="body-1">
-          {{ $t("projects") }}
-        </p>
-      </v-tab>
+      <div id="proj-projects" class="proj-block">
+        <h3 class="proj-head">{{ $t("projects") }}</h3>
+        <ul class="proj-grid">
+          <li v-for="(item, index) in projects" :key="index" class="proj">
+            <button type="button" class="proj-btn" @click="openDialog(item)">
+              <span class="proj-media">
+                <img :src="item.img" alt="" loading="lazy" class="proj-still" :class="{ ready: imgReady[index] }" @load="$set(imgReady, index, true)" />
+                <img :src="item.gif" alt="" loading="lazy" class="proj-motion" />
+              </span>
+              <span class="proj-title">{{ item.title }}</span>
+            </button>
+          </li>
+        </ul>
+      </div>
 
-      <v-tab href="#tab-2">
-        <p class="body-1">
-          {{ $t("websiteDesign") }}
-        </p>
-      </v-tab>
+      <div class="figma-row">
+        <div v-for="d in figmaDesigns" :id="'proj-' + d.id" :key="d.id" class="proj-block">
+          <h3 class="proj-head">{{ d.label }}</h3>
+          <!-- El iframe de Figma pesa: se carga solo cuando lo piden -->
+          <div v-if="figmaOn[d.id]" class="figma-wrap">
+            <p class="figma-loading" aria-live="polite">{{ $t("loadingFigma") }}</p>
+            <iframe :title="d.label" :src="d.src" allowfullscreen class="figma-frame" :class="{ ready: figmaReady[d.id] }" @load="$set(figmaReady, d.id, true)"></iframe>
+          </div>
+          <button v-else type="button" class="figma-poster" @click="$set(figmaOn, d.id, true)">
+            <v-icon large>mdi-vector-square</v-icon>
+            <span class="btn btn-ghost">{{ $t("loadFigma") }}</span>
+            <span class="figma-hint">{{ $t("figmaHint") }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
-      <v-tab href="#tab-3">
-        <p class="body-1">
-          {{ $t("mobileDesign") }}
-        </p>
-      </v-tab>
-    </v-tabs>
-
-    <v-tabs-items v-model="tab">
-      <v-tab-item value="tab-1">
-        <v-card flat color="card">
-          <v-card-text>
-            <v-data-iterator :items="projects" hide-default-footer>
-              <template v-slot:default="{ items }">
-                <v-row>
-                  <v-col v-for="(item, index) in items" :key="index" cols="12" md="3" lg="4" data-aos="flip-left">
-                    <v-hover v-slot="{ hover }">
-                      <v-card :elevation="hover ? 12 : 2" max-width="600" class="zoom" @click="openDialog(item)">
-                        <v-img :aspect-ratio="16 / 9" :src="hover ? item.gif : item.img">
-                          <div v-if="hover" class="d-flex gradient-overlay-container v-card--reveal white--text overlay" style="height: 100%">
-                            <div class="overlay-content" style="text-align: start">
-                              <p class="mb-0">{{ item.title }}</p>
-                            </div>
-                          </div>
-                        </v-img>
-                      </v-card>
-                    </v-hover>
-                  </v-col>
-                </v-row>
-              </template>
-            </v-data-iterator>
-          </v-card-text>
-        </v-card>
-      </v-tab-item>
-
-      <v-tab-item value="tab-2">
-        <v-card flat color="card">
-          <v-card-text>
-            <v-row>
-              <v-col cols="12" v-if="loadingWebDesign">
-                <v-progress-linear indeterminate color="primary"></v-progress-linear>
-              </v-col>
-              <v-col cols="12">
-                <iframe
-                  style="border: 1px solid rgba(0, 0, 0, 0.1)"
-                  width="90%"
-                  height="500"
-                  src="https://embed.figma.com/design/uVxcbVGTG1NwLif634LWne/Web?node-id=0-1&embed-host=share"
-                  allowfullscreen
-                   @load="loadingWebDesign = false"
-                ></iframe>
-              </v-col>
-            </v-row>
-          </v-card-text>
-        </v-card>
-      </v-tab-item>
-
-      <v-tab-item value="tab-3">
-        <v-card flat color="card">
-          <v-card-text>
-            <v-row>
-              <v-col cols="12" v-if="loadingMovileDesign">
-                <v-progress-linear indeterminate color="primary"></v-progress-linear>
-              </v-col>
-              <v-col cols="12">
-                <iframe
-                @load="loadingMovileDesign = false"
-                  style="border: 1px solid rgba(0, 0, 0, 0.1)"
-                  width="90%"
-                  height="500"
-                  src="https://embed.figma.com/design/UOcsysv9LapiZgsitCTib5/Movil?node-id=0-1&embed-host=share"
-                  allowfullscreen
-                ></iframe>
-              </v-col>
-            </v-row>
-          </v-card-text>
-        </v-card>
-      </v-tab-item>
-    </v-tabs-items>
-
-    <v-dialog v-model="dialog" max-width="550">
-      <v-card>
-        <v-img height="260" :src="modalInfo.gif"></v-img>
-
-        <v-card-title>{{ modalInfo.title }}</v-card-title>
-
-        <v-card-text style="text-align: start">
-          <div>{{ modalInfo.description }}</div>
-        </v-card-text>
-
-        <v-divider class="mx-4"></v-divider>
-
-        <v-card-title>{{ $t("technologiesUsed") }}</v-card-title>
-
-        <v-card-text>
-          <v-row class="mt-2">
-            <v-col cols="2" v-for="(item, index) in modalInfo.technologies" :key="index">
-              <v-icon v-if="item.icon" :color="item.color">{{ item.icon }}</v-icon>
-              <v-img v-else :src="item.img" max-height="35" max-width="35"></v-img>
-            </v-col>
-          </v-row>
-        </v-card-text>
-
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="primary" text @click="reserve" target="_blanck" :href="modalInfo.src"> {{ $t("try") }} </v-btn>
-        </v-card-actions>
-      </v-card>
+    <v-dialog v-model="dialog" max-width="560" content-class="proj-dialog" transition="pd-pop">
+      <div class="pd">
+        <img class="pd-media" :src="modalInfo.gif" alt="" />
+        <div class="pd-body">
+          <h3 class="pd-title">{{ modalInfo.title }}</h3>
+          <p class="pd-text">{{ modalInfo.description }}</p>
+          <p class="pd-label">{{ $t("technologiesUsed") }}</p>
+          <ul class="pd-tech">
+            <li v-for="(item, index) in modalInfo.technologies" :key="index">
+              <v-icon v-if="item.icon" small>{{ item.icon }}</v-icon>
+              <img v-else :src="item.img" alt="" />
+              {{ item.name }}
+            </li>
+          </ul>
+          <div class="pd-actions">
+            <button type="button" class="btn btn-ghost" @click="closeDialog">{{ $t("cancel") }}</button>
+            <a class="btn btn-line" :href="modalInfo.src" target="_blank" rel="noopener">{{ $t("try") }}<v-icon small>mdi-open-in-new</v-icon></a>
+          </div>
+        </div>
+      </div>
     </v-dialog>
-  </div>
+  </section>
 </template>
 
 <script>
-import "../style/GeneralStyle.css";
 
 export default {
-  name: "AboutMe",
+  name: "ProjectsSection",
   data: () => ({
-    tab: null,
-    hover: false,
+        hover: false,
     projects: [],
     dialog: false,
 
@@ -146,13 +86,28 @@ export default {
       gif: null,
       src: null,
     },
-    loadingWebDesign:true,
-    loadingMovileDesign:true,
+    figmaOn: {},
+    figmaReady: {},
+    imgReady: {},
   }),
   created() {
     this.initText();
   },
-  mounted() {},
+  computed: {
+    tabs() {
+      return [
+        { id: "projects", label: this.$t("projects") },
+        { id: "web", label: this.$t("websiteDesign") },
+        { id: "mobile", label: this.$t("mobileDesign") },
+      ];
+    },
+    figmaDesigns() {
+      return [
+        { id: "web", label: this.$t("websiteDesign"), src: "https://embed.figma.com/design/uVxcbVGTG1NwLif634LWne/Web?node-id=0-1&embed-host=share" },
+        { id: "mobile", label: this.$t("mobileDesign"), src: "https://embed.figma.com/design/UOcsysv9LapiZgsitCTib5/Movil?node-id=0-1&embed-host=share" },
+      ];
+    },
+  },
   methods: {
   
     initText() {
@@ -190,7 +145,7 @@ export default {
        
         {
           img: require("../assets/img/projects/phicologa-ruelas.png"),
-         title: this.$t("sectionProjects.landingPage"),
+         title: this.$t("sectionProjects.landingBrenda"),
           description: this.$t("sectionProjects.landingPsiclogDes"),
           src: "https://psycologa-brenda-ruelas.vercel.app",
           gif: require("../assets/gif/phicologa-ruelas.gif"),
@@ -236,7 +191,7 @@ export default {
         },
          {
           img: require("../assets/img/projects/red1Update.png"),
-        title: this.$t("sectionProjects.red1"),
+        title: this.$t("sectionProjects.red1v2"),
           description: this.$t("sectionProjects.red1Des"),
           src: "https://red1-landing.vercel.app/",
           gif: require("../assets/gif/red1Update.gif"),
@@ -252,7 +207,7 @@ export default {
          
          {
           img: require("../assets/img/projects/landingPsicologa.png"),
-          title: this.$t("sectionProjects.landingPage"),
+          title: this.$t("sectionProjects.landingPsych"),
           description: this.$t("sectionProjects.landingPsiclogDes"),
           src: "https://landig-psychologist.vercel.app/",
           gif: require("../assets/gif/psicologa.gif"),
@@ -284,46 +239,282 @@ export default {
 </script>
 
 <style>
-.zoom {
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.zoom:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-
-.gradient-overlay-container {
+.seg {
   position: relative;
-  color: white;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 560px;
+  margin-bottom: 40px;
 }
-
-.gradient-overlay-container::before {
+.seg::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
+  left: 16.66%;
+  right: 16.66%;
+  top: 11px;
+  height: var(--route);
+  border-radius: var(--route);
+  background: var(--line);
+}
+.seg-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  transition: color 160ms ease;
+}
+.seg-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ground);
+  border: 5px solid var(--line);
+  transition: background-color 160ms ease, transform 200ms var(--ease-out);
+}
+.seg-btn {
+  text-decoration: none;
+  color: var(--ink-2) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg-btn:hover {
+    color: var(--ink) !important;
+  }
+  .seg-btn:hover .seg-dot {
+    background: var(--line);
+  }
+}
+.proj-grid {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 32px 24px;
+}
+.proj-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+}
+.proj-media {
+  position: relative;
+  display: block;
+  /* Las capturas son de escritorio (≈2:1): el marco sigue su proporción y se ven completas */
+  aspect-ratio: 2 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+}
+.proj-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.7) 100%);
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
+  object-fit: contain;
+  object-position: center top;
 }
-
-.gradient-overlay-container:hover::before {
+/* La captura aparece con un fundido al terminar de cargar, en vez de saltar */
+.proj-still {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.proj-still.ready {
   opacity: 1;
 }
-
-.overlay-content {
+.proj-motion {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.proj-btn:active .proj-media {
+  transform: scale(0.98);
+  transition-duration: 120ms;
+}
+.seg-btn:active .seg-dot {
+  transform: scale(0.9);
+}
+.proj-title {
+  font-weight: 800;
+  font-size: var(--t-name);
+  line-height: 1.3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proj-btn:hover .proj-media {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .proj-btn:hover .proj-motion {
+    opacity: 1;
+  }
+}
+.proj-btn:active .proj-media {
+  transform: scale(0.98);
+}
+.proj-block {
+  scroll-margin-top: 96px;
+}
+.proj-head {
+  font-size: var(--t-item);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+}
+.figma-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+  margin-top: 72px;
+}
+.figma-wrap {
+  position: relative;
+}
+.figma-loading {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
-  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0 !important;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.figma-frame {
+  position: relative;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.figma-frame.ready {
+  opacity: 1;
+}
+.figma-poster {
+  transition: transform 160ms var(--ease-out);
+}
+.figma-poster:active {
+  transform: scale(0.98);
+}
+.figma-frame,
+.figma-poster {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.figma-poster {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  width: 90%;
+  justify-content: center;
+  gap: 16px;
+  color: var(--ink);
+}
+.figma-poster .v-icon {
+  color: var(--line) !important;
+}
+.figma-hint {
+  font-size: var(--t-label);
+  color: var(--ink-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .figma-poster:hover .btn-ghost {
+    border-color: var(--ink);
+  }
+}
+.proj-dialog {
+  border-radius: 20px !important;
+}
+/* El diálogo aparece desde casi su tamaño, centrado; sale más rápido de lo que entra */
+.pd-pop-enter-active {
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
+}
+.pd-pop-leave-active {
+  transition: opacity 150ms ease, transform 180ms var(--ease-out);
+}
+.pd-pop-enter,
+.pd-pop-leave-to {
+  opacity: 0;
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-pop-enter,
+  .pd-pop-leave-to {
+    transform: none;
+  }
+}
+.pd {
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+}
+.pd-media {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: top;
+}
+.pd-body {
+  padding: 24px 28px 28px;
+}
+.pd-title {
+  font-size: var(--t-item);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.pd-text {
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin-bottom: 22px !important;
+}
+.pd-label {
+  font-weight: 800;
+  margin-bottom: 10px !important;
+}
+.pd-tech {
+  list-style: none;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.pd-tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-label);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+}
+.pd-tech img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.pd-tech .v-icon {
+  color: var(--ink-2) !important;
+}
+.pd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj-media,
+  .proj-motion {
+    transition: none;
+  }
 }
 </style>

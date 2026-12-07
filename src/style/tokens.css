@@ -1,0 +1,226 @@
+/* Sistema visual: señalética de transporte. Cada sección es una estación y tiene su línea de color. */
+/* Respaldo con las métricas de Overpass (medidas en Chrome): el texto no salta cuando carga la fuente */
+@font-face {
+  font-family: "Overpass Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 88%;
+  descent-override: 38%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/overpass-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/overpass-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+.v-application.theme--light {
+  --ink: #13161a;
+  --ink-2: #48505c;
+  --ground: #f1f4f8;
+  --panel: #ffffff;
+  --rule: #d5dce6;
+  --l-cases: #1f5fd6;
+  --l-projects: #e39a00;
+  --l-exp: #11834a;
+  --l-contact: #6b3fc9;
+  --on-line: #ffffff;
+  --shadow: 0 18px 40px -24px rgba(19, 22, 26, 0.35);
+}
+.v-application.theme--dark {
+  --ink: #eef1f3;
+  --ink-2: #a9b2bd;
+  --ground: #121a24;
+  --panel: #1a2431;
+  --rule: #2c3a4b;
+  --l-cases: #5b8dff;
+  --l-projects: #ffb627;
+  --l-exp: #2fbf73;
+  --l-contact: #a487ff;
+  --on-line: #0f1215;
+  --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+:root {
+  --font: "Overpass", "Overpass Fallback", system-ui, sans-serif;
+
+  /* Escala tipográfica por función: cada tamaño tiene un solo trabajo */
+  --t-display: clamp(48px, 7.2vw, 96px); /* el título de la portada */
+  --t-headline: clamp(34px, 4.4vw, 60px); /* nombre de cada estación */
+  --t-title: clamp(26px, 2.4vw, 34px); /* frase de cada caso */
+  --t-figure: clamp(30px, 2.8vw, 40px); /* cifras y logros */
+  --t-subhead: clamp(24px, 2.2vw, 30px); /* subtítulos dentro de una estación */
+  --t-item: clamp(20px, 1.8vw, 24px); /* título de un elemento: puesto, colección, proyecto abierto */
+  --t-lead: clamp(18px, 1.5vw, 21px); /* texto de entrada */
+  --t-name: 18px; /* nombres que se recorren: marca, proyecto, logro */
+  --t-body: 16px;
+  --t-small: 15px; /* texto de apoyo, etiquetas de habilidades, paradas de la portada */
+  --t-label: 14px; /* metadatos y nombres de paradas pequeñas */
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(88px, 11vw, 152px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --route: 6px;
+}
+
+.v-application {
+  font-family: var(--font) !important;
+  background: var(--ground) !important;
+  color: var(--ink) !important;
+}
+.v-application .text-h1,
+.v-application .text-h2,
+.v-application .headline,
+.v-application .title,
+.v-application .body-1,
+.v-application .body-2 {
+  font-family: var(--font) !important;
+}
+
+/* Cortes de línea: títulos equilibrados, párrafos sin palabras sueltas */
+.v-application h1,
+.v-application h2,
+.v-application h3,
+.v-application h4 {
+  text-wrap: balance;
+}
+.v-application p,
+.v-application li {
+  text-wrap: pretty;
+}
+/* Texto claro sobre fondo oscuro: un poco más de aire */
+.v-application.theme--dark p,
+.v-application.theme--dark li {
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: var(--l-cases);
+  color: var(--on-line);
+}
+:focus-visible {
+  outline: 3px solid var(--l-cases);
+  outline-offset: 3px;
+}
+html {
+  scrollbar-color: var(--rule) var(--ground);
+}
+
+/* Contenedor y ritmo de secciones */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.station {
+  padding: var(--section) 0 0;
+  text-align: left;
+  scroll-margin-top: 72px;
+}
+
+/* Letrero de estación: disco de color con pictograma + nombre */
+.sign {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.sign-disc {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--line);
+}
+.sign-disc .v-icon {
+  color: var(--on-line) !important;
+  font-size: 28px !important;
+}
+.sign-title {
+  font-size: var(--t-headline);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 !important;
+  text-wrap: balance;
+}
+.sign-sub {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 60ch;
+  margin: 0 0 clamp(36px, 4vw, 56px) 70px !important;
+}
+@media (max-width: 599px) {
+  .sign-disc {
+    width: 42px;
+    height: 42px;
+  }
+  .sign-disc .v-icon {
+    font-size: 22px !important;
+  }
+  .sign-sub {
+    margin-left: 0 !important;
+  }
+}
+
+/* Botones propios */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: var(--t-body);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn .v-icon {
+  color: inherit !important;
+}
+.btn-line {
+  background: var(--line, var(--l-cases));
+  color: var(--on-line) !important;
+  border: 2px solid transparent;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink) !important;
+  border: 2px solid var(--rule);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    border-color: var(--ink);
+  }
+  .btn-line:hover {
+    filter: brightness(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # Fuentes de casos que no se publican
 public/casos/**/*.pptx
+
+# Capturas temporales de las revisiones de Impeccable
+.impeccable/review/

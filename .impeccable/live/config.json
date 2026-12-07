@@ -1,0 +1,7 @@
+{
+  "files": ["public/index.html"],
+  "exclude": ["public/casos/**"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

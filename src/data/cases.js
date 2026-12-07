@@ -4,12 +4,14 @@
 // - prototype: HTML que se muestra dentro de un teléfono (opcional).
 // - cover: imagen para la tarjeta del inicio cuando no hay prototipo.
 // - images: imágenes que los textos del caso usan por clave.
+// - line: color de la línea del caso en la tarjeta del inicio.
 const base = process.env.BASE_URL;
 const tpm = `${base}casos/TPM`;
 
 export default [
   {
     slug: "explicame",
+    line: "var(--l-cases)",
     prototype: `${base}casos/explicame/prototipo.html`,
     docs: [
       { key: "brief", file: `${base}casos/explicame/reto-tecnico.pdf`, icon: "mdi-file-document-outline" },
@@ -18,6 +20,7 @@ export default [
   },
   {
     slug: "tpm",
+    line: "#0f8b8d",
     cover: `${tpm}/despues/monitoreo.png`,
     docs: [],
     images: {

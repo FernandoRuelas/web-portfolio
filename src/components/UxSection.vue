@@ -1,52 +1,57 @@
 <template>
-  <section id="ux" class="ux" :style="themeVars">
-    <header class="ux-head">
-      <h1 class="text-1-subtitle">{{ ux.title }}</h1>
-      <p class="text-2-subtitle mb-0">{{ ux.subtitle }}</p>
-    </header>
+  <section id="ux" class="station" :style="{ '--line': 'var(--l-cases)' }">
+    <div class="wrap">
+      <div class="sign">
+        <span class="sign-disc" aria-hidden="true"><v-icon>mdi-map-marker-path</v-icon></span>
+        <h2 class="sign-title">{{ ux.title }}</h2>
+      </div>
+      <p class="sign-sub">{{ ux.subtitle }}</p>
 
-    <!-- Vista de catálogo: todos los casos a la vista; el detalle vive en /casos/:slug -->
-    <ul class="ux-grid">
-      <li v-for="c in items" :key="c.slug" class="case-card">
-        <div class="case-visual" :class="{ 'has-cover': !c.prototype }" aria-hidden="true">
-          <phone-frame v-if="c.prototype" :src="c.prototype" :scale="0.56" :interactive="false" />
-          <div v-else class="browser">
-            <div class="browser-bar"><i></i><i></i><i></i></div>
-            <img :src="c.cover" alt="" loading="lazy" />
+      <!-- Catálogo: todos los casos a la vista; el detalle vive en /casos/:slug -->
+      <ul class="ux-grid">
+        <li v-for="c in items" :key="c.slug" class="case-card" :style="{ '--line': c.line }">
+          <div class="case-visual" :class="{ 'has-cover': !c.prototype }" aria-hidden="true">
+            <phone-frame v-if="c.prototype" :src="c.prototype" :scale="0.56" :interactive="false" />
+            <div v-else class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <img :src="c.cover" alt="" loading="lazy" />
+            </div>
           </div>
-        </div>
 
-        <div class="case-body">
-          <p class="case-client">{{ c.text.client }}</p>
-          <h2 class="case-quote">
-            <!-- El enlace cubre toda la tarjeta (ver .case-link::after) -->
-            <router-link class="case-link" :to="{ name: 'case', params: { slug: c.slug } }">{{ c.text.quote }}</router-link>
-          </h2>
-          <p class="case-summary">{{ c.text.summary }}</p>
+          <!-- Cada caso es una línea con sus cuatro paradas del doble diamante -->
+          <ol class="case-line" :aria-label="ux.processLabel">
+            <li v-for="p in c.text.phases" :key="p.name">
+              <span class="cl-dot" aria-hidden="true"></span>
+              <span class="cl-name">{{ p.name }}</span>
+            </li>
+          </ol>
 
-          <ul class="case-tags">
-            <li v-for="t in c.text.tags.slice(0, 3)" :key="t">{{ t }}</li>
-          </ul>
+          <div class="case-body">
+            <p class="case-client">{{ c.text.client }}</p>
+            <h3 class="case-quote">
+              <!-- El enlace cubre toda la tarjeta (ver .case-link::after) -->
+              <router-link class="case-link" :to="{ name: 'case', params: { slug: c.slug } }">{{ c.text.quote }}</router-link>
+            </h3>
+            <p class="case-summary">{{ c.text.summary }}</p>
 
-          <div class="case-foot">
-            <span class="case-more">
-              {{ ux.viewCase }}
-              <v-icon small>mdi-chevron-right</v-icon>
-            </span>
-            <a v-if="c.prototype" class="case-proto" :href="c.prototype" target="_blank" rel="noopener">
-              <v-icon small>mdi-cellphone</v-icon>{{ ux.tryPrototype }}
-            </a>
+            <div class="case-foot">
+              <span class="case-more">
+                {{ ux.viewCase }}
+                <v-icon small>mdi-arrow-right</v-icon>
+              </span>
+              <a v-if="c.prototype" class="case-proto" :href="c.prototype" target="_blank" rel="noopener">
+                <v-icon small>mdi-cellphone</v-icon>{{ ux.tryPrototype }}
+              </a>
+            </div>
           </div>
-        </div>
-      </li>
-    </ul>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
 
 <script>
-import "../style/GeneralStyle.css";
 import cases from "@/data/cases";
-import caseTheme from "@/data/caseTheme";
 import PhoneFrame from "@/components/ux/PhoneFrame.vue";
 
 export default {
@@ -60,51 +65,50 @@ export default {
     items() {
       return cases.map((c) => ({ ...c, text: this.ux.cases[c.slug] }));
     },
-    themeVars() {
-      return caseTheme(this.$vuetify.theme.dark);
-    },
   },
 };
 </script>
 
 <style scoped>
-.ux {
-  padding: 96px clamp(16px, 4vw, 56px) 48px;
-}
-.ux-head {
-  margin-bottom: 40px;
-}
 .ux-grid {
   list-style: none;
   padding: 0 !important;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 24px;
-  max-width: 1360px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 28px;
 }
 
 .case-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  text-align: left;
-  background: var(--case-soft);
+  background: var(--panel);
+  border: 1px solid var(--rule);
   border-radius: 24px;
-  color: var(--case-ink);
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: box-shadow 240ms var(--ease-out), border-color 240ms ease;
 }
-.case-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px -28px rgba(15, 23, 42, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  /* La tarjeta no se mueve: suben la vista previa y el tren recorre las paradas */
+  .case-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--line);
+  }
+  .case-card:hover .case-visual > * {
+    transform: translateY(-6px);
+  }
+  .case-card:hover .cl-dot {
+    background: var(--line);
+  }
+  .case-card:hover .case-more .v-icon {
+    transform: translateX(3px);
+  }
 }
 .case-card:focus-within {
-  outline: 3px solid var(--case-blue);
+  outline: 3px solid var(--line);
   outline-offset: 3px;
 }
 
-/* Vista previa recortada: el teléfono asoma, la captura se sale del borde */
 .case-visual {
   height: 280px;
   display: flex;
@@ -112,7 +116,10 @@ export default {
   align-items: flex-start;
   padding-top: 36px;
   overflow: hidden;
-  background: radial-gradient(120% 100% at 50% 100%, var(--case-blue-tint), transparent 75%);
+  background: var(--ground);
+}
+.case-visual > * {
+  transition: transform 240ms var(--ease-out);
 }
 .case-visual.has-cover {
   justify-content: flex-start;
@@ -124,7 +131,7 @@ export default {
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.35), 0 0 0 1px var(--case-line);
+  box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.08);
 }
 .browser-bar {
   display: flex;
@@ -144,27 +151,85 @@ export default {
   height: auto;
 }
 
+/* Línea del caso: riel de color con cuatro paradas */
+.case-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  padding: 0 clamp(18px, 2vw, 28px) !important;
+  margin: -13px 0 0;
+}
+.case-line::before {
+  content: "";
+  position: absolute;
+  left: clamp(18px, 2vw, 28px);
+  right: clamp(18px, 2vw, 28px);
+  top: 10px;
+  height: var(--route);
+  border-radius: var(--route);
+  background: var(--line);
+}
+.case-line li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.case-line li:last-child {
+  align-items: flex-end;
+}
+.case-line li:nth-child(2),
+.case-line li:nth-child(3) {
+  align-items: center;
+}
+.cl-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 5px solid var(--line);
+  transition: background-color 160ms ease;
+}
+/* Las paradas se llenan en orden al pasar el cursor; al salir se vacían juntas */
+.case-card:hover .case-line li:nth-child(2) .cl-dot {
+  transition-delay: 60ms;
+}
+.case-card:hover .case-line li:nth-child(3) .cl-dot {
+  transition-delay: 120ms;
+}
+.case-card:hover .case-line li:nth-child(4) .cl-dot {
+  transition-delay: 180ms;
+}
+.cl-name {
+  font-size: var(--t-label);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
 .case-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 28px clamp(22px, 2.5vw, 36px) 28px;
+  padding: 22px clamp(22px, 2.5vw, 34px) 28px;
 }
 .case-client {
-  font-size: 14px;
-  color: var(--case-muted);
-  margin-bottom: 12px;
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 10px !important;
 }
 .case-quote {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 600;
-  font-size: clamp(28px, 2.6vw, 38px);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-size: var(--t-title);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   margin-bottom: 14px;
+  text-wrap: balance;
 }
 .case-link {
-  color: var(--case-blue) !important;
+  color: var(--ink) !important;
   text-decoration: none;
   outline: none;
 }
@@ -175,29 +240,14 @@ export default {
   z-index: 1;
 }
 .case-summary {
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--case-muted);
-  margin-bottom: 20px;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 24px !important;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-.case-tags {
-  list-style: none;
-  padding: 0 !important;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 24px;
-}
-.case-tags li {
-  font-size: 13px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--case-line);
-  background: var(--case-bg);
 }
 .case-foot {
   margin-top: auto;
@@ -208,15 +258,12 @@ export default {
   flex-wrap: wrap;
 }
 .case-more {
-  font-weight: 700;
-  color: var(--case-blue);
+  font-weight: 800;
+  color: var(--ink);
 }
 .case-more .v-icon {
-  color: inherit;
-  transition: transform 0.2s ease;
-}
-.case-card:hover .case-more .v-icon {
-  transform: translateX(3px);
+  color: var(--line) !important;
+  transition: transform 200ms var(--ease-out);
 }
 /* Queda por encima del enlace de la tarjeta para abrir el prototipo directo */
 .case-proto {
@@ -225,29 +272,39 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--case-ink) !important;
+  min-height: 40px;
+  font-size: var(--t-label);
+  font-weight: 700;
+  color: var(--ink) !important;
   text-decoration: none;
-  padding: 6px 12px;
+  padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid var(--case-line);
-  background: var(--case-bg);
+  border: 2px solid var(--rule);
+}
+.case-proto {
+  transition: transform 160ms var(--ease-out), border-color 160ms ease;
+}
+.case-proto:active {
+  transform: scale(0.97);
 }
 .case-proto .v-icon {
-  color: inherit;
+  color: inherit !important;
 }
-.case-proto:hover {
-  border-color: var(--case-blue);
+@media (hover: hover) and (pointer: fine) {
+  .case-proto:hover {
+    border-color: var(--line);
+  }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .case-card,
+  .case-visual > *,
   .case-more .v-icon {
     transition: none;
   }
-  .case-card:hover {
+  .case-card:hover .case-visual > * {
     transform: none;
+  }
+  .case-card:hover .cl-dot {
+    transition-delay: 0ms !important;
   }
 }
 @media (max-width: 599px) {
