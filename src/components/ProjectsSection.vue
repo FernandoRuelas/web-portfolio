@@ -1,7 +1,7 @@
 <template>
   <section id="projects" class="station" :style="{ '--line': 'var(--l-projects)', '--on-line': '#13161a' }">
     <div class="wrap">
-      <div class="sign">
+      <div v-draw-route class="sign">
         <span class="sign-disc" aria-hidden="true"><v-icon>mdi-view-grid-outline</v-icon></span>
         <h2 class="sign-title">{{ $t("personalProjects") }}</h2>
       </div>
@@ -19,10 +19,11 @@
         <h3 class="proj-head">{{ $t("projects") }}</h3>
         <ul class="proj-grid">
           <li v-for="(item, index) in projects" :key="index" class="proj">
-            <button type="button" class="proj-btn" @click="openDialog(item)">
+            <button type="button" class="proj-btn" @click="openDialog(item)" @pointerenter="preview($event, index)">
               <span class="proj-media">
                 <img :src="item.img" alt="" loading="lazy" class="proj-still" :class="{ ready: imgReady[index] }" @load="$set(imgReady, index, true)" />
-                <img :src="item.gif" alt="" loading="lazy" class="proj-motion" />
+                <!-- Las vistas animadas pesan: se piden hasta que alguien señala el proyecto -->
+                <img v-if="previewOn[index]" :src="item.gif" alt="" class="proj-motion" :class="{ ready: motionReady[index] }" @load="$set(motionReady, index, true)" />
               </span>
               <span class="proj-title">{{ item.title }}</span>
             </button>
@@ -49,7 +50,9 @@
 
     <v-dialog v-model="dialog" max-width="560" content-class="proj-dialog" transition="pd-pop">
       <div class="pd">
-        <img class="pd-media" :src="modalInfo.gif" alt="" />
+        <div class="pd-media" :style="{ backgroundImage: `url(${modalInfo.img})` }">
+          <img v-if="dialog" :key="modalInfo.gif" :src="modalInfo.gif" alt="" />
+        </div>
         <div class="pd-body">
           <h3 class="pd-title">{{ modalInfo.title }}</h3>
           <p class="pd-text">{{ modalInfo.description }}</p>
@@ -63,6 +66,7 @@
           </ul>
           <div class="pd-actions">
             <button type="button" class="btn btn-ghost" @click="closeDialog">{{ $t("cancel") }}</button>
+            <router-link v-if="modalInfo.caseSlug" class="btn btn-ghost" :to="{ name: 'case', params: { slug: modalInfo.caseSlug } }">{{ $t("ux.viewCase") }}</router-link>
             <a class="btn btn-line" :href="modalInfo.src" target="_blank" rel="noopener">{{ $t("try") }}<v-icon small>mdi-open-in-new</v-icon></a>
           </div>
         </div>
@@ -83,12 +87,16 @@ export default {
     modalInfo: {
       title: null,
       description: null,
+      img: null,
       gif: null,
       src: null,
+      caseSlug: null,
     },
     figmaOn: {},
     figmaReady: {},
     imgReady: {},
+    previewOn: {},
+    motionReady: {},
   }),
   created() {
     this.initText();
@@ -112,6 +120,23 @@ export default {
   
     initText() {
       this.projects = [
+        {
+          img: require("../assets/img/projects/gestiona.webp"),
+          title: this.$t("sectionProjects.gestiona"),
+          description: this.$t("sectionProjects.gestionaDes"),
+          src: "https://gestiona.com.mx",
+          caseSlug: "gestiona",
+          gif: require("../assets/gif/gestiona.webp"),
+          technologies: [
+            { img: null, name: "Next.js", icon: "mdi-triangle-outline" },
+            { img: null, name: "React", icon: "mdi-react" },
+            { img: null, name: "TypeScript", icon: "mdi-language-typescript" },
+            { img: null, name: "Tailwind CSS", icon: "mdi-tailwind" },
+            { img: null, name: "Supabase", icon: "mdi-database-outline" },
+            { img: null, name: "Stripe", icon: "mdi-credit-card-outline" },
+            { img: null, name: "WhatsApp API", icon: "mdi-whatsapp" },
+          ],
+        },
          {
           img: require("../assets/img/projects/ruelasteam.png"),
         title: this.$t("sectionProjects.ruelasTeam"),
@@ -222,11 +247,16 @@ export default {
         },
       ];
     },
+    preview(e, index) {
+      if (e.pointerType === "mouse") this.$set(this.previewOn, index, true);
+    },
     openDialog(item) {
+      this.modalInfo.img = item.img;
       this.modalInfo.title = item.title;
       this.modalInfo.description = item.description;
       this.modalInfo.gif = item.gif;
       this.modalInfo.src = item.src;
+      this.modalInfo.caseSlug = item.caseSlug || null;
       this.modalInfo.technologies = item.technologies;
 
       this.dialog = true;
@@ -292,8 +322,44 @@ export default {
   list-style: none;
   padding: 0 !important;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 32px 24px;
+}
+.proj {
+  display: flex;
+}
+@media (min-width: 600px) {
+  .proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Mosaico: el primero manda y los dos últimos cierran la fila */
+@media (min-width: 960px) {
+  .proj-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .proj {
+    grid-column: span 2;
+  }
+  .proj:first-child {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+  .proj:first-child .proj-media {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+  .proj:first-child .proj-media img {
+    object-fit: cover;
+    object-position: left top;
+  }
+  .proj:first-child .proj-title {
+    font-size: var(--t-item);
+    line-height: 1.17;
+    letter-spacing: -0.02em;
+  }
+  .proj:nth-child(n + 7) {
+    grid-column: span 3;
+  }
 }
 .proj-btn {
   display: flex;
@@ -325,7 +391,7 @@ export default {
 /* La captura aparece con un fundido al terminar de cargar, en vez de saltar */
 .proj-still {
   opacity: 0;
-  transition: opacity 240ms ease;
+  transition: opacity 240ms ease, transform 400ms var(--ease-out);
 }
 .proj-still.ready {
   opacity: 1;
@@ -351,7 +417,10 @@ export default {
     transform: translateY(-3px);
     box-shadow: var(--shadow);
   }
-  .proj-btn:hover .proj-motion {
+  .proj-btn:hover .proj-still {
+    transform: scale(1.025);
+  }
+  .proj-btn:hover .proj-motion.ready {
     opacity: 1;
   }
 }
@@ -455,9 +524,13 @@ export default {
   text-align: left;
 }
 .pd-media {
+  height: 260px;
+  background: top / cover no-repeat;
+}
+.pd-media img {
   display: block;
   width: 100%;
-  height: 260px;
+  height: 100%;
   object-fit: cover;
   object-position: top;
 }
@@ -513,8 +586,13 @@ export default {
 }
 @media (prefers-reduced-motion: reduce) {
   .proj-media,
+  .proj-still,
   .proj-motion {
     transition: none;
+  }
+  .proj-btn:hover .proj-media,
+  .proj-btn:hover .proj-still {
+    transform: none;
   }
 }
 </style>

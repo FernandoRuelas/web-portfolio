@@ -7,8 +7,10 @@ import i18n from './i18n';
 import "./style/tokens.css";
 import VueMarqueeSlider from 'vue-marquee-slider';
 import drawRoute from './directives/drawRoute';
+import readAlong from './directives/readAlong';
 
 Vue.directive('draw-route', drawRoute);
+Vue.directive('read-along', readAlong);
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 

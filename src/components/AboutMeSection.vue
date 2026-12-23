@@ -1,13 +1,14 @@
 <template>
   <section id="aboutMe" class="station" :style="{ '--line': 'var(--l-exp)' }">
     <div class="wrap">
-      <div class="sign">
+      <div v-draw-route class="sign">
         <span class="sign-disc" aria-hidden="true"><v-icon>mdi-account-outline</v-icon></span>
         <h2 class="sign-title">{{ $t("aboutMe") }}</h2>
       </div>
 
       <div class="about">
-        <p class="about-text">{{ $t("aboutMeDes") }}</p>
+        <!-- El texto se enciende palabra por palabra al ritmo del scroll -->
+        <p v-read-along class="about-text"><span v-for="(w, i) in $t('aboutMeDes').split(' ')" :key="i">{{ w }}{{ " " }}</span></p>
         <a class="btn btn-ghost about-cv" :href="cvUrl" download="Fernando_Rodriguez_CV_UX_Designer_en.pdf">
           <v-icon small>mdi-download</v-icon>{{ $t("downloadCV") }}
         </a>
@@ -71,14 +72,21 @@ export default {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 24px 48px;
-  margin: 8px 0 0 70px;
+  gap: 40px 48px;
+  margin: clamp(28px, 4vw, 56px) 0 0;
 }
 .about-text {
-  font-size: var(--t-lead);
-  line-height: 1.6;
-  max-width: 66ch;
+  font-size: var(--t-statement);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   margin: 0 !important;
+}
+.about-text span {
+  transition: opacity 240ms ease;
+}
+.about-text .dim {
+  opacity: 0.2;
 }
 .sub-title {
   font-size: var(--t-subhead);

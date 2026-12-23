@@ -30,7 +30,9 @@
     "ruelasTeamDes": "Landing page para el equipo Ruelas Team con suscripciones.",
     "red1v2": "Red 1 - Sitio renovado",
     "landingBrenda": "Psicóloga Brenda Ruelas",
-    "landingPsych": "Landing de psicología"
+    "landingPsych": "Landing de psicología",
+    "gestiona": "Gestiona",
+    "gestionaDes": "Plataforma web para que barberías, salones y consultorios reciban citas en línea con su propia marca. Cada negocio tiene su página de reservas, calendario del equipo, anticipos con tarjeta, recordatorios y reportes. La diseñé y desarrollé de principio a fin."
   },
   "technologiesUsed": "Tecnologias utilizadas",
   "try": "Probar",
@@ -161,6 +163,388 @@
     "openPdf": "Abrir PDF",
     "notFound": "No encontramos este caso.",
     "cases": {
+      "gestiona": {
+        "client": "Gestiona, plataforma de citas para negocios de servicios",
+        "quote": "“Que no se sienta como un login.”",
+        "quoteCaption": "La idea que guio el proyecto: hay personas que ven un registro y se van. Reservar tenía que sentirse como elegir una hora, no como abrir una cuenta.",
+        "title": "Gestiona: una agenda en línea que cada negocio siente suya",
+        "summary": "Diseñé y desarrollé una plataforma donde el cliente reserva en cinco pasos y el negocio organiza su día. Después vi a un cliente real darse de alta y rediseñé lo que no se entendía.",
+        "tags": [
+          "Producto propio",
+          "Diseño de interacción",
+          "Prototipo funcional",
+          "Observación con un usuario real",
+          "En producción"
+        ],
+        "meta": [
+          {
+            "label": "Mi rol",
+            "value": "Producto, UX/UI y desarrollo, de principio a fin"
+          },
+          {
+            "label": "Método",
+            "value": "Doble diamante, con iteración después de lanzar"
+          },
+          {
+            "label": "Para quién",
+            "value": "Clientes, dueños, profesionales y recepción"
+          },
+          {
+            "label": "Estado",
+            "value": "En línea en gestiona.com.mx"
+          }
+        ],
+        "phoneHint": "Este es el prototipo que aprobé antes de programar. Cambia de negocio arriba y agenda una cita: es el mismo flujo con otra marca.",
+        "context": {
+          "title": "El reto",
+          "text": "Una barbería, un salón de uñas y un consultorio trabajan distinto, pero comparten un problema: coordinar horarios entre clientes y equipo. El reto era una sola plataforma que sirviera a todos sin que ninguno la sintiera genérica.",
+          "constraints": [
+            {
+              "icon": "mdi-login-variant",
+              "text": "El registro no puede ser una barrera: el cliente debe poder ver servicios, precios y horarios sin cuenta."
+            },
+            {
+              "icon": "mdi-palette-outline",
+              "text": "Marca blanca: el cliente final ve el negocio, no la plataforma."
+            },
+            {
+              "icon": "mdi-cellphone",
+              "text": "Primero el celular: ahí reserva el cliente y ahí trabaja buena parte del equipo."
+            },
+            {
+              "icon": "mdi-calendar-remove-outline",
+              "text": "Dos personas nunca pueden quedarse con la misma hora."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Descubrir",
+            "mode": "Divergir: abrir el problema",
+            "title": "Una agenda, varias personas",
+            "intro": "Empecé por escribir quién usa la agenda y qué necesita resolver cada quien. La misma cita significa algo distinto para cada persona.",
+            "blocks": [
+              {
+                "type": "scenarios",
+                "title": "Quién la usa y para qué",
+                "items": [
+                  {
+                    "icon": "mdi-account-outline",
+                    "name": "Cliente",
+                    "what": "Reservar rápido, desde el celular y sin aprender nada."
+                  },
+                  {
+                    "icon": "mdi-storefront-outline",
+                    "name": "Dueño del negocio",
+                    "what": "Ver el día completo, su equipo y sus ingresos en un solo lugar."
+                  },
+                  {
+                    "icon": "mdi-content-cut",
+                    "name": "Profesional",
+                    "what": "Saber quién sigue y bloquear horas cuando tiene que salir."
+                  },
+                  {
+                    "icon": "mdi-face-agent",
+                    "name": "Recepción",
+                    "what": "Agendar para cualquiera del equipo, solo en su sucursal."
+                  }
+                ]
+              },
+              {
+                "type": "statement",
+                "label": "La pregunta de partida",
+                "text": "¿En qué momento vale la pena pedirle sus datos a alguien que solo quiere una cita?"
+              },
+              {
+                "type": "paths",
+                "title": "Dos formas de reservar",
+                "items": [
+                  {
+                    "tone": "bad",
+                    "label": "Pedir la cuenta primero",
+                    "steps": [
+                      "Registro",
+                      "Contraseña",
+                      "Ver horarios",
+                      "Reservar"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "label": "Pedirla al final",
+                    "steps": [
+                      "Ver servicios",
+                      "Elegir hora",
+                      "Dejar sus datos",
+                      "Listo: la cuenta se crea sola"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "note": "Este análisis partió del contexto del proyecto y de los roles, no de entrevistas formales. La evidencia con un usuario real llegó después, y cambió el diseño."
+          },
+          {
+            "name": "Definir",
+            "mode": "Convergir: elegir las reglas",
+            "title": "Una decisión por pantalla",
+            "intro": "Con los roles claros, definí las reglas que después resolvieron casi todas las dudas de diseño.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "¿Cómo podríamos…?",
+                "text": "¿Cómo podríamos hacer que reservar se sienta como elegir una hora, y que cada negocio lo sienta propio?"
+              },
+              {
+                "type": "list",
+                "title": "Principios que guiaron el diseño",
+                "items": [
+                  "Una pregunta por pantalla, con lo más común primero.",
+                  "Los datos se piden al confirmar, no al entrar.",
+                  "El color, la tipografía y el logo son del negocio; la estructura es la misma para todos.",
+                  "Cada rol ve solo lo que necesita para trabajar."
+                ]
+              },
+              {
+                "type": "tiers",
+                "title": "Quién decide qué en el asistente de WhatsApp",
+                "items": [
+                  {
+                    "tone": "ai",
+                    "who": "El asistente",
+                    "what": "Contesta dudas y ofrece horarios reales del negocio. No inventa precios ni agenda por su cuenta."
+                  },
+                  {
+                    "tone": "user",
+                    "who": "El cliente confirma",
+                    "what": "La cita solo se crea cuando toca el botón «Confirmar»."
+                  },
+                  {
+                    "tone": "coach",
+                    "who": "Una persona del equipo",
+                    "what": "Entra cuando el asistente no puede ayudar o el cliente lo pide, y el asistente se pausa."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Desarrollar",
+            "mode": "Divergir: explorar soluciones",
+            "title": "Primero el prototipo, luego el código",
+            "intro": "Antes de programar la reserva hice un prototipo navegable con dos negocios opuestos: una barbería oscura y un salón de uñas claro. Si el mismo flujo funcionaba en los dos, la marca blanca era posible.",
+            "blocks": [
+              {
+                "type": "figure",
+                "img": "flow",
+                "caption": "El flujo del prototipo: sucursal, servicio, profesional, horario y confirmación. Puedes recorrerlo completo en el prototipo."
+              },
+              {
+                "type": "discarded",
+                "title": "Ideas que descarté",
+                "items": [
+                  {
+                    "idea": "Entrar con un código por SMS",
+                    "why": "Era sencillo para el cliente, pero cada mensaje costaba. Lo cambié por Google o correo."
+                  },
+                  {
+                    "idea": "Un subdominio por negocio",
+                    "why": "Una dirección corta en un solo dominio es más fácil de compartir y mantener."
+                  },
+                  {
+                    "idea": "Una librería de calendario",
+                    "why": "La vista con una columna por profesional era de pago. Hice un calendario propio."
+                  },
+                  {
+                    "idea": "Una calculadora de comisiones con ejemplos",
+                    "why": "Más números no daban más claridad. Quedó solo la tarifa."
+                  }
+                ]
+              },
+              {
+                "type": "beforeAfter",
+                "title": "Del prototipo al producto",
+                "items": [
+                  {
+                    "title": "Página de reserva",
+                    "before": "beforeBooking",
+                    "after": "afterBooking",
+                    "beforeCaption": "Antes: el prototipo aprobado, con la portada dentro de una tarjeta.",
+                    "afterCaption": "Después: portada de orilla a orilla, logo montado y distancia a cada sucursal."
+                  },
+                  {
+                    "title": "Acceso",
+                    "before": "beforeAccess",
+                    "after": "afterAccess",
+                    "beforeCaption": "Antes: el prototipo pedía el celular y mandaba un código por SMS.",
+                    "afterCaption": "Después: Google con un toque, o correo y contraseña."
+                  },
+                  {
+                    "title": "Página principal y marca",
+                    "before": "beforeLanding",
+                    "after": "afterLanding",
+                    "beforeCaption": "Antes: la plataforma se llamaba Agendo y mostraba solo el calendario del negocio.",
+                    "afterCaption": "Después: ya como Gestiona, con una demo donde el cliente reserva y la cita aparece en el calendario."
+                  }
+                ]
+              }
+            ],
+            "note": "Usé IA para programar más rápido. Las decisiones de producto y de diseño, y la revisión de cada pantalla, fueron mías."
+          },
+          {
+            "name": "Entregar",
+            "mode": "Convergir: concretar la solución",
+            "title": "Lanzar, observar y corregir",
+            "intro": "Con la plataforma en línea, vi a un cliente dar de alta su negocio desde cero en su celular. Casi todo ya existía; lo que fallaba era que no se entendía.",
+            "blocks": [
+              {
+                "type": "findings",
+                "title": "Lo que vi",
+                "items": [
+                  {
+                    "name": "No sabía qué seguía",
+                    "what": "Al terminar su registro caía en Pagos, no en los pasos que le faltaban."
+                  },
+                  {
+                    "name": "No veía si se guardó",
+                    "what": "En el celular, el aviso junto al botón pasaba desapercibido."
+                  },
+                  {
+                    "name": "Dudaba de cada campo",
+                    "what": "«Nombre» no decía si era el suyo, el del negocio o el de la sucursal."
+                  },
+                  {
+                    "name": "Los horarios partidos cansaban",
+                    "what": "Capturar mañana y tarde, día por día, era tedioso."
+                  }
+                ]
+              },
+              {
+                "type": "compare",
+                "title": "Lo que cambié",
+                "items": [
+                  {
+                    "from": "Después de registrar la tarjeta, abría Pagos.",
+                    "to": "Abre Inicio, con una guía y un solo botón al siguiente paso."
+                  },
+                  {
+                    "from": "Un texto pequeño junto al botón decía que se guardó.",
+                    "to": "Un aviso flotante visible arriba de la pantalla, en todas las acciones."
+                  },
+                  {
+                    "from": "Etiquetas cortas y ambiguas, como «Nombre».",
+                    "to": "Etiquetas directas: «Nombre de la sucursal», «Precio del servicio»."
+                  },
+                  {
+                    "from": "Turnos capturados uno por uno.",
+                    "to": "Cada día es corrido, partido o descanso, con atajos para copiarlo a otros días."
+                  }
+                ]
+              },
+              {
+                "type": "figure",
+                "img": "guide",
+                "caption": "La guía de primeros pasos: qué ya está, qué sigue y qué es opcional."
+              },
+              {
+                "type": "figure",
+                "img": "calendar",
+                "caption": "El calendario del equipo: una columna por profesional, con anticipos, bloqueos y quién agendó cada cita."
+              },
+              {
+                "type": "figure",
+                "img": "desktop",
+                "caption": "La reserva en computadora usa el espacio extra para mostrar siempre el resumen de la cita."
+              },
+              {
+                "type": "figure",
+                "img": "report",
+                "caption": "El reporte responde primero cómo va el mes y después quién hizo qué."
+              },
+              {
+                "type": "figure",
+                "img": "whatsapp",
+                "caption": "La bandeja de WhatsApp, todavía en pruebas: el asistente contesta y una persona toma la conversación cuando hace falta."
+              },
+              {
+                "type": "groups",
+                "title": "Cómo está construida",
+                "items": [
+                  {
+                    "icon": "mdi-application-brackets-outline",
+                    "name": "Aplicación",
+                    "points": [
+                      "Next.js, React y TypeScript",
+                      "Tailwind CSS y shadcn/ui",
+                      "Se instala como app, con la marca del negocio"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-database-lock-outline",
+                    "name": "Datos y permisos",
+                    "points": [
+                      "Supabase y PostgreSQL",
+                      "Permisos por rol aplicados en la base",
+                      "Calendario en tiempo real"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-calendar-check-outline",
+                    "name": "Sin citas dobles",
+                    "points": [
+                      "La hora se aparta 5 minutos al elegirla",
+                      "La base de datos rechaza los empalmes"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-credit-card-outline",
+                    "name": "Pagos y avisos",
+                    "points": [
+                      "Suscripciones y anticipos con Stripe",
+                      "Correo, notificaciones y WhatsApp"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "stats",
+                "items": [
+                  {
+                    "value": "5",
+                    "label": "pasos para reservar, uno por pantalla"
+                  },
+                  {
+                    "value": "61",
+                    "label": "archivos de pruebas de permisos y reglas en la base de datos"
+                  },
+                  {
+                    "value": "55",
+                    "label": "archivos de pruebas de la lógica de la aplicación"
+                  }
+                ]
+              }
+            ],
+            "note": "Las capturas del panel usan datos de ejemplo: los nombres, las citas y los ingresos no son de negocios reales."
+          }
+        ],
+        "outcome": {
+          "title": "Qué aprendí",
+          "items": [
+            "Ver a una sola persona usar el producto encontró problemas que yo ya no veía. Ninguno era una función que faltara.",
+            "La marca blanca no es cambiar un color: hay que cuidar contraste, tipografía e íconos para que cualquier negocio se vea bien.",
+            "Diseñar y programar el mismo producto me obligó a decidir qué valía la pena construir y qué no."
+          ],
+          "next": {
+            "title": "Próximos pasos",
+            "items": [
+              "Observar a más negocios darse de alta y medir cuántos terminan los primeros pasos.",
+              "Medir en qué paso se abandona una reserva.",
+              "Abrir el asistente de WhatsApp a todos los negocios."
+            ]
+          }
+        },
+        "docs": {}
+      },
       "explicame": {
         "client": "Usuario App de Fitmentor, reto de producto con IA",
         "quote": "“80 por 8, 8 y 7, con 2 en reserva”",
@@ -780,10 +1164,13 @@
         },
         "docs": {}
       }
-    }
+    },
+    "visitSite": "Visitar el sitio"
   },
   "loadFigma": "Ver diseño en Figma",
   "figmaHint": "Se carga al hacer clic para que la página sea más rápida.",
   "sending": "Enviando…",
-  "loadingFigma": "Cargando diseño…"
+  "loadingFigma": "Cargando diseño…",
+  "copyEmail": "Copiar correo",
+  "copied": "Copiado"
 }

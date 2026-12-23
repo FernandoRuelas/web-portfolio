@@ -21,7 +21,7 @@
             <div class="hero-top">
               <div class="hero-text">
                 <p class="hero-client">{{ t.client }}</p>
-                <p class="hero-quote">{{ t.quote }}</p>
+                <p class="hero-quote" style="view-transition-name: case-quote">{{ t.quote }}</p>
                 <p class="hero-quote-cap">{{ t.quoteCaption }}</p>
                 <h1 class="hero-title">{{ t.title }}</h1>
                 <p class="hero-summary">{{ t.summary }}</p>
@@ -43,6 +43,9 @@
             <div class="hero-actions">
               <v-btn v-if="c.prototype" color="#2F6FE4" dark depressed large :href="c.prototype" target="_blank" rel="noopener">
                 <v-icon left>mdi-cellphone</v-icon>{{ ux.openPrototype }}
+              </v-btn>
+              <v-btn v-if="c.site" outlined large class="btn-doc" :href="c.site" target="_blank" rel="noopener">
+                <v-icon left>mdi-open-in-new</v-icon>{{ ux.visitSite }}
               </v-btn>
               <v-btn v-for="d in docs" :key="d.key" outlined large class="btn-doc" :href="d.file" target="_blank" rel="noopener">
                 <v-icon left>{{ d.icon }}</v-icon>{{ d.title }}
@@ -140,21 +143,29 @@
                     <div class="ba-head">
                       <p class="ba-title">{{ x.title }}</p>
                       <div class="ba-toggle" role="group" :aria-label="x.title">
-                        <button type="button" :class="{ on: !isAfter(i, k, j) }" :aria-pressed="String(!isAfter(i, k, j))" @click="setAfter(i, k, j, false)">{{ ux.before }}</button>
-                        <button type="button" :class="{ on: isAfter(i, k, j) }" :aria-pressed="String(isAfter(i, k, j))" @click="setAfter(i, k, j, true)">{{ ux.after }}</button>
+                        <button type="button" :class="{ on: split(i, k, j) > 85 }" :aria-pressed="String(split(i, k, j) > 85)" @click="setSplit(i, k, j, 100)">{{ ux.before }}</button>
+                        <button type="button" :class="{ on: split(i, k, j) < 15 }" :aria-pressed="String(split(i, k, j) < 15)" @click="setSplit(i, k, j, 0)">{{ ux.after }}</button>
                       </div>
                     </div>
-                    <a class="ba-frame" :href="img(isAfter(i, k, j) ? x.after : x.before)" target="_blank" rel="noopener">
-                      <transition name="ba-fade" mode="out-in">
-                        <img :key="isAfter(i, k, j) ? 'a' : 'b'" :src="img(isAfter(i, k, j) ? x.after : x.before)" :alt="isAfter(i, k, j) ? x.afterCaption : x.beforeCaption" loading="lazy" />
-                      </transition>
-                    </a>
-                    <figcaption>{{ isAfter(i, k, j) ? x.afterCaption : x.beforeCaption }}</figcaption>
+                    <compare-slider
+                      :before="img(x.before)"
+                      :after="img(x.after)"
+                      :before-alt="x.beforeCaption"
+                      :after-alt="x.afterCaption"
+                      :label="`${x.title}: ${ux.before} / ${ux.after}`"
+                      :value-text="`${ux.before} ${split(i, k, j)}%`"
+                      :value="split(i, k, j)"
+                      @input="setSplit(i, k, j, $event)"
+                    />
+                    <figcaption class="ba-caps">
+                      <a :href="img(x.before)" target="_blank" rel="noopener" :class="{ off: split(i, k, j) < 15 }">{{ x.beforeCaption }}</a>
+                      <a :href="img(x.after)" target="_blank" rel="noopener" :class="{ off: split(i, k, j) > 85 }">{{ x.afterCaption }}</a>
+                    </figcaption>
                   </figure>
                 </div>
 
                 <!-- Imagen con pie -->
-                <figure v-else-if="b.type === 'figure'" class="fig">
+                <figure v-else-if="b.type === 'figure'" v-draw-route class="fig">
                   <a :href="img(b.img)" target="_blank" rel="noopener"><img :src="img(b.img)" :alt="b.caption" loading="lazy" /></a>
                   <figcaption>{{ b.caption }}</figcaption>
                 </figure>
@@ -269,10 +280,12 @@ import cases from "@/data/cases";
 import caseTheme from "@/data/caseTheme";
 import PhoneFrame from "@/components/ux/PhoneFrame.vue";
 import DiamondNav from "@/components/ux/DiamondNav.vue";
+import CompareSlider from "@/components/ux/CompareSlider.vue";
+import { themeReveal } from "@/utils/motion";
 
 export default {
   name: "CaseStudyView",
-  components: { PhoneFrame, DiamondNav },
+  components: { PhoneFrame, DiamondNav, CompareSlider },
   data: () => ({ active: -1, observer: null, vh: window.innerHeight, ba: {} }),
   computed: {
     ux() {
@@ -325,10 +338,12 @@ export default {
     img(key) {
       return (this.c.images && this.c.images[key]) || key;
     },
-    isAfter(i, k, j) {
-      return !!this.ba[`${i}-${k}-${j}`];
+    // Cuánto se ve del "antes" (0 a 100); empieza a la mitad para que se note que se puede mover
+    split(i, k, j) {
+      const v = this.ba[`${i}-${k}-${j}`];
+      return v === undefined ? 50 : v;
     },
-    setAfter(i, k, j, v) {
+    setSplit(i, k, j, v) {
       this.$set(this.ba, `${i}-${k}-${j}`, v);
     },
     phaseStep(i) {
@@ -353,10 +368,13 @@ export default {
       localStorage.setItem("language", lang);
       i18n.locale = lang;
     },
-    toggleTheme() {
-      const dark = !this.$vuetify.theme.dark;
-      this.$vuetify.theme.dark = dark;
-      localStorage.setItem("isDarkMode", dark);
+    toggleTheme(e) {
+      themeReveal(e.currentTarget, () => {
+        const dark = !this.$vuetify.theme.dark;
+        this.$vuetify.theme.dark = dark;
+        localStorage.setItem("isDarkMode", dark);
+        return this.$nextTick().then(() => this.$nextTick());
+      });
     },
   },
 };
@@ -415,9 +433,11 @@ export default {
 .hero-quote {
   font-family: var(--font);
   font-weight: 800;
-  font-size: clamp(44px, 6vw, 92px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-size: clamp(46px, 7vw, 112px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-indent: -0.42em;
+  text-wrap: balance;
   color: var(--case-accent, var(--case-blue));
   margin-bottom: 14px;
   max-width: 14ch;
@@ -523,9 +543,11 @@ export default {
 .sec-title {
   font-family: var(--font);
   font-weight: 700;
-  font-size: clamp(34px, 3.4vw, 50px);
-  line-height: 1.02;
-  letter-spacing: -0.005em;
+  font-weight: 800;
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
   margin-bottom: 16px;
 }
 .lead {
@@ -610,6 +632,9 @@ export default {
   gap: 28px;
   margin: 8px 0 12px;
 }
+.blk + .stats {
+  margin-top: 44px;
+}
 .stat {
   display: flex;
   flex-direction: column;
@@ -626,7 +651,9 @@ export default {
 .stat-num {
   font-family: var(--font);
   font-weight: 700;
-  font-size: 56px;
+  font-size: clamp(56px, 6vw, 84px);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--case-blue);
 }
@@ -650,9 +677,11 @@ export default {
   margin-bottom: 8px;
 }
 .statement blockquote {
-  font-size: clamp(20px, 1.7vw, 25px);
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: clamp(23px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 /* Pasos */
@@ -954,22 +983,6 @@ export default {
   outline: 2px solid var(--case-blue);
   outline-offset: 2px;
 }
-.ba-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--case-soft);
-  border: 1px solid var(--case-line);
-}
-.ba-frame img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  display: block;
-}
 .ba figcaption,
 .fig figcaption {
   font-size: 15px;
@@ -977,16 +990,47 @@ export default {
   margin-top: 10px;
   max-width: 70ch;
 }
-.ba-fade-enter-active,
-.ba-fade-leave-active {
-  transition: opacity 0.18s ease;
+.ba-caps {
+  max-width: none !important;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
-.ba-fade-enter,
-.ba-fade-leave-to {
-  opacity: 0;
+.ba-caps a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 200ms ease;
+}
+.ba-caps a.off {
+  opacity: 0.35;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ba-caps a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .fig {
   margin: 0;
+}
+/* La captura se descubre de arriba a abajo, una sola vez */
+.fig a {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  clip-path: inset(0);
+  transition: clip-path 760ms var(--ease-in-out);
+}
+.fig.route-pending a {
+  clip-path: inset(0 0 100% 0);
+}
+.fig img {
+  transition: transform 400ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fig a:hover img {
+    transform: scale(1.015);
+  }
 }
 .fig img {
   display: block;
@@ -1139,8 +1183,7 @@ export default {
   margin-bottom: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ba-fade-enter-active,
-  .ba-fade-leave-active {
+  .fig img {
     transition: none;
   }
 }

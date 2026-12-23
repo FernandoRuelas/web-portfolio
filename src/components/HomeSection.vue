@@ -2,7 +2,9 @@
   <section id="home" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="hero-title">{{ $t("role") }}</h1>
+        <h1 class="hero-title" :aria-label="$t('role')">
+          <span v-for="(w, i) in $t('role').split(' ')" :key="i" class="hw" aria-hidden="true"><span :style="{ '--i': i }">{{ w }}</span></span>
+        </h1>
         <p class="hero-tag">{{ $t("roleTagline") }}</p>
 
         <!-- Su proceso como una línea: cuatro estaciones que terminan en los casos -->
@@ -32,7 +34,10 @@
       </div>
 
       <figure class="roundel">
-        <span class="roundel-disc" aria-hidden="true"></span>
+        <svg class="roundel-disc" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="rd-fill" cx="50" cy="50" r="47.5" />
+          <circle class="rd-ring" cx="50" cy="50" r="47.5" pathLength="1" />
+        </svg>
         <!-- Dos copias del recorte: una dentro del círculo y otra que deja salir la cabeza por encima del anillo -->
         <img class="roundel-photo in" src="../assets/img/FernandoRuelas1.png" alt="" />
         <img class="roundel-photo out" src="../assets/img/FernandoRuelas1.png" alt="" />
@@ -73,17 +78,44 @@ export default {
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
 }
 .hero-title {
   font-size: var(--t-display);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  margin-bottom: 22px;
-  text-wrap: balance;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin: 0 0 26px -0.05em;
+}
+/* Cada palabra sube desde su renglón; el espacio extra evita cortar la "g" */
+.hw {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.06em 0.2em 0.05em;
+  margin: -0.08em 0.1em -0.2em 0;
+  vertical-align: top;
+}
+.hw > span {
+  display: inline-block;
+  animation: word-up 760ms var(--ease-out) calc(var(--i) * 70ms) both;
+}
+.hero-tag {
+  animation: soft-in 500ms ease 260ms both;
+}
+.hero-actions {
+  animation: soft-in 400ms ease 700ms both;
+}
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
 }
 .hero-tag {
   font-size: var(--t-lead);
@@ -204,10 +236,43 @@ export default {
 }
 .roundel-disc {
   position: absolute;
-  inset: 10% 5% 0 5%;
-  border-radius: 50%;
-  background: var(--panel);
-  border: clamp(14px, 1.6vw, 22px) solid var(--line);
+  left: 5%;
+  top: 10%;
+  width: 90%;
+  height: 90%;
+  overflow: visible;
+}
+.rd-fill {
+  fill: var(--panel);
+}
+.rd-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  transform: rotate(90deg);
+  transform-origin: center;
+  animation: ring-draw 900ms var(--ease-in-out) 120ms both;
+}
+.roundel-photo {
+  animation: photo-in 620ms var(--ease-out) 420ms both;
+}
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
 }
 .roundel-photo {
   position: absolute;
@@ -230,6 +295,7 @@ export default {
   bottom: -18px;
   transform: translateX(-50%);
   white-space: nowrap;
+  animation: plate-in 320ms var(--ease-out) 860ms both;
   padding: 8px 18px;
   border-radius: 10px;
   background: var(--line);
@@ -261,7 +327,11 @@ export default {
 }
 @media (prefers-reduced-motion: reduce) {
   .route-stops::before,
-  .r-dot {
+  .r-dot,
+  .hw > span,
+  .rd-ring,
+  .roundel-photo,
+  .roundel-name {
     animation: none;
   }
   .route-end {

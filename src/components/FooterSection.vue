@@ -1,7 +1,7 @@
 <template>
   <section id="contactMe" class="station" :style="{ '--line': 'var(--l-contact)' }">
     <div class="wrap">
-      <div class="sign">
+      <div v-draw-route class="sign">
         <span class="sign-disc" aria-hidden="true"><v-icon>mdi-email-outline</v-icon></span>
         <h2 class="sign-title">{{ $t("formTitle") }}</h2>
       </div>
@@ -13,10 +13,16 @@
         <aside class="direct">
           <p class="direct-title">{{ $t("directContact") }}</p>
           <ul>
-            <li>
+            <li class="direct-mail">
               <button type="button" class="direct-link" @click="sendEmail">
                 <v-icon>mdi-email-outline</v-icon>fernandor.ruelas@gmail.com
               </button>
+              <button type="button" class="hdr-icon" :aria-label="copied ? $t('copied') : $t('copyEmail')" :title="copied ? $t('copied') : $t('copyEmail')" @click="copyEmail">
+                <transition name="copy" mode="out-in">
+                  <v-icon :key="String(copied)" small>{{ copied ? "mdi-check" : "mdi-content-copy" }}</v-icon>
+                </transition>
+              </button>
+              <span class="sr-only" aria-live="polite">{{ copied ? $t("copied") : "" }}</span>
             </li>
             <li>
               <a class="direct-link" href="https://www.linkedin.com/in/fernando-rodriguez-ruelas" target="_blank" rel="noopener">
@@ -54,8 +60,19 @@
         FormularioSection,
     },
   
-    data: () => ({}),
+    data: () => ({ copied: false }),
+    beforeDestroy() {
+      clearTimeout(this.copyTimer);
+    },
     methods: {
+      copyEmail() {
+        navigator.clipboard.writeText("fernandor.ruelas@gmail.com").then(() => {
+          this.copied = true;
+          clearTimeout(this.copyTimer);
+          this.copyTimer = setTimeout(() => (this.copied = false), 1800);
+        }).catch(() => this.sendEmail());
+      },
+
       call() {
         if (this.$vuetify.breakpoint.xs) {
           window.location.href = `tel:6221562893`;
@@ -114,6 +131,28 @@
   list-style: none;
   padding: 0 !important;
   margin: 0;
+}
+.direct-mail {
+  display: flex;
+  align-items: center;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Copiar se vuelve palomita: el desenfoque une los dos íconos */
+.copy-enter-active,
+.copy-leave-active {
+  transition: opacity 120ms ease, transform 140ms var(--ease-out), filter 120ms ease;
+}
+.copy-enter,
+.copy-leave-to {
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(2px);
 }
 .direct-link:active {
   transform: scale(0.98);

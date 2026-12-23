@@ -36,6 +36,7 @@
   --l-projects: #e39a00;
   --l-exp: #11834a;
   --l-contact: #6b3fc9;
+  --l-case-gestiona: #b4236b;
   --on-line: #ffffff;
   --shadow: 0 18px 40px -24px rgba(19, 22, 26, 0.35);
 }
@@ -49,6 +50,7 @@
   --l-projects: #ffb627;
   --l-exp: #2fbf73;
   --l-contact: #a487ff;
+  --l-case-gestiona: #ff7fb2;
   --on-line: #0f1215;
   --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
@@ -57,10 +59,12 @@
   --font: "Overpass", "Overpass Fallback", system-ui, sans-serif;
 
   /* Escala tipográfica por función: cada tamaño tiene un solo trabajo */
-  --t-display: clamp(48px, 7.2vw, 96px); /* el título de la portada */
-  --t-headline: clamp(34px, 4.4vw, 60px); /* nombre de cada estación */
+  --t-display: clamp(56px, 9vw, 132px); /* el título de la portada */
+  --t-headline: clamp(40px, 6vw, 88px); /* nombre de cada estación */
+  --t-quote: clamp(32px, 3.9vw, 58px); /* la frase de cada caso en su panel */
+  --t-statement: clamp(25px, 3vw, 44px); /* el texto que se lee al hacer scroll */
   --t-title: clamp(26px, 2.4vw, 34px); /* frase de cada caso */
-  --t-figure: clamp(30px, 2.8vw, 40px); /* cifras y logros */
+  --t-figure: clamp(32px, 3.2vw, 46px); /* cifras y logros */
   --t-subhead: clamp(24px, 2.2vw, 30px); /* subtítulos dentro de una estación */
   --t-item: clamp(20px, 1.8vw, 24px); /* título de un elemento: puesto, colección, proyecto abierto */
   --t-lead: clamp(18px, 1.5vw, 21px); /* texto de entrada */
@@ -68,7 +72,7 @@
   --t-body: 16px;
   --t-small: 15px; /* texto de apoyo, etiquetas de habilidades, paradas de la portada */
   --t-label: 14px; /* metadatos y nombres de paradas pequeñas */
-  --wrap: 1240px;
+  --wrap: 1320px;
   --gutter: clamp(20px, 4vw, 56px);
   --section: clamp(88px, 11vw, 152px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -134,6 +138,7 @@ html {
 
 /* Letrero de estación: disco de color con pictograma + nombre */
 .sign {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -151,6 +156,40 @@ html {
 .sign-disc .v-icon {
   color: var(--on-line) !important;
   font-size: 28px !important;
+}
+/* La línea llega desde el borde de la pantalla, toca el disco y el nombre sale de él (v-draw-route, una vez) */
+.sign::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: calc(50% - var(--route) / 2);
+  width: 50vw;
+  height: var(--route);
+  background: var(--line);
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-in-out);
+}
+.sign-disc {
+  transition: transform 260ms var(--ease-out) 380ms, opacity 160ms ease 380ms;
+}
+.sign-title {
+  clip-path: inset(-20% -5% -30% -5%);
+  transition: clip-path 620ms var(--ease-out) 460ms;
+}
+.sign.route-pending::before {
+  transform: scaleX(0);
+}
+.sign.route-pending .sign-disc {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.sign.route-pending .sign-title {
+  clip-path: inset(-20% 105% -30% -5%);
+}
+.sign.route-pending::before,
+.sign.route-pending .sign-disc,
+.sign.route-pending .sign-title {
+  transition: none;
 }
 .sign-title {
   font-size: var(--t-headline);
@@ -211,7 +250,17 @@ html {
   color: var(--ink) !important;
   border: 2px solid var(--rule);
 }
+.btn .v-icon {
+  transition: transform 200ms var(--ease-out);
+}
 @media (hover: hover) and (pointer: fine) {
+  .btn:hover .mdi-arrow-down,
+  .btn:hover .mdi-download {
+    transform: translateY(2px);
+  }
+  .btn:hover .mdi-open-in-new {
+    transform: translate(1px, -1px);
+  }
   .btn-ghost:hover {
     border-color: var(--ink);
   }
@@ -222,5 +271,41 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;
+  }
+}
+
+/* Transiciones de vista: entre la portada y un caso, y al cambiar de tema */
+::view-transition-old(root) {
+  animation: 140ms ease both vt-out;
+}
+::view-transition-new(root) {
+  animation: 260ms ease 80ms both vt-in;
+}
+::view-transition-group(*) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+/* La frase viaja como un solo objeto: sin fundido no se ven dos textos encimados */
+::view-transition-old(case-quote) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(case-quote) {
+  animation: none;
+  opacity: 1;
+}
+.vt-theme::view-transition-old(root),
+.vt-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
   }
 }

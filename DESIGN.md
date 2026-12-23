@@ -95,7 +95,7 @@ spacing:
   rail-stroke: "3px"
   gutter: "clamp(20px, 4vw, 56px)"
   section: "clamp(88px, 11vw, 152px)"
-  wrap: "1240px"
+  wrap: "1320px"
   grid-gap: "28px"
 components:
   button-line:
@@ -146,7 +146,7 @@ The portfolio reads as a metro wayfinding system. The page is a line and each se
 
 Color is signal, not decoration. Each station owns one line color, set once on the section as `--line`, and that color only paints route strokes, stop rings, sign discs, the primary button and small accent icons. Everything else sits on a cool white platform ground (deep slate in dark) with near-black ink and one quiet rule color. Density is generous: large section rhythm, a single 1240px column, cards and panels with soft corners and hairline borders.
 
-Motion belongs to the line: the hero route draws once on load and ends at the primary action, case stops fill in order on hover, and the train glides between stations. Nothing else floats, bounces or reveals on scroll.
+Motion belongs to the line: the hero route draws once on load and ends at the primary action, each station's line arrives from the screen edge and lets its name out (once), case stops fill in order on hover, and the train glides between stations. Scroll drives exactly two moments: the case panels stack over each other, and the About statement lights up word by word. Nothing else floats, bounces or fades in on scroll.
 
 **Key Characteristics:**
 - One line color per station, scoped through a single `--line` custom property.
@@ -169,6 +169,7 @@ A neutral cool platform carrying four flat signal colors, one per line, plus per
 
 ### Tertiary
 - **Contact Violet** (`line-contact`; dark `line-contact-dark`): the line of the Contact station and the end-of-line dot in the footer.
+- **Gestiona Magenta** (`--l-case-gestiona`, `#b4236b`; dark `#ff7fb2`): the Gestiona case's own line.
 - **TPM Teal** (`line-case-tpm`): the TPM Plus case's own line on its card and on its case page. Per-case lines are a system rule (each case is its own line); this one is a raw value in `src/data/cases.js` with no dark counterpart yet.
 
 ### Neutral
@@ -194,8 +195,10 @@ A neutral cool platform carrying four flat signal colors, one per line, plus per
 
 ### Hierarchy
 Every size is a token in `src/style/tokens.css` (`--t-*`), named for its job. Each role has one size; adjacent roles differ by size and weight together.
-- **Display** (`--t-display`, 800, clamp(48px, 7.2vw, 96px), 0.95, -0.04em): the hero role line only.
-- **Headline** (`--t-headline`, 800, clamp(34px, 4.4vw, 60px), 1, -0.03em): station sign titles.
+- **Display** (`--t-display`, 800, clamp(56px, 9vw, 132px), 0.9, -0.05em): the hero role line only.
+- **Headline** (`--t-headline`, 800, clamp(40px, 6vw, 88px), 1, -0.03em): station sign titles.
+- **Quote** (`--t-quote`, 800, clamp(32px, 3.9vw, 58px), 1, -0.04em): the user quote that leads each case panel. The opening quote mark hangs outside the margin (`text-indent: -0.42em`) so the letters align; the case page repeats it larger.
+- **Statement** (`--t-statement`, 700, clamp(25px, 3vw, 44px), 1.22, -0.025em): the About paragraph, read along with the scroll.
 - **Title** (`--t-title`, 800, clamp(26px, 2.4vw, 34px), 1.08, -0.025em): case card headlines.
 - **Figure** (`--t-figure`, 800, clamp(30px, 2.8vw, 40px), 1.05, -0.03em): achievement values.
 - **Subhead** (`--t-subhead`, 800, clamp(24px, 2.2vw, 30px), -0.02em): blocks inside a station (achievements, skills, experience).
@@ -215,9 +218,9 @@ Headings use `text-wrap: balance`, paragraphs and list items `text-wrap: pretty`
 
 ## Layout
 
-Single centered column, max 1240px, with a fluid gutter of clamp(20px, 4vw, 56px). Stations are separated by a top padding of clamp(88px, 11vw, 152px) and scroll-anchor 72px below the sticky header. Content is left aligned. The station subtitle indents 70px so it sits under the title, past the disc; the indent drops to 0 below 600px.
+Single centered column, max 1320px, with a fluid gutter of clamp(20px, 4vw, 56px). Stations are separated by a top padding of clamp(88px, 11vw, 152px) and scroll-anchor 72px below the sticky header. Content is left aligned. The station subtitle indents 70px so it sits under the title, past the disc; the indent drops to 0 below 600px.
 
-Grids are intrinsic: case cards `auto-fit, minmax(min(100%, 400px), 1fr)` with 28px gaps; project tiles `auto-fill, minmax(min(100%, 300px), 1fr)`, 32px by 24px gaps. The hero is a 1.35fr / 1fr split with the roundel portrait on the right; below 960px it stacks with the roundel first at 280px. Achievements run four across on the route, two across without the route below 960px, and one column with a vertical route below 600px. Contact is 1.4fr form / 1fr panel, stacking below 960px.
+Grids are intrinsic: cases are full-width panels (1.15fr text / 1fr preview) that stack with `position: sticky` from 960px wide and 680px tall, and simply follow each other below that; project tiles form a six-column mosaic (first tile 4 columns by 2 rows, the rest 2, the last two 3), two columns from 600px and one below, 32px by 24px gaps. The hero is a 1.55fr / 1fr split with the roundel portrait on the right; below 960px it stacks with the roundel first at 280px. Achievements run four across on the route, two across without the route below 960px, and one column with a vertical route below 600px. Contact is 1.4fr form / 1fr panel, stacking below 960px.
 
 Breakpoints follow Vuetify: 600px (sm) and 960px (md). The header line map appears at md and up; below it a drawer shows the same stations as a vertical line.
 
@@ -291,6 +294,9 @@ The hero portrait set in a station roundel: a `panel` disc with a thick `--line`
 ### Don't:
 - **Don't** use a line color as a background fill, gradient, tint or decoration; it belongs to strokes, discs and the primary action.
 - **Don't** put a small uppercase label or eyebrow above a station title; the sign disc is the identifier.
+- **Do** run page and theme changes through the browser's view transitions (`src/utils/motion.js`, `src/router/index.js`): the case quote travels to its page and the new theme opens as a circle from its button. Without support, or with reduced motion, they change directly.
+- **Do** compare before and after with `CompareSlider` (a real range input, so it works with mouse, touch and keyboard).
+- **Do** load animated project previews only when a mouse points at the tile; the GIFs weigh 8 to 27 MB each.
 - **Don't** translate a case card on hover; lift the preview inside it and let its stops fill.
 - **Don't** add shadows at rest or hard offset shadows; the single lift shadow is for intent.
 - **Don't** introduce a second typeface; Overpass carries display and text.

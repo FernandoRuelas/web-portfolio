@@ -40,6 +40,7 @@ He researches before deciding: he finds the real cause before removing or adding
 
 ## Evidence on Hand
 
+- Case "Gestiona" (own product, live at gestiona.com.mx): interactive prototype `public/casos/gestiona/prototipo.html`, before/after screenshots. Dashboard screenshots use sample data. Observed evidence: one customer signing up; no usage metrics exist. The WhatsApp assistant is still in testing.
 - Case "Explícame" (Fitmentor AI product challenge): interactive prototype `public/casos/explicame/prototipo.html`, approach PDF.
 - Case "TPM Plus" (Didcom): before/after screenshots in `public/casos/TPM/antes` and `despues`. Screenshots show the real client name and locations; confidentiality not yet confirmed.
 - CV metric: −30% support calls about usability (Didcom).

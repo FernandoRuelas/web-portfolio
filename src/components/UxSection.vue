@@ -1,49 +1,52 @@
 <template>
   <section id="ux" class="station" :style="{ '--line': 'var(--l-cases)' }">
     <div class="wrap">
-      <div class="sign">
+      <div v-draw-route class="sign">
         <span class="sign-disc" aria-hidden="true"><v-icon>mdi-map-marker-path</v-icon></span>
         <h2 class="sign-title">{{ ux.title }}</h2>
       </div>
       <p class="sign-sub">{{ ux.subtitle }}</p>
 
-      <!-- Catálogo: todos los casos a la vista; el detalle vive en /casos/:slug -->
-      <ul class="ux-grid">
-        <li v-for="c in items" :key="c.slug" class="case-card" :style="{ '--line': c.line }">
-          <div class="case-visual" :class="{ 'has-cover': !c.prototype }" aria-hidden="true">
-            <phone-frame v-if="c.prototype" :src="c.prototype" :scale="0.56" :interactive="false" />
-            <div v-else class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i></div>
-              <img :src="c.cover" alt="" loading="lazy" />
+      <!-- Cada caso es un panel. En escritorio se apilan: el siguiente llega encima del anterior -->
+      <ul ref="stack" class="stack" @focusin="showFocused">
+        <li v-for="c in items" :key="c.slug" class="stack-item" :style="{ '--line': c.line }">
+          <article class="case-card">
+            <div class="case-body">
+              <p class="case-client">{{ c.text.client }}</p>
+              <h3 class="case-quote" :style="leaving === c.slug ? { viewTransitionName: 'case-quote' } : null">
+                <!-- El enlace cubre todo el panel (ver .case-link::after) -->
+                <router-link class="case-link" :to="{ name: 'case', params: { slug: c.slug } }" @click.native="leaving = c.slug">{{ c.text.quote }}</router-link>
+              </h3>
+              <p class="case-summary">{{ c.text.summary }}</p>
+
+              <!-- Cuatro paradas del doble diamante -->
+              <ol v-draw-route class="case-line" :aria-label="ux.processLabel">
+                <li v-for="p in c.text.phases" :key="p.name">
+                  <span class="cl-dot" aria-hidden="true"></span>
+                  <span class="cl-name">{{ p.name }}</span>
+                </li>
+              </ol>
+
+              <div class="case-foot">
+                <span class="case-more">
+                  {{ ux.viewCase }}
+                  <v-icon small>mdi-arrow-right</v-icon>
+                </span>
+                <a v-if="c.prototype" class="case-proto" :href="c.prototype" target="_blank" rel="noopener">
+                  <v-icon small>mdi-cellphone</v-icon>{{ ux.tryPrototype }}
+                </a>
+              </div>
             </div>
-          </div>
 
-          <!-- Cada caso es una línea con sus cuatro paradas del doble diamante -->
-          <ol class="case-line" :aria-label="ux.processLabel">
-            <li v-for="p in c.text.phases" :key="p.name">
-              <span class="cl-dot" aria-hidden="true"></span>
-              <span class="cl-name">{{ p.name }}</span>
-            </li>
-          </ol>
-
-          <div class="case-body">
-            <p class="case-client">{{ c.text.client }}</p>
-            <h3 class="case-quote">
-              <!-- El enlace cubre toda la tarjeta (ver .case-link::after) -->
-              <router-link class="case-link" :to="{ name: 'case', params: { slug: c.slug } }">{{ c.text.quote }}</router-link>
-            </h3>
-            <p class="case-summary">{{ c.text.summary }}</p>
-
-            <div class="case-foot">
-              <span class="case-more">
-                {{ ux.viewCase }}
-                <v-icon small>mdi-arrow-right</v-icon>
-              </span>
-              <a v-if="c.prototype" class="case-proto" :href="c.prototype" target="_blank" rel="noopener">
-                <v-icon small>mdi-cellphone</v-icon>{{ ux.tryPrototype }}
-              </a>
+            <div class="case-visual" :class="{ 'has-cover': !c.prototype }" aria-hidden="true">
+              <phone-frame v-if="c.prototype" :src="c.prototype" :scale="$vuetify.breakpoint.mdAndUp ? 0.86 : 0.62" :interactive="false" />
+              <div v-else class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <img :src="c.cover" alt="" loading="lazy" />
+              </div>
             </div>
-          </div>
+            <span class="case-shade" aria-hidden="true"></span>
+          </article>
         </li>
       </ul>
     </div>
@@ -53,10 +56,46 @@
 <script>
 import cases from "@/data/cases";
 import PhoneFrame from "@/components/ux/PhoneFrame.vue";
+import { onScrollFrame, reduceMotion } from "@/utils/motion";
 
 export default {
   name: "UxSection",
   components: { PhoneFrame },
+  // Caso al que se está entrando: solo su frase viaja a la página siguiente
+  data: () => ({ leaving: null }),
+  mounted() {
+    if (!reduceMotion()) this.stopScroll = onScrollFrame(this.recede);
+  },
+  beforeDestroy() {
+    if (this.stopScroll) this.stopScroll();
+  },
+  methods: {
+    stacked() {
+      return getComputedStyle(this.$refs.stack.children[0]).position === "sticky";
+    },
+    // El panel cubierto se aleja un poco conforme el siguiente lo tapa
+    recede() {
+      const rows = [...this.$refs.stack.children];
+      const on = this.stacked();
+      const boxes = rows.map((r) => r.getBoundingClientRect());
+      rows.forEach((row, i) => {
+        const next = boxes[i + 1];
+        const p = on && next ? Math.max(0, Math.min(1, (boxes[i].bottom - next.top) / boxes[i].height)) : 0;
+        const card = row.firstElementChild;
+        card.style.transform = p ? `scale(${1 - p * 0.05})` : "";
+        card.lastElementChild.style.opacity = p * 0.55;
+      });
+    },
+    // Con teclado, un panel tapado se trae al frente
+    showFocused(e) {
+      if (!this.stacked() || !e.target.matches(":focus-visible")) return;
+      const rows = [...this.$refs.stack.children];
+      const i = rows.findIndex((r) => r.contains(e.target));
+      const gap = parseFloat(getComputedStyle(this.$refs.stack).rowGap) || 0;
+      const top = this.$refs.stack.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + i * (rows[i].offsetHeight + gap) - 92);
+    },
+  },
   computed: {
     ux() {
       const m = this.$i18n.messages;
@@ -70,23 +109,43 @@ export default {
 </script>
 
 <style scoped>
-.ux-grid {
+.stack {
   list-style: none;
   padding: 0 !important;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
   gap: 28px;
 }
-
 .case-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   background: var(--panel);
   border: 1px solid var(--rule);
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
+  transform-origin: center top;
   transition: box-shadow 240ms var(--ease-out), border-color 240ms ease;
+}
+.case-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--ground);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 960px) {
+  .case-card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    height: clamp(560px, calc(100vh - 132px), 720px);
+  }
+}
+/* Solo se apilan si el panel cabe completo en la pantalla */
+@media (min-width: 960px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .stack-item {
+    position: sticky;
+    top: 92px;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   /* La tarjeta no se mueve: suben la vista previa y el tren recorre las paradas */
@@ -110,11 +169,11 @@ export default {
 }
 
 .case-visual {
-  height: 280px;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 36px;
+  padding-top: 56px;
   overflow: hidden;
   background: var(--ground);
 }
@@ -123,10 +182,10 @@ export default {
 }
 .case-visual.has-cover {
   justify-content: flex-start;
-  padding: 36px 0 0 36px;
+  padding: 72px 0 0 48px;
 }
 .browser {
-  width: 135%;
+  width: 175%;
   flex: none;
   border-radius: 12px;
   overflow: hidden;
@@ -157,18 +216,24 @@ export default {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   list-style: none;
-  padding: 0 clamp(18px, 2vw, 28px) !important;
-  margin: -13px 0 0;
+  padding: 0 !important;
+  margin: auto 0 34px;
+  max-width: 520px;
 }
 .case-line::before {
   content: "";
   position: absolute;
-  left: clamp(18px, 2vw, 28px);
-  right: clamp(18px, 2vw, 28px);
+  left: 0;
+  right: 0;
   top: 10px;
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-in-out);
   height: var(--route);
   border-radius: var(--route);
   background: var(--line);
+}
+.case-line.route-pending::before {
+  transform: scaleX(0);
 }
 .case-line li {
   position: relative;
@@ -209,10 +274,10 @@ export default {
 }
 
 .case-body {
-  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 22px clamp(22px, 2.5vw, 34px) 28px;
+  padding: clamp(26px, 3.6vw, 52px);
 }
 .case-client {
   font-size: var(--t-label);
@@ -222,10 +287,12 @@ export default {
 }
 .case-quote {
   font-weight: 800;
-  font-size: var(--t-title);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  margin-bottom: 14px;
+  font-size: var(--t-quote);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+  /* La comilla cuelga fuera del margen: las letras quedan alineadas */
+  text-indent: -0.42em;
   text-wrap: balance;
 }
 .case-link {
@@ -243,14 +310,10 @@ export default {
   font-size: var(--t-body);
   line-height: 1.6;
   color: var(--ink-2);
-  margin-bottom: 24px !important;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  max-width: 52ch;
+  margin-bottom: 32px !important;
 }
 .case-foot {
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -297,6 +360,7 @@ export default {
 }
 @media (prefers-reduced-motion: reduce) {
   .case-visual > *,
+  .case-line::before,
   .case-more .v-icon {
     transition: none;
   }
@@ -307,9 +371,20 @@ export default {
     transition-delay: 0ms !important;
   }
 }
-@media (max-width: 599px) {
+@media (max-width: 959px) {
   .case-visual {
-    height: 220px;
+    order: -1;
+    height: 320px;
+    padding-top: 36px;
+  }
+  .case-visual.has-cover {
+    padding: 40px 0 0 28px;
+  }
+  .browser {
+    width: 140%;
+  }
+  .case-line {
+    margin-top: 0;
   }
 }
 </style>

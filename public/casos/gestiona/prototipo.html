@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo de reserva | Gestiona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:#0f1215;font-family:'Inter',system-ui,sans-serif}
+/* Selector de negocio: el mismo flujo con la marca de cada uno */
+#marca{flex:none;display:flex;justify-content:center;gap:6px;padding:8px 12px;background:#0f1215}
+#marca button{min-height:36px;padding:0 14px;border:1px solid #3a424c;border-radius:999px;background:transparent;color:#c9d0d8;font:600 13px 'Inter',system-ui,sans-serif;cursor:pointer}
+#marca button[aria-pressed=true]{background:#fff;border-color:#fff;color:#13161a}
+#app{flex:1;min-height:0}
+#app *{scrollbar-width:none}
+:focus-visible{outline:3px solid #5b8dff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="marca" role="group" aria-label="Negocio de ejemplo">
+  <button type="button" data-negocio="raw">Barbería Raw</button>
+  <button type="button" data-negocio="lua">Lúa Nails &amp; Spa</button>
+</div>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 100%; max-width: 390px; height: 100%; margin: 0 auto; position: relative; overflow: hidden; display: flex; flex-direction: column; background: {{t.bg}}; color: {{t.ink}}; font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.45">
+
+  <div style="padding: 10px 16px 0; display: flex; justify-content: center">
+    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: {{t.card}}; color: {{t.muted}}; font-size: 13px">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <span>gestiona.com.mx/{{b.slug}}</span>
+    </div>
+  </div>
+
+  <sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+    <div style="margin: 10px 16px 0; height: 104px; border-radius: 16px; background: {{t.tint}}; display: flex; align-items: flex-end; justify-content: flex-end; padding: 10px 12px; box-sizing: border-box">
+      <span style="font-size: 13px; color: {{t.muted}}">Foto de portada del negocio</span>
+    </div>
+  </sc-if>
+
+  <div style="padding: 12px 16px 10px; display: flex; align-items: center; gap: 12px">
+    <div style="width: 46px; height: 46px; flex: none; border-radius: 12px; background: {{t.accent}}; color: {{t.on}}; display: flex; align-items: center; justify-content: center; font-family: {{t.head}}; font-weight: 600; font-size: 22px">{{b.ini}}</div>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-family: {{t.head}}; font-weight: 600; font-size: 22px; line-height: 1.1">{{b.name}}</div>
+      <div style="font-size: 13px; color: {{t.muted}}">{{b.tag}}</div>
+    </div>
+    <button onClick="{{ openLocal }}" aria-label="Ver información del local" style="flex: none; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid {{t.line}}; background: transparent; color: {{t.ink}}; font: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+      Info
+    </button>
+  </div>
+
+  <sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 0 16px 6px">
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+          <div style="height: 4px; border-radius: 2px; background: {{st.bg}}"></div>
+        </sc-for>
+      </div>
+      <div style="margin-top: 6px; font-size: 13px; color: {{t.muted}}">Paso {{stepNum}} de 5 · {{stepLabel}}</div>
+    </div>
+  </sc-if>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 16px">
+    <sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+      <h1 style="margin: 4px 0 12px; font-family: {{t.head}}; font-weight: 600; font-size: 28px; line-height: 1.1">{{title}}</h1>
+    </sc-if>
+
+    <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ sucs }}" as="x" hint-placeholder-count="2">
+          <div style="border: 2px solid {{x.border}}; background: {{t.card}}; border-radius: 16px; overflow: hidden">
+            <button onClick="{{ x.pick }}" style="width: 100%; text-align: left; padding: 14px 14px 8px; border: 0; background: transparent; color: {{t.ink}}; font: inherit; cursor: pointer; display: flex; gap: 12px; align-items: flex-start">
+              <div style="width: 22px; height: 22px; flex: none; margin-top: 2px; border-radius: 50%; border: 2px solid {{x.border}}; display: flex; align-items: center; justify-content: center"><div style="width: 10px; height: 10px; border-radius: 50%; background: {{x.dot}}"></div></div>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-weight: 600; font-size: 16px">{{x.name}}</div>
+                <div style="font-size: 14px; color: {{t.muted}}">{{x.addr}}</div>
+                <div style="font-size: 13px; color: {{t.muted}}">{{x.dist}} · Hoy {{x.today}}</div>
+              </div>
+            </button>
+            <div style="padding: 0 14px 12px 48px">
+              <button onClick="{{ x.info }}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ver info del local</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ srvs }}" as="x" hint-placeholder-count="4">
+          <div style="border: 2px solid {{x.border}}; background: {{t.card}}; border-radius: 16px; overflow: hidden">
+            <button onClick="{{ x.pick }}" style="width: 100%; text-align: left; padding: 14px 14px 10px; border: 0; background: transparent; color: {{t.ink}}; font: inherit; cursor: pointer; display: flex; gap: 12px; align-items: flex-start">
+              <div style="flex: 1; min-width: 0">
+                <div style="font-weight: 600; font-size: 16px">{{x.name}}</div>
+                <div style="font-size: 13px; color: {{t.muted}}">{{x.desc}}</div>
+                <div style="font-size: 13px; color: {{t.muted}}; margin-top: 2px">{{x.dur}}</div>
+              </div>
+              <div style="font-weight: 600; font-size: 16px; color: {{x.priceColor}}">{{x.price}}</div>
+            </button>
+            <sc-if value="{{ x.hasPics }}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 0 14px 12px; display: flex; align-items: center; gap: 8px">
+                <div style="display: flex; gap: 4px">
+                  <sc-for list="{{ x.thumbs }}" as="th" hint-placeholder-count="3">
+                    <div style="width: 32px; height: 32px; border-radius: 8px; background: {{th.bg}}"></div>
+                  </sc-for>
+                </div>
+                <button onClick="{{ x.photos }}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ver fotos</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ pros }}" as="x" hint-placeholder-count="4">
+          <div style="border: 2px solid {{x.border}}; background: {{t.card}}; border-radius: 16px; display: flex; align-items: center; padding-right: 10px">
+            <button onClick="{{ x.pick }}" style="flex: 1; min-width: 0; text-align: left; padding: 12px; border: 0; background: transparent; color: {{t.ink}}; font: inherit; cursor: pointer; display: flex; gap: 12px; align-items: center">
+              <div style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: {{x.bg}}; color: {{x.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 17px">{{x.ini}}</div>
+              <div style="min-width: 0">
+                <div style="font-weight: 600; font-size: 16px">{{x.name}}</div>
+                <div style="font-size: 13px; color: {{t.muted}}">{{x.role}}</div>
+              </div>
+            </button>
+            <sc-if value="{{ x.hasInfo }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ x.info }}" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ver perfil</button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+        <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+          <button onClick="{{ d.pick }}" style="flex: none; width: 58px; height: 68px; border-radius: 14px; border: 2px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+            <span style="font-size: 12px">{{d.wd}}</span>
+            <span style="font-weight: 600; font-size: 19px">{{d.num}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="margin: 14px 0 8px; font-size: 13px; color: {{t.muted}}">Horarios con {{proShort}} en {{sucName}}</div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ times }}" as="h" hint-placeholder-count="12">
+          <button onClick="{{ h.pick }}" disabled="{{ h.busy }}" style="height: 44px; border-radius: 12px; border: 2px solid {{h.border}}; background: {{h.bg}}; color: {{h.fg}}; text-decoration: {{h.deco}}; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">{{h.label}}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: {{t.card}}">
+        <div style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: {{selPro.bg}}; color: {{selPro.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px">{{selPro.ini}}</div>
+        <div style="flex: 1; min-width: 0; font-size: 14px">{{selPro.name}}</div>
+        <sc-if value="{{ selPro.hasInfo }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ selPro.info }}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ver perfil</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius: 16px; background: {{t.card}}; padding: 4px 14px">
+        <sc-for list="{{ summary }}" as="r" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid {{t.line}}">
+            <span style="color: {{t.muted}}; font-size: 14px">{{r.k}}</span>
+            <span style="font-weight: 600; font-size: 14px; text-align: right">{{r.v}}</span>
+          </div>
+        </sc-for>
+        <div style="display: flex; gap: 8px; padding: 10px 0">
+          <button onClick="{{ openLocal }}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ver local</button>
+          <sc-if value="{{ selPro.hasInfo }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ selPro.info }}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ver profesional</button>
+          </sc-if>
+        </div>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px">
+        <label for="nombre-{{b.slug}}" style="font-size: 14px; font-weight: 600">Tu nombre</label>
+        <input id="nombre-{{b.slug}}" value="{{nombre}}" onChange="{{ onNombre }}" placeholder="Ej. Carlos Pérez" style="height: 48px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.card}}; color: {{t.ink}}; padding: 0 14px; font: inherit; font-size: 16px">
+        <label for="cel-{{b.slug}}" style="font-size: 14px; font-weight: 600">Celular</label>
+        <input id="cel-{{b.slug}}" type="tel" value="{{cel}}" onChange="{{ onCel }}" placeholder="10 dígitos" style="height: 48px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.card}}; color: {{t.ink}}; padding: 0 14px; font: inherit; font-size: 16px">
+        <div style="font-size: 13px; color: {{t.muted}}">Te mandamos un código por SMS para confirmar. La próxima vez tus datos ya estarán listos.</div>
+      </div>
+      <div style="margin-top: 16px; padding: 14px; border-radius: 16px; border: 2px solid {{t.accent}}; background: {{t.card}}">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{t.accent}}" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-weight: 600; font-size: 16px; line-height: 1.25">¿Quieres recibir un recordatorio?</div>
+            <div style="font-size: 13px; color: {{t.muted}}">Agrega tu correo electrónico para recibirlo</div>
+          </div>
+          <button onClick="{{ toggleRem }}" role="switch" aria-checked="{{ remAria }}" aria-label="Recibir recordatorio por correo" style="flex: none; width: 56px; height: 32px; border-radius: 999px; border: 0; padding: 3px; background: {{remTrack}}; cursor: pointer; display: flex; justify-content: {{remJustify}}">
+            <span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; display: block"></span>
+          </button>
+        </div>
+        <sc-if value="{{ rem }}" hint-placeholder-val="{{ false }}">
+          <label for="mail-{{b.slug}}" style="display: block; margin: 12px 0 6px; font-size: 14px; font-weight: 600">Correo electrónico</label>
+          <input id="mail-{{b.slug}}" type="email" value="{{mail}}" onChange="{{ onMail }}" placeholder="tucorreo@ejemplo.com" style="width: 100%; box-sizing: border-box; height: 48px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.ink}}; padding: 0 14px; font: inherit; font-size: 16px">
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align: center; padding: 28px 0 12px">
+        <div style="width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: {{t.accent}}; color: {{t.on}}; display: flex; align-items: center; justify-content: center">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </div>
+        <h1 style="margin: 16px 0 6px; font-family: {{t.head}}; font-weight: 600; font-size: 30px; line-height: 1.1">¡Cita agendada!</h1>
+        <div style="color: {{t.muted}}; font-size: 15px">{{doneNote}}</div>
+      </div>
+      <div style="border-radius: 16px; background: {{t.card}}; padding: 4px 14px">
+        <sc-for list="{{ summary }}" as="r" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid {{t.line}}">
+            <span style="color: {{t.muted}}; font-size: 14px">{{r.k}}</span>
+            <span style="font-weight: 600; font-size: 14px; text-align: right">{{r.v}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <button onClick="{{ reset }}" style="margin-top: 16px; width: 100%; height: 52px; border-radius: 14px; border: 1px solid {{t.line}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Agendar otra cita</button>
+    </sc-if>
+
+    <div style="margin-top: 14px; font-size: 12px; color: {{t.muted}}; text-align: center">Contenido de ejemplo</div>
+  </div>
+
+  <sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 12px 16px 20px; border-top: 1px solid {{t.line}}; display: flex; gap: 10px; background: {{t.bg}}">
+      <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" aria-label="Regresar" style="width: 52px; height: 52px; flex: none; border-radius: 14px; border: 1px solid {{t.line}}; background: transparent; color: {{t.ink}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+      </sc-if>
+      <button onClick="{{ next }}" disabled="{{ cantNext }}" style="flex: 1; height: 52px; border-radius: 14px; border: 0; background: {{nextBg}}; color: {{nextFg}}; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{nextLabel}}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ infoOpen }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ closeInfo }}" aria-label="Cerrar" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.55); cursor: pointer"></button>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 82%; overflow-y: auto; background: {{t.bg}}; border-radius: 22px 22px 0 0; padding: 10px 16px 24px; box-sizing: border-box">
+      <div style="display: flex; justify-content: center; padding-bottom: 6px"><div style="width: 40px; height: 4px; border-radius: 2px; background: {{t.line}}"></div></div>
+
+      <sc-if value="{{ isSucInfo }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <h2 style="margin: 0; font-family: {{t.head}}; font-weight: 600; font-size: 24px; line-height: 1.15">{{iS.name}}</h2>
+          <button onClick="{{ closeInfo }}" aria-label="Cerrar" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{t.card}}; color: {{t.ink}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="display: flex; gap: 8px; overflow-x: auto; margin: 10px 0">
+          <sc-for list="{{ photos }}" as="p" hint-placeholder-count="3">
+            <div style="flex: none; width: 150px; height: 104px; border-radius: 12px; background: {{p.bg}}; display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box; font-size: 12px; color: {{t.muted}}">{{p.label}}</div>
+          </sc-for>
+        </div>
+        <div style="font-size: 15px">{{iS.addr}}</div>
+        <svg viewBox="0 0 358 120" width="100%" height="120" role="img" aria-label="Mapa de ubicación" style="display: block; margin: 10px 0; border-radius: 12px; background: {{t.card}}">
+          <path d="M0 40H358M0 92H358M70 0V120M190 0V120M290 0V120M0 120L150 0" stroke="{{t.line}}" stroke-width="7" fill="none"></path>
+          <circle cx="190" cy="56" r="14" fill="{{t.accent}}"></circle>
+          <circle cx="190" cy="56" r="5" fill="{{t.on}}"></circle>
+        </svg>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <button style="height: 48px; border-radius: 12px; border: 0; background: {{t.accent}}; color: {{t.on}}; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">WhatsApp</button>
+          <button style="height: 48px; border-radius: 12px; border: 1px solid {{t.line}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">Llamar</button>
+          <button style="height: 48px; border-radius: 12px; border: 1px solid {{t.line}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">Cómo llegar</button>
+        </div>
+        <div style="margin-top: 6px; font-size: 13px; color: {{t.muted}}">Tel. {{iS.tel}}</div>
+        <h3 style="margin: 16px 0 6px; font-size: 15px">Horarios</h3>
+        <sc-for list="{{ iS.hours }}" as="hr" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid {{t.line}}; font-size: 14px">
+            <span style="color: {{t.muted}}">{{hr.d}}</span><span>{{hr.h}}</span>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ isSrvInfo }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <h2 style="margin: 0; font-family: {{t.head}}; font-weight: 600; font-size: 24px; line-height: 1.15">{{iV.name}}</h2>
+          <button onClick="{{ closeInfo }}" aria-label="Cerrar" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{t.card}}; color: {{t.ink}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="font-size: 14px; color: {{t.muted}}">{{iV.dur}} · {{iV.price}}</div>
+        <div style="display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 12px 0">
+          <sc-for list="{{ iV.pics }}" as="pc" hint-placeholder-count="3">
+            <div style="flex: none; width: 260px; height: 260px; scroll-snap-align: start; border-radius: 14px; background: {{pc.bg}}; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font-size: 12px; color: {{t.muted}}">{{pc.label}}</div>
+          </sc-for>
+        </div>
+        <p style="margin: 0 0 4px; font-size: 15px">{{iV.desc}}</p>
+        <div style="font-size: 13px; color: {{t.muted}}">Fotos de ejemplo que sube el negocio. Son opcionales.</div>
+        <button onClick="{{ iV.choose }}" style="margin-top: 16px; width: 100%; height: 52px; border-radius: 14px; border: 0; background: {{t.accent}}; color: {{t.on}}; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Elegir este servicio</button>
+      </sc-if>
+
+      <sc-if value="{{ isProInfo }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: flex-end">
+          <button onClick="{{ closeInfo }}" aria-label="Cerrar" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{t.card}}; color: {{t.ink}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin-top: -24px">
+          <div style="width: 96px; height: 96px; border-radius: 50%; background: {{iP.bg}}; color: {{iP.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 32px">{{iP.ini}}</div>
+          <h2 style="margin: 8px 0 0; font-family: {{t.head}}; font-weight: 600; font-size: 24px; line-height: 1.15">{{iP.name}}</h2>
+          <div style="font-size: 14px; color: {{t.muted}}">{{iP.role}}</div>
+        </div>
+        <p style="margin: 12px 0; font-size: 15px">{{iP.bio}}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ iP.tags }}" as="tg" hint-placeholder-count="3">
+            <span style="padding: 5px 10px; border-radius: 999px; background: {{t.card}}; border: 1px solid {{t.line}}; font-size: 13px">{{tg}}</span>
+          </sc-for>
+        </div>
+        <h3 style="margin: 16px 0 8px; font-size: 15px">Trabajos recientes</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="6">
+            <div style="aspect-ratio: 1 / 1; border-radius: 10px; background: {{g.bg}}"></div>
+          </sc-for>
+        </div>
+        <button onClick="{{ iP.choose }}" style="margin-top: 16px; width: 100%; height: 52px; border-radius: 14px; border: 0; background: {{t.accent}}; color: {{t.on}}; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Reservar con {{iP.first}}</button>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script>
+// Motor mínimo para el prototipo: {{valores}}, <sc-if>, <sc-for> y eventos.
+const app = document.getElementById("app");
+const get = (path, scope) => path.trim().split(".").reduce((o, k) => (o == null ? undefined : o[k]), scope);
+const ONE = /^\{\{([^}]+)\}\}$/;
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = get(p, scope); return v == null ? "" : v; });
+const scrollers = () => [...app.querySelectorAll("div")].filter((d) => /overflow-[xy]: auto/.test(d.getAttribute("style")));
+function build(node, scope, parent) {
+  if (node.nodeType === 3) return void parent.appendChild(document.createTextNode(fill(node.data, scope)));
+  if (node.nodeType !== 1) return;
+  const kids = (sc, to) => node.childNodes.forEach((n) => build(n, sc, to));
+  if (node.localName === "sc-if") return void (get(node.getAttribute("value").match(ONE)[1], scope) && kids(scope, parent));
+  if (node.localName === "sc-for") {
+    const as = node.getAttribute("as");
+    return get(node.getAttribute("list").match(ONE)[1], scope).forEach((it) => kids(Object.assign({}, scope, { [as]: it }), parent));
+  }
+  const el = node.cloneNode(false);
+  for (const { name, value } of [...node.attributes]) {
+    const m = value.match(ONE);
+    if (name === "onclick" || name === "onchange") {
+      el.removeAttribute(name);
+      const fn = get(m[1], scope);
+      if (fn) el.addEventListener(name === "onclick" ? "click" : "input", fn);
+    } else if (name === "disabled") el.toggleAttribute("disabled", !!get(m[1], scope));
+    else if (value.includes("{{")) el.setAttribute(name, fill(value, scope));
+  }
+  if (el.localName === "input") el.value = el.getAttribute("value") || "";
+  kids(scope, el);
+  parent.appendChild(el);
+}
+class DCLogic {
+  constructor(props) { this.props = props; }
+  setState(o) { const step = this.state.step; Object.assign(this.state, o); this.render(step === this.state.step); }
+  render(keep) {
+    // Al repintar se conservan el foco y los desplazamientos
+    const root = document.createDocumentFragment(), active = document.activeElement;
+    const scrolls = keep ? scrollers().map((d) => [d.scrollLeft, d.scrollTop]) : [];
+    const at = [...app.querySelectorAll("button,input")].indexOf(active);
+    const id = active && active.id, sel = id && active.type !== "email" ? active.selectionStart : null;
+    const vals = this.renderVals();
+    document.getElementById("tpl").content.childNodes.forEach((n) => build(n, vals, root));
+    app.replaceChildren(root);
+    scrollers().forEach((d, i) => { if (scrolls[i]) [d.scrollLeft, d.scrollTop] = scrolls[i]; });
+    const f = (id && document.getElementById(id)) || (keep && at >= 0 && app.querySelectorAll("button,input")[at]);
+    if (f) { f.focus({ preventScroll: true }); if (sel != null && f.setSelectionRange) f.setSelectionRange(sel, sel); }
+  }
+}
+const HRS_A = [{d:'Lunes a viernes',h:'10:00 a 20:00'},{d:'Sábado',h:'9:00 a 18:00'},{d:'Domingo',h:'Cerrado'}];
+const HRS_B = [{d:'Lunes a sábado',h:'11:00 a 21:00'},{d:'Domingo',h:'11:00 a 16:00'}];
+const BIZ = {
+  raw: {
+    name: 'Barbería Raw', slug: 'barberia-raw', ini: 'R', tag: 'Cortes clásicos, fades y barba',
+    t: {bg:'#141517', card:'#1F2124', ink:'#F4F1EC', muted:'#A9A49C', line:'#36393E', accent:'#E5482D', on:'#FFFFFF', tint:'#2A2D31', tint2:'#3B2723', head:"'Oswald', sans-serif"},
+    suc: [
+      {id:'centro', name:'Raw Centro', addr:'Av. Juárez 214, Col. Centro', dist:'A 1.2 km', today:'10:00 a 20:00', tel:'33 1234 5678', hours: HRS_A},
+      {id:'norte', name:'Raw Norte', addr:'Blvd. Las Torres 880, local 5', dist:'A 4.8 km', today:'11:00 a 21:00', tel:'33 8765 4321', hours: HRS_B}
+    ],
+    srv: [
+      {id:'corte', name:'Corte clásico', desc:'Tijera y máquina, lavado incluido', min:40, price:180},
+      {id:'fade', name:'Fade + barba', desc:'Degradado a navaja y perfilado de barba', min:60, price:260, pics:4},
+      {id:'barba', name:'Ritual de barba', desc:'Toalla caliente, navaja y aceite', min:30, price:150, pics:3},
+      {id:'nino', name:'Corte niño', desc:'Hasta 12 años', min:30, price:140}
+    ],
+    pro: [
+      {id:'diego', name:'Diego Martínez', first:'Diego', role:'Barbero senior · fades', ini:'DM', bg:'#E5482D', fg:'#FFFFFF', bio:'Ocho años en la silla. Le gustan los degradados limpios y los cortes que aguantan tres semanas sin perder forma.', tags:['Fades','Diseños a navaja','Barba']},
+      {id:'ivan', name:'Iván Ruiz', first:'Iván', role:'Barbero · clásicos', ini:'IR', bg:'#D9D3C7', fg:'#141517', bio:'Especialista en cortes clásicos con tijera y en asesorar el estilo según tu tipo de cabello.', tags:['Tijera','Pompadour','Asesoría de estilo']},
+      {id:'sofia', name:'Sofía Lara', first:'Sofía', role:'Barbera · barba y color', ini:'SL', bg:'#4A4E55', fg:'#FFFFFF', bio:'Se enfoca en el cuidado de barba y en color para cabello y barba con acabado natural.', tags:['Barba','Color','Ritual con toalla']}
+    ]
+  },
+  lua: {
+    name: 'Lúa Nails & Spa', slug: 'lua-nails', ini: 'L', tag: 'Uñas, pestañas y cejas',
+    t: {bg:'#FFF6F4', card:'#FFFFFF', ink:'#2A1A21', muted:'#76606A', line:'#EED8DD', accent:'#B4236B', on:'#FFFFFF', tint:'#F7E1E6', tint2:'#EFD3DA', head:"'Fraunces', serif"},
+    suc: [
+      {id:'jardines', name:'Lúa Jardines', addr:'Calle Magnolia 45, Col. Jardines', dist:'A 2.1 km', today:'11:00 a 21:00', tel:'33 2345 6789', hours: HRS_B},
+      {id:'plaza', name:'Lúa Plaza Sol', addr:'Plaza Sol, local 12, planta alta', dist:'A 5.3 km', today:'10:00 a 20:00', tel:'33 3456 7890', hours: HRS_A}
+    ],
+    srv: [
+      {id:'gel', name:'Manicure en gel', desc:'Limpieza, esmaltado en gel y diseño sencillo', min:60, price:320, pics:4},
+      {id:'pedi', name:'Pedicure spa', desc:'Exfoliación, masaje y esmaltado', min:75, price:380},
+      {id:'pest', name:'Pestañas clásicas', desc:'Extensiones pelo a pelo', min:90, price:550, pics:3},
+      {id:'cejas', name:'Diseño de cejas', desc:'Depilación con hilo y diseño', min:30, price:200}
+    ],
+    pro: [
+      {id:'vale', name:'Valeria Gómez', first:'Valeria', role:'Nail artist', ini:'VG', bg:'#B4236B', fg:'#FFFFFF', bio:'Diseños a mano alzada y acabados en gel que duran. Trae tu idea y la adaptamos a tu estilo.', tags:['Nail art','Gel','Uñas esculturales']},
+      {id:'ana', name:'Ana Paredes', first:'Ana', role:'Lashista', ini:'AP', bg:'#F2C6D3', fg:'#2A1A21', bio:'Extensiones de pestañas con mapeo personalizado para que se vean naturales.', tags:['Pestañas clásicas','Volumen','Lifting']},
+      {id:'mari', name:'Mariana Ochoa', first:'Mariana', role:'Cejas y pedicure', ini:'MO', bg:'#6E3A52', fg:'#FFFFFF', bio:'Diseño de cejas según la forma de tu rostro y pedicure spa relajante.', tags:['Cejas','Pedicure spa','Hilo']}
+    ]
+  }
+};
+const LABELS = ['Sucursal','Servicio','Profesional','Horario','Confirmar'];
+const TITLES = ['¿A qué sucursal vas?','Elige tu servicio','¿Con quién te atiendes?','Elige día y hora','Revisa y confirma'];
+const SLOTS = ['10:00','10:30','11:00','11:30','12:00','12:30','13:00','16:00','16:30','17:00','17:30','18:00'];
+const WD = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const EMPTY = {step:0, suc:null, srv:null, pro:null, day:0, time:null, info:null, nombre:'', cel:'', rem:true, mail:''};
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({}, EMPTY); }
+  componentDidUpdate(prev) { if (prev.negocio !== this.props.negocio) this.setState(Object.assign({}, EMPTY)); }
+  renderVals() {
+    const key = this.props.negocio === 'lua' ? 'lua' : 'raw';
+    const b = BIZ[key], t = b.t, s = this.state, step = s.step;
+    const set = (o) => this.setState(o);
+    const ring = (on) => on ? t.accent : t.line;
+    const any = {id:'any', name:'Cualquiera disponible', first:'', role:'Te asignamos a quien esté libre', ini:'+', bg:t.tint, fg:t.ink, hasInfo:false};
+    const proView = (x) => Object.assign({}, x, {
+      hasInfo: x.id !== 'any',
+      info: () => set({info:{k:'pro', id:x.id}}),
+      choose: () => set({pro:x.id, info:null, step: step === 2 ? 3 : step})
+    });
+    const sucs = b.suc.map(x => Object.assign({}, x, {
+      border: ring(s.suc === x.id), dot: s.suc === x.id ? t.accent : 'transparent',
+      pick: () => set({suc:x.id}), info: () => set({info:{k:'suc', id:x.id}})
+    }));
+    const picsOf = (x) => Array.from({length: x.pics || 0}, (_, i) => ({bg: i % 2 ? t.tint2 : t.tint, label: 'Foto ' + (i + 1) + ' de ' + x.pics}));
+    const srvView = (x) => Object.assign({}, x, {
+      border: ring(s.srv === x.id), dur: x.min + ' min', price: '$' + x.price,
+      priceColor: s.srv === x.id ? t.accent : t.ink, pick: () => set({srv:x.id}),
+      hasPics: !!x.pics, pics: picsOf(x), thumbs: picsOf(x).slice(0, 3),
+      photos: () => set({info:{k:'srv', id:x.id}}),
+      choose: () => set({srv:x.id, info:null})
+    });
+    const srvs = b.srv.map(srvView);
+    const pros = [any].concat(b.pro).map(x => Object.assign(proView(x), {border: ring(s.pro === x.id), pick: () => set({pro:x.id})}));
+    const now = new Date();
+    const days = [0,1,2,3,4,5].map(i => {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const on = s.day === i;
+      return {wd: i === 0 ? 'Hoy' : WD[d.getDay()], num: String(d.getDate()), full: (i === 0 ? 'Hoy' : WD[d.getDay()]) + ' ' + d.getDate() + ' ' + MES[d.getMonth()],
+        border: ring(on), bg: on ? t.accent : t.card, fg: on ? t.on : t.ink, pick: () => set({day:i, time:null})};
+    });
+    const times = SLOTS.map((h, i) => {
+      const busy = (i * 7 + s.day * 3) % 5 === 1;
+      const on = s.time === h;
+      return {label:h, busy, deco: busy ? 'line-through' : 'none', border: busy ? 'transparent' : ring(on),
+        bg: on ? t.accent : (busy ? 'transparent' : t.card), fg: on ? t.on : (busy ? t.muted : t.ink), pick: () => set({time:h})};
+    });
+    const sucObj = b.suc.find(x => x.id === s.suc) || b.suc[0];
+    const srvObj = b.srv.find(x => x.id === s.srv);
+    const proRaw = b.pro.find(x => x.id === s.pro) || any;
+    const selPro = proView(proRaw);
+    const summary = [
+      {k:'Sucursal', v: sucObj.name},
+      {k:'Servicio', v: srvObj ? srvObj.name + ' · ' + srvObj.min + ' min' : '—'},
+      {k:'Profesional', v: proRaw.name},
+      {k:'Cuándo', v: (days[s.day] ? days[s.day].full : '') + ' · ' + (s.time || '—')},
+      {k:'Total', v: srvObj ? '$' + srvObj.price : '—'}
+    ];
+    const can = [!!s.suc, !!s.srv, !!s.pro, !!s.time, s.nombre.trim().length > 1 && s.cel.replace(/\D/g,'').length >= 10 && (!s.rem || /.+@.+\..+/.test(s.mail))][step];
+    const info = s.info;
+    const iS = info && info.k === 'suc' ? b.suc.find(x => x.id === info.id) : b.suc[0];
+    const iPraw = info && info.k === 'pro' ? b.pro.find(x => x.id === info.id) : b.pro[0];
+    const iP = proView(iPraw || b.pro[0]);
+    const iV = srvView((info && info.k === 'srv' && b.srv.find(x => x.id === info.id)) || b.srv[1]);
+    return {
+      t, b,
+      isStart: step === 0,
+      showBar: step < 5, showBack: step > 0 && step < 5,
+      steps: LABELS.map((l, i) => ({bg: i <= step ? t.accent : t.line})),
+      stepNum: String(Math.min(step + 1, 5)), stepLabel: LABELS[Math.min(step, 4)], title: TITLES[Math.min(step, 4)],
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+      sucs, srvs, pros, days, times, summary, selPro,
+      proShort: proRaw.id === 'any' ? 'cualquier profesional' : proRaw.first, sucName: sucObj.name,
+      nombre: s.nombre, cel: s.cel,
+      onNombre: (e) => set({nombre: e.target.value}), onCel: (e) => set({cel: e.target.value}),
+      cantNext: !can, nextBg: can ? t.accent : t.line, nextFg: can ? t.on : t.muted,
+      nextLabel: step === 4 ? 'Confirmar cita' : 'Continuar',
+      next: () => { if (can) set({step: step + 1}); },
+      back: () => set({step: Math.max(0, step - 1)}),
+      reset: () => set(Object.assign({}, EMPTY)),
+      openLocal: () => set({info:{k:'suc', id: s.suc || b.suc[0].id}}),
+      closeInfo: () => set({info:null}),
+      infoOpen: !!info, isSucInfo: !!info && info.k === 'suc', isProInfo: !!info && info.k === 'pro', isSrvInfo: !!info && info.k === 'srv',
+      iS, iP, iV,
+      rem: s.rem, mail: s.mail, remAria: s.rem ? 'true' : 'false', remTrack: s.rem ? t.accent : t.line, remJustify: s.rem ? 'flex-end' : 'flex-start',
+      toggleRem: () => set({rem: !s.rem}), onMail: (e) => set({mail: e.target.value}),
+      doneNote: s.rem && s.mail ? 'Te enviaremos un recordatorio a ' + s.mail + ' un día antes.' : 'Tu cita quedó registrada en ' + sucObj.name + '.',
+      photos: [{bg:t.tint, label:'Fachada'}, {bg:t.tint2, label:'Interior'}, {bg:t.tint, label:'Área de espera'}],
+      gallery: [0,1,2,3,4,5].map(i => ({bg: i % 2 ? t.tint2 : t.tint}))
+    };
+  }
+}
+function abrir(negocio) {
+  document.querySelectorAll("#marca button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.negocio === negocio)));
+  new Component({ negocio }).render();
+}
+document.querySelectorAll("#marca button").forEach((b) => b.addEventListener("click", () => abrir(b.dataset.negocio)));
+abrir(new URLSearchParams(location.search).get("negocio") === "lua" ? "lua" : "raw");
+</script>
+</body>
+</html>

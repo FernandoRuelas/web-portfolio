@@ -64,6 +64,7 @@
 
 <script>
 import i18n from "@/i18n";
+import { themeReveal } from "@/utils/motion";
 
 export default {
   name: "MyHeader",
@@ -108,8 +109,11 @@ export default {
       this.drawer = false;
       this.$scrollTo(id);
     },
-    toggleDarkMode() {
-      this.isDark = !this.isDark;
+    toggleDarkMode(e) {
+      themeReveal(e.currentTarget, () => {
+        this.isDark = !this.isDark;
+        return this.$nextTick().then(() => this.$nextTick());
+      });
     },
     changedLanguage(language) {
       localStorage.setItem("language", language);
@@ -278,7 +282,14 @@ export default {
     background: var(--rule);
   }
 }
+/* Entre tableta y escritorio el mapa ocupa ese lugar; el CV sigue en la portada */
+@media (min-width: 960px) and (max-width: 1139px) {
+  .hdr .hdr-cv {
+    display: none !important;
+  }
+}
 .hdr-cv {
+  white-space: nowrap;
   min-height: 42px;
   margin-left: 6px;
 }

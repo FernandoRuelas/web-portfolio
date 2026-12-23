@@ -30,7 +30,9 @@
     "ruelasTeamDes": "Landing page for the Ruelas Team with subscriptions.",
     "red1v2": "Red 1 - Redesigned site",
     "landingBrenda": "Psychologist Brenda Ruelas",
-    "landingPsych": "Psychology landing page"
+    "landingPsych": "Psychology landing page",
+    "gestiona": "Gestiona",
+    "gestionaDes": "Web platform that lets barbershops, salons and clinics take bookings online under their own brand. Each business gets a booking page, a team calendar, card deposits, reminders and reports. I designed and built it end to end."
   },
   "technologiesUsed": "Technologies used",
   "try": "Try",
@@ -161,6 +163,388 @@
     "openPdf": "Open PDF",
     "notFound": "We couldn't find this case.",
     "cases": {
+      "gestiona": {
+        "client": "Gestiona, a booking platform for service businesses",
+        "quote": "“It shouldn’t feel like a login.”",
+        "quoteCaption": "The idea that guided the project: some people see a sign-up form and leave. Booking had to feel like picking a time, not opening an account.",
+        "title": "Gestiona: an online calendar every business feels is its own",
+        "summary": "I designed and built a platform where clients book in five steps and businesses organize their day. Then I watched a real customer sign up and redesigned what wasn’t clear.",
+        "tags": [
+          "Own product",
+          "Interaction design",
+          "Working prototype",
+          "Observation with a real user",
+          "In production"
+        ],
+        "meta": [
+          {
+            "label": "My role",
+            "value": "Product, UX/UI and development, end to end"
+          },
+          {
+            "label": "Method",
+            "value": "Double diamond, with iteration after launch"
+          },
+          {
+            "label": "Who it’s for",
+            "value": "Clients, owners, professionals and front desk"
+          },
+          {
+            "label": "Status",
+            "value": "Live at gestiona.com.mx"
+          }
+        ],
+        "phoneHint": "This is the prototype I approved before writing code (in Spanish). Switch businesses at the top and book a visit: same flow, different brand.",
+        "context": {
+          "title": "The challenge",
+          "text": "A barbershop, a nail salon and a clinic work differently but share one problem: coordinating schedules between clients and staff. The challenge was a single platform that worked for all of them without feeling generic to any.",
+          "constraints": [
+            {
+              "icon": "mdi-login-variant",
+              "text": "Sign-up can’t be a barrier: clients must be able to see services, prices and times without an account."
+            },
+            {
+              "icon": "mdi-palette-outline",
+              "text": "White label: the end client sees the business, not the platform."
+            },
+            {
+              "icon": "mdi-cellphone",
+              "text": "Mobile first: that’s where clients book and where much of the team works."
+            },
+            {
+              "icon": "mdi-calendar-remove-outline",
+              "text": "Two people can never end up with the same time slot."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Discover",
+            "mode": "Diverge: open up the problem",
+            "title": "One calendar, several people",
+            "intro": "I started by writing down who uses the calendar and what each of them needs to get done. The same appointment means something different to each person.",
+            "blocks": [
+              {
+                "type": "scenarios",
+                "title": "Who uses it and why",
+                "items": [
+                  {
+                    "icon": "mdi-account-outline",
+                    "name": "Client",
+                    "what": "Book quickly, on a phone, with nothing to learn."
+                  },
+                  {
+                    "icon": "mdi-storefront-outline",
+                    "name": "Business owner",
+                    "what": "See the whole day, the team and the income in one place."
+                  },
+                  {
+                    "icon": "mdi-content-cut",
+                    "name": "Professional",
+                    "what": "Know who’s next and block time when they have to step out."
+                  },
+                  {
+                    "icon": "mdi-face-agent",
+                    "name": "Front desk",
+                    "what": "Book for anyone on the team, only in their own branch."
+                  }
+                ]
+              },
+              {
+                "type": "statement",
+                "label": "The starting question",
+                "text": "When is it worth asking for personal details from someone who just wants an appointment?"
+              },
+              {
+                "type": "paths",
+                "title": "Two ways to book",
+                "items": [
+                  {
+                    "tone": "bad",
+                    "label": "Ask for the account first",
+                    "steps": [
+                      "Sign up",
+                      "Password",
+                      "See times",
+                      "Book"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "label": "Ask for it last",
+                    "steps": [
+                      "See services",
+                      "Pick a time",
+                      "Leave your details",
+                      "Done: the account creates itself"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "note": "This analysis came from the project context and the roles, not from formal interviews. Evidence from a real user came later, and it changed the design."
+          },
+          {
+            "name": "Define",
+            "mode": "Converge: choose the rules",
+            "title": "One decision per screen",
+            "intro": "With the roles clear, I set the rules that later settled most design questions.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "How might we…?",
+                "text": "How might we make booking feel like picking a time, and make every business feel it’s their own?"
+              },
+              {
+                "type": "list",
+                "title": "Principles that guided the design",
+                "items": [
+                  "One question per screen, with the most common option first.",
+                  "Details are requested when confirming, not when arriving.",
+                  "Color, type and logo belong to the business; the structure is the same for everyone.",
+                  "Each role sees only what it needs to work."
+                ]
+              },
+              {
+                "type": "tiers",
+                "title": "Who decides what in the WhatsApp assistant",
+                "items": [
+                  {
+                    "tone": "ai",
+                    "who": "The assistant",
+                    "what": "Answers questions and offers the business’s real open times. It doesn’t make up prices or book on its own."
+                  },
+                  {
+                    "tone": "user",
+                    "who": "The client confirms",
+                    "what": "The appointment is only created when they tap “Confirm”."
+                  },
+                  {
+                    "tone": "coach",
+                    "who": "Someone on the team",
+                    "what": "Steps in when the assistant can’t help or the client asks, and the assistant pauses."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Develop",
+            "mode": "Diverge: explore solutions",
+            "title": "Prototype first, code second",
+            "intro": "Before coding the booking flow I made a clickable prototype with two opposite businesses: a dark barbershop and a light nail salon. If the same flow worked for both, white label was possible.",
+            "blocks": [
+              {
+                "type": "figure",
+                "img": "flow",
+                "caption": "The prototype flow: branch, service, professional, time and confirmation. You can walk through all of it in the prototype."
+              },
+              {
+                "type": "discarded",
+                "title": "Ideas I dropped",
+                "items": [
+                  {
+                    "idea": "Signing in with an SMS code",
+                    "why": "It was easy for clients, but every message cost money. I replaced it with Google or email."
+                  },
+                  {
+                    "idea": "A subdomain per business",
+                    "why": "A short address on a single domain is easier to share and maintain."
+                  },
+                  {
+                    "idea": "A calendar library",
+                    "why": "The view with one column per professional was a paid feature. I built my own calendar."
+                  },
+                  {
+                    "idea": "A fee calculator with examples",
+                    "why": "More numbers didn’t bring more clarity. Only the rate stayed."
+                  }
+                ]
+              },
+              {
+                "type": "beforeAfter",
+                "title": "From prototype to product",
+                "items": [
+                  {
+                    "title": "Booking page",
+                    "before": "beforeBooking",
+                    "after": "afterBooking",
+                    "beforeCaption": "Before: the approved prototype, with the cover inside a card.",
+                    "afterCaption": "After: edge-to-edge cover, overlapping logo and distance to each branch."
+                  },
+                  {
+                    "title": "Sign-in",
+                    "before": "beforeAccess",
+                    "after": "afterAccess",
+                    "beforeCaption": "Before: the prototype asked for a phone number and sent an SMS code.",
+                    "afterCaption": "After: Google in one tap, or email and password."
+                  },
+                  {
+                    "title": "Home page and brand",
+                    "before": "beforeLanding",
+                    "after": "afterLanding",
+                    "beforeCaption": "Before: the platform was called Agendo and only showed the business calendar.",
+                    "afterCaption": "After: now Gestiona, with a demo where a client books and the appointment shows up in the calendar."
+                  }
+                ]
+              }
+            ],
+            "note": "I used AI to code faster. The product and design decisions, and the review of every screen, were mine."
+          },
+          {
+            "name": "Deliver",
+            "mode": "Converge: shape the solution",
+            "title": "Launch, watch and fix",
+            "intro": "With the platform live, I watched a customer set up their business from scratch on their phone. Almost everything already existed; the problem was that it wasn’t clear.",
+            "blocks": [
+              {
+                "type": "findings",
+                "title": "What I saw",
+                "items": [
+                  {
+                    "name": "They didn’t know what came next",
+                    "what": "After signing up they landed on Payments, not on the steps still missing."
+                  },
+                  {
+                    "name": "They couldn’t tell if it saved",
+                    "what": "On a phone, the message next to the button went unnoticed."
+                  },
+                  {
+                    "name": "They hesitated at every field",
+                    "what": "“Name” didn’t say whether it was theirs, the business’s or the branch’s."
+                  },
+                  {
+                    "name": "Split schedules were tiring",
+                    "what": "Entering morning and afternoon, day by day, was tedious."
+                  }
+                ]
+              },
+              {
+                "type": "compare",
+                "title": "What I changed",
+                "items": [
+                  {
+                    "from": "After adding a card, it opened Payments.",
+                    "to": "It opens Home, with a guide and a single button to the next step."
+                  },
+                  {
+                    "from": "Small text next to the button said it was saved.",
+                    "to": "A floating notice at the top of the screen, for every action."
+                  },
+                  {
+                    "from": "Short, ambiguous labels such as “Name”.",
+                    "to": "Direct labels: “Branch name”, “Service price”."
+                  },
+                  {
+                    "from": "Shifts entered one at a time.",
+                    "to": "Each day is continuous, split or off, with shortcuts to copy it to other days."
+                  }
+                ]
+              },
+              {
+                "type": "figure",
+                "img": "guide",
+                "caption": "The first-steps guide: what’s done, what’s next and what’s optional."
+              },
+              {
+                "type": "figure",
+                "img": "calendar",
+                "caption": "The team calendar: one column per professional, with deposits, blocked time and who booked each visit."
+              },
+              {
+                "type": "figure",
+                "img": "desktop",
+                "caption": "On a computer, booking uses the extra space to keep the appointment summary in view."
+              },
+              {
+                "type": "figure",
+                "img": "report",
+                "caption": "The report first answers how the month is going, then who did what."
+              },
+              {
+                "type": "figure",
+                "img": "whatsapp",
+                "caption": "The WhatsApp inbox, still in testing: the assistant replies and a person takes over when needed."
+              },
+              {
+                "type": "groups",
+                "title": "How it’s built",
+                "items": [
+                  {
+                    "icon": "mdi-application-brackets-outline",
+                    "name": "Application",
+                    "points": [
+                      "Next.js, React and TypeScript",
+                      "Tailwind CSS and shadcn/ui",
+                      "Installs as an app, with the business’s brand"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-database-lock-outline",
+                    "name": "Data and permissions",
+                    "points": [
+                      "Supabase and PostgreSQL",
+                      "Role permissions enforced in the database",
+                      "Real-time calendar"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-calendar-check-outline",
+                    "name": "No double bookings",
+                    "points": [
+                      "A time is held for 5 minutes once picked",
+                      "The database rejects overlaps"
+                    ]
+                  },
+                  {
+                    "icon": "mdi-credit-card-outline",
+                    "name": "Payments and notices",
+                    "points": [
+                      "Subscriptions and deposits with Stripe",
+                      "Email, push notifications and WhatsApp"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "stats",
+                "items": [
+                  {
+                    "value": "5",
+                    "label": "steps to book, one per screen"
+                  },
+                  {
+                    "value": "61",
+                    "label": "test files for permissions and rules in the database"
+                  },
+                  {
+                    "value": "55",
+                    "label": "test files for the application logic"
+                  }
+                ]
+              }
+            ],
+            "note": "Dashboard screenshots use sample data: names, appointments and income don’t belong to real businesses."
+          }
+        ],
+        "outcome": {
+          "title": "What I learned",
+          "items": [
+            "Watching a single person use the product revealed problems I could no longer see. None of them was a missing feature.",
+            "White label isn’t swapping a color: contrast, type and icons need care so any business looks good.",
+            "Designing and coding the same product forced me to decide what was worth building and what wasn’t."
+          ],
+          "next": {
+            "title": "Next steps",
+            "items": [
+              "Watch more businesses sign up and measure how many finish the first steps.",
+              "Measure at which step people abandon a booking.",
+              "Open the WhatsApp assistant to every business."
+            ]
+          }
+        },
+        "docs": {}
+      },
       "explicame": {
         "client": "Usuario App by Fitmentor, AI product challenge",
         "quote": "“80 for 8, 8 and 7, 2 in reserve”",
@@ -780,10 +1164,13 @@
         },
         "docs": {}
       }
-    }
+    },
+    "visitSite": "Visit the site"
   },
   "loadFigma": "View design in Figma",
   "figmaHint": "Loads on click so the page stays fast.",
   "sending": "Sending…",
-  "loadingFigma": "Loading design…"
+  "loadingFigma": "Loading design…",
+  "copyEmail": "Copy email",
+  "copied": "Copied"
 }

@@ -4,11 +4,34 @@
 // - prototype: HTML que se muestra dentro de un teléfono (opcional).
 // - cover: imagen para la tarjeta del inicio cuando no hay prototipo.
 // - images: imágenes que los textos del caso usan por clave.
+// - site: dirección del producto en línea (opcional).
 // - line: color de la línea del caso en la tarjeta del inicio.
 const base = process.env.BASE_URL;
 const tpm = `${base}casos/TPM`;
+const gestiona = `${base}casos/gestiona`;
 
 export default [
+  {
+    slug: "gestiona",
+    line: "var(--l-case-gestiona)",
+    prototype: `${gestiona}/prototipo.html`,
+    site: "https://gestiona.com.mx",
+    docs: [],
+    images: {
+      flow: `${gestiona}/proceso/flujo-reserva.webp`,
+      beforeBooking: `${gestiona}/antes/reserva-prototipo.webp`,
+      beforeAccess: `${gestiona}/antes/acceso-sms.webp`,
+      beforeLanding: `${gestiona}/antes/landing-agendo.webp`,
+      afterBooking: `${gestiona}/despues/reserva.webp`,
+      afterAccess: `${gestiona}/despues/acceso.webp`,
+      afterLanding: `${gestiona}/despues/landing.webp`,
+      guide: `${gestiona}/despues/guia.webp`,
+      calendar: `${gestiona}/despues/calendario.webp`,
+      desktop: `${gestiona}/despues/reserva-escritorio.webp`,
+      report: `${gestiona}/despues/reporte.webp`,
+      whatsapp: `${gestiona}/despues/whatsapp.webp`,
+    },
+  },
   {
     slug: "explicame",
     line: "var(--l-cases)",
