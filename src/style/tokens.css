@@ -37,6 +37,7 @@
   --l-exp: #11834a;
   --l-contact: #6b3fc9;
   --l-case-gestiona: #b4236b;
+  --l-case-red1: #cf1010;
   --on-line: #ffffff;
   --shadow: 0 18px 40px -24px rgba(19, 22, 26, 0.35);
 }
@@ -51,6 +52,7 @@
   --l-exp: #2fbf73;
   --l-contact: #a487ff;
   --l-case-gestiona: #ff7fb2;
+  --l-case-red1: #ff7065;
   --on-line: #0f1215;
   --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }

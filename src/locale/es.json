@@ -20,15 +20,14 @@
     "moreDetails": "Detalles",
     "landingPage": "Landing Page",
     "landingPsiclogDes": "Diseño y desarrollo de una landing page profesional para una psicóloga, optimizada para captar clientes y generar confianza.",
-    "red1": "Red 1 - Internet Services",
-    "red1Des": "Sitio web para una empresa de internet, donde los clientes pueden explorar planes, gestionar sus pagos en línea y obtener soporte de manera eficiente.",
+    "red1": "RED1",
+    "red1Des": "Sitio para una empresa que lleva internet a comunidades rurales. Una calculadora sugiere el paquete según el uso de la casa y el cliente pregunta por cobertura o contrata por WhatsApp, con el mensaje ya escrito.",
     "trackingTitle": "Tracking App",
     "trackingDesc": "Aplicación con posibilidad de escalar a rastreo en tiempo real para vendedores móviles, como carritos de nieve y food trucks, mejorando la logística y seguimiento de rutas.",
     "framework": "Custom UI Framework",
     "documentationWorkDes": "Un framework de componentes UI diseñado por mí, con documentación detallada. Inspirado en Vuetify, pero con mejoras personalizadas y mayor flexibilidad.",
     "ruelasTeam": "Ruelas Team",
     "ruelasTeamDes": "Landing page para el equipo Ruelas Team con suscripciones.",
-    "red1v2": "Red 1 - Sitio renovado",
     "landingBrenda": "Psicóloga Brenda Ruelas",
     "landingPsych": "Landing de psicología",
     "gestiona": "Gestiona",
@@ -540,6 +539,265 @@
               "Observar a más negocios darse de alta y medir cuántos terminan los primeros pasos.",
               "Medir en qué paso se abandona una reserva.",
               "Abrir el asistente de WhatsApp a todos los negocios."
+            ]
+          }
+        },
+        "docs": {}
+      },
+      "red1": {
+        "client": "RED1, internet para comunidades rurales",
+        "quote": "“¿Llega hasta mi casa?”",
+        "quoteCaption": "La pregunta que el sitio anterior no ayudaba a resolver. En una zona rural, va antes que el precio y la velocidad.",
+        "title": "RED1: de folleto en línea a un camino claro para contratar",
+        "summary": "Revisé mi propio sitio con ojos de cliente y lo rediseñé: ahora sugiere el paquete, pregunta por la cobertura y abre WhatsApp con el mensaje listo.",
+        "tags": [
+          "Rediseño",
+          "Evaluación experta",
+          "Arquitectura de contenido",
+          "Diseño de interacción",
+          "En producción"
+        ],
+        "meta": [
+          {
+            "label": "Mi rol",
+            "value": "UX/UI y desarrollo"
+          },
+          {
+            "label": "Método",
+            "value": "Evaluación experta y doble diamante"
+          },
+          {
+            "label": "Para quién",
+            "value": "Familias de zonas rurales que buscan internet"
+          },
+          {
+            "label": "Estado",
+            "value": "En línea"
+          }
+        ],
+        "context": {
+          "title": "El reto",
+          "text": "RED1 lleva internet a comunidades donde las grandes compañías no llegan. El sitio se veía correcto, pero funcionaba como folleto: explicaba a la empresa y dejaba al cliente solo con sus dudas.",
+          "constraints": [
+            {
+              "icon": "mdi-map-marker-question-outline",
+              "text": "La cobertura depende del terreno: el sitio no puede prometerla, solo facilitar la pregunta."
+            },
+            {
+              "icon": "mdi-signal-cellular-1",
+              "text": "Quien busca internet quizá entra con datos móviles y mala señal: la página tiene que ser ligera."
+            },
+            {
+              "icon": "mdi-cash",
+              "text": "Los precios cambian según la zona y hay que decirlo sin esconderlo."
+            },
+            {
+              "icon": "mdi-palette-outline",
+              "text": "El logotipo y el rojo de la marca se conservan."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Descubrir",
+            "mode": "Divergir: abrir el problema",
+            "title": "Recorrer el sitio como cliente",
+            "intro": "Recorrí el sitio en computadora y en celular con una sola meta: contratar. Anoté cada punto donde había que adivinar.",
+            "blocks": [
+              {
+                "type": "findings",
+                "title": "Lo que encontré",
+                "items": [
+                  {
+                    "name": "«Contratar» no contrataba",
+                    "what": "El botón bajaba a la sección de contacto y se perdía el paquete elegido."
+                  },
+                  {
+                    "name": "Nadie hablaba de cobertura",
+                    "what": "Decía «red amplia», sin una forma de preguntar por tu localidad."
+                  },
+                  {
+                    "name": "10, 20 o 30 Mbps no dicen mucho",
+                    "what": "Los beneficios eran casi iguales en los tres paquetes y algunos salían cortados."
+                  },
+                  {
+                    "name": "Un enlace roto",
+                    "what": "Los términos y condiciones daban error 404."
+                  }
+                ]
+              },
+              {
+                "type": "paths",
+                "title": "El camino para contratar",
+                "items": [
+                  {
+                    "tone": "bad",
+                    "label": "Antes",
+                    "steps": [
+                      "Elegir paquete",
+                      "Bajar a contacto",
+                      "Elegir un medio",
+                      "Explicar todo desde cero"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "label": "Ahora",
+                    "steps": [
+                      "Ver el paquete sugerido",
+                      "Tocar «Contratar»",
+                      "Enviar el mensaje ya escrito"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "note": "Fue una evaluación experta, sin entrevistas ni métricas de uso. Los hallazgos son problemas visibles del sitio, no opiniones de clientes."
+          },
+          {
+            "name": "Definir",
+            "mode": "Convergir: elegir las reglas",
+            "title": "Contestar tres preguntas, en orden",
+            "intro": "Reordené la página alrededor de lo que alguien necesita saber para decidirse, no alrededor de la empresa.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "¿Cómo podríamos…?",
+                "text": "¿Cómo podríamos ayudar a alguien a elegir su internet sin que tenga que saber qué es un Mbps?"
+              },
+              {
+                "type": "list",
+                "title": "Las preguntas que ordenan la página",
+                "items": [
+                  "¿Cuánto internet necesito y cuánto cuesta?",
+                  "¿Llega hasta mi casa y qué me piden?",
+                  "¿Qué pasa si falla?"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Desarrollar",
+            "mode": "Divergir: explorar soluciones",
+            "title": "La señal como idea visual",
+            "intro": "El logotipo ya tenía la idea: un punto que emite ondas. En la portada ese punto es la antena, y su señal enciende las casas de un paisaje rural.",
+            "blocks": [
+              {
+                "type": "beforeAfter",
+                "title": "Antes y después",
+                "items": [
+                  {
+                    "title": "Portada",
+                    "before": "beforeHero",
+                    "after": "afterHero",
+                    "beforeCaption": "Antes: una foto genérica y un solo botón.",
+                    "afterCaption": "Después: la promesa, el precio desde el inicio y dos caminos claros."
+                  },
+                  {
+                    "title": "Paquetes",
+                    "before": "beforePlans",
+                    "after": "afterPlans",
+                    "beforeCaption": "Antes: tres tarjetas casi iguales, con textos cortados.",
+                    "afterCaption": "Después: el consumo de la casa señala qué paquete conviene."
+                  },
+                  {
+                    "title": "Celular",
+                    "before": "beforeMobile",
+                    "after": "afterMobile",
+                    "beforeCaption": "Antes: WhatsApp quedaba hasta el final de la página.",
+                    "afterCaption": "Después: WhatsApp está desde la primera pantalla y acompaña el recorrido."
+                  }
+                ]
+              },
+              {
+                "type": "discarded",
+                "title": "Ideas que descarté",
+                "items": [
+                  {
+                    "idea": "Un mapa de cobertura",
+                    "why": "No hay datos por localidad para dibujarlo. Un mapa inventado prometería señal donde quizá no hay."
+                  },
+                  {
+                    "idea": "Fotos de antenas de archivo",
+                    "why": "Las libres eran de otros países o militares. Mentían sobre la empresa."
+                  },
+                  {
+                    "idea": "La etiqueta «Popular»",
+                    "why": "Empujaba un paquete sin conocer a la persona. Ahora la sugerencia sale de su uso."
+                  }
+                ]
+              }
+            ],
+            "note": "Usé IA para explorar opciones y programar el rediseño. Yo revisé y aprobé el resultado."
+          },
+          {
+            "name": "Entregar",
+            "mode": "Convergir: concretar la solución",
+            "title": "Cada sección termina en una acción",
+            "intro": "La página publicada lleva de la duda al mensaje sin formularios largos ni cuentas.",
+            "blocks": [
+              {
+                "type": "figure",
+                "img": "coverage",
+                "caption": "Cobertura: escribe su localidad y ve el mensaje exacto antes de abrir WhatsApp. La localidad es un ejemplo."
+              },
+              {
+                "type": "figure",
+                "img": "service",
+                "caption": "Servicio: qué pasa si algo falla, con compromisos que solo aparecían en los términos."
+              },
+              {
+                "type": "compare",
+                "title": "Lo que cambió",
+                "items": [
+                  {
+                    "from": "Emojis como íconos y seis ventajas genéricas.",
+                    "to": "Cuatro compromisos concretos, como bonificar los días sin servicio."
+                  },
+                  {
+                    "from": "La historia de la empresa en tres párrafos largos.",
+                    "to": "Dos párrafos cortos, con misión y visión en una línea cada una."
+                  },
+                  {
+                    "from": "Un horario fijo al pie de la página.",
+                    "to": "El contacto dice si están abiertos en ese momento."
+                  }
+                ]
+              },
+              {
+                "type": "stats",
+                "items": [
+                  {
+                    "value": "0.15 MB",
+                    "label": "pesa la página; antes pesaba 4 MB"
+                  },
+                  {
+                    "value": "30%",
+                    "label": "menos recorrido en el celular"
+                  },
+                  {
+                    "value": "320 px",
+                    "label": "ancho mínimo probado, sin desbordes"
+                  }
+                ]
+              }
+            ],
+            "note": "Los consumos de la calculadora son aproximados y la página lo dice."
+          }
+        ],
+        "outcome": {
+          "title": "Qué aprendí",
+          "items": [
+            "Un sitio puede verse bien y aun así no contestar lo primero que la gente quiere saber.",
+            "Lo más valioso ya existía, escondido en un PDF. Diseñar también fue sacarlo a la luz.",
+            "Decir «pregúntanos» es más honesto que un mapa que no se puede respaldar."
+          ],
+          "next": {
+            "title": "Próximos pasos",
+            "items": [
+              "Probar la calculadora con clientes y ajustar los consumos.",
+              "Medir cuántos mensajes llegan con paquete y localidad.",
+              "Cambiar la foto de archivo por fotos reales de sus torres y su gente."
             ]
           }
         },

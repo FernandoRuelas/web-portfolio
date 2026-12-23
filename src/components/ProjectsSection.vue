@@ -83,7 +83,6 @@ export default {
         hover: false,
     projects: [],
     dialog: false,
-
     modalInfo: {
       title: null,
       description: null,
@@ -137,6 +136,20 @@ export default {
             { img: null, name: "WhatsApp API", icon: "mdi-whatsapp" },
           ],
         },
+        {
+          img: require("../assets/img/projects/red1.webp"),
+          title: this.$t("sectionProjects.red1"),
+          description: this.$t("sectionProjects.red1Des"),
+          src: "https://red1-landing.vercel.app/",
+          caseSlug: "red1",
+          gif: require("../assets/gif/red1.webp"),
+          technologies: [
+            { img: null, name: "Vue 3", icon: "mdi-vuejs" },
+            { img: null, name: "Vite", icon: "mdi-lightning-bolt-outline" },
+            { img: null, name: "JS", icon: "mdi-language-javascript" },
+            { img: null, name: "CSS", icon: "mdi-language-css3" },
+          ],
+        },
          {
           img: require("../assets/img/projects/ruelasteam.png"),
         title: this.$t("sectionProjects.ruelasTeam"),
@@ -152,7 +165,6 @@ export default {
             { img: null, name: "Mercado pago", icon: "mdi-language-money", color: "green" },
           ],
         },
-
         {
           img: require("../assets/img/projects/documents.png"),
           title: this.$t("sectionProjects.documentsTitle"),
@@ -167,7 +179,6 @@ export default {
             { img: null, name: "HTML 5", icon: "mdi-language-html5", color: "orange" },
           ],
         },
-       
         {
           img: require("../assets/img/projects/phicologa-ruelas.png"),
          title: this.$t("sectionProjects.landingBrenda"),
@@ -180,22 +191,6 @@ export default {
             { img: null, name: "JS", icon: "mdi-language-javascript", color: "yellow" },
             { img: null, name: "CSS", icon: "mdi-language-css3", color: "blue" },
             { img: null, name: "HTML 5", icon: "mdi-language-html5", color: "orange" },
-          ],
-        },
-        
-        {
-          img: require("../assets/img/projects/red1.png"),
-          title: this.$t("sectionProjects.red1"),
-          description: this.$t("sectionProjects.red1Des"),
-          src: "https://red-1-one.vercel.app/",
-          gif: require("../assets/gif/red1.gif"),
-          technologies: [
-            { img: null, name: "Vue", icon: "mdi-vuejs", color: "green" },
-            { img: null, name: "Vuetify 2", icon: "mdi-vuetify", color: "blue" },
-            { img: null, name: "JS", icon: "mdi-language-javascript", color: "yellow" },
-            { img: null, name: "CSS", icon: "mdi-language-css3", color: "blue" },
-            { img: null, name: "HTML 5", icon: "mdi-language-html5", color: "orange" },
-            { img: require("../assets/img/technologies/Paypal.png"), name: "paypal", icon: null, color: null },
           ],
         },
         {
@@ -215,22 +210,8 @@ export default {
           ],
         },
          {
-          img: require("../assets/img/projects/red1Update.png"),
-        title: this.$t("sectionProjects.red1v2"),
-          description: this.$t("sectionProjects.red1Des"),
-          src: "https://red1-landing.vercel.app/",
-          gif: require("../assets/gif/red1Update.gif"),
-          technologies: [
-            { img: null, name: "Vue 3", icon: "mdi-vuejs", color: "green" },
-            { img: null, name: "Vuetify 3", icon: "mdi-vuetify", color: "blue" },
-            { img: null, name: "JS", icon: "mdi-language-javascript", color: "yellow" },
-            { img: null, name: "CSS", icon: "mdi-language-css3", color: "blue" },
-            { img: null, name: "HTML 5", icon: "mdi-language-html5", color: "orange" },
-          ],
-        },
-         
-         
-         {
+          // Oculto a propósito: quitar esta línea para volver a mostrarlo
+          hidden: true,
           img: require("../assets/img/projects/landingPsicologa.png"),
           title: this.$t("sectionProjects.landingPsych"),
           description: this.$t("sectionProjects.landingPsiclogDes"),
@@ -245,7 +226,7 @@ export default {
             { img: require("../assets/img/technologies/image.png"), name: "Vue", icon: null, color: null },
           ],
         },
-      ];
+      ].filter((project) => !project.hidden);
     },
     preview(e, index) {
       if (e.pointerType === "mouse") this.$set(this.previewOn, index, true);
@@ -332,7 +313,7 @@ export default {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* Mosaico: el primero manda y los dos últimos cierran la fila */
+/* Mosaico para seis proyectos: el primero manda, dos a su lado y tres debajo */
 @media (min-width: 960px) {
   .proj-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -356,9 +337,6 @@ export default {
     font-size: var(--t-item);
     line-height: 1.17;
     letter-spacing: -0.02em;
-  }
-  .proj:nth-child(n + 7) {
-    grid-column: span 3;
   }
 }
 .proj-btn {

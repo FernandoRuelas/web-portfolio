@@ -9,6 +9,7 @@
 const base = process.env.BASE_URL;
 const tpm = `${base}casos/TPM`;
 const gestiona = `${base}casos/gestiona`;
+const red1 = `${base}casos/red1`;
 
 export default [
   {
@@ -30,6 +31,23 @@ export default [
       desktop: `${gestiona}/despues/reserva-escritorio.webp`,
       report: `${gestiona}/despues/reporte.webp`,
       whatsapp: `${gestiona}/despues/whatsapp.webp`,
+    },
+  },
+  {
+    slug: "red1",
+    line: "var(--l-case-red1)",
+    cover: `${red1}/despues/portada.webp`,
+    site: "https://red1-landing.vercel.app/",
+    docs: [],
+    images: {
+      beforeHero: `${red1}/antes/portada.webp`,
+      beforePlans: `${red1}/antes/paquetes.webp`,
+      beforeMobile: `${red1}/antes/celular.webp`,
+      afterHero: `${red1}/despues/portada.webp`,
+      afterPlans: `${red1}/despues/paquetes.webp`,
+      afterMobile: `${red1}/despues/celular.webp`,
+      coverage: `${red1}/despues/cobertura.webp`,
+      service: `${red1}/despues/servicio.webp`,
     },
   },
   {

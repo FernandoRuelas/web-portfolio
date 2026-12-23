@@ -20,15 +20,14 @@
     "moreDetails": "Details",
     "landingPage": "Landing Page",
     "landingPsiclogDes": "Design and development of a professional landing page for a psychologist, optimized to attract clients and build trust.",
-    "red1": "Red 1 - Internet Services",
-    "red1Des": "Website for an internet service company, where customers can explore plans, manage online payments, and access support efficiently.",
+    "red1": "RED1",
+    "red1Des": "Site for a company that brings internet to rural communities. A calculator suggests a plan based on household usage, and customers ask about coverage or sign up through WhatsApp with the message already written.",
     "trackingTitle": "Tracking App",
     "trackingDesc": "A scalable application with real-time tracking capabilities for mobile vendors, such as ice cream carts and food trucks, enhancing logistics and route monitoring.",
     "framework": "Custom UI Framework",
     "documentationWorkDes": "A UI component framework designed by me, featuring detailed documentation. Inspired by Vuetify, but with custom improvements and greater flexibility.",
     "ruelasTeam": "Ruelas Team",
     "ruelasTeamDes": "Landing page for the Ruelas Team with subscriptions.",
-    "red1v2": "Red 1 - Redesigned site",
     "landingBrenda": "Psychologist Brenda Ruelas",
     "landingPsych": "Psychology landing page",
     "gestiona": "Gestiona",
@@ -540,6 +539,265 @@
               "Watch more businesses sign up and measure how many finish the first steps.",
               "Measure at which step people abandon a booking.",
               "Open the WhatsApp assistant to every business."
+            ]
+          }
+        },
+        "docs": {}
+      },
+      "red1": {
+        "client": "RED1, internet for rural communities",
+        "quote": "“Does it reach my house?”",
+        "quoteCaption": "The question the previous site did not help answer. In a rural area, it comes before price and speed.",
+        "title": "RED1: from online brochure to a clear path to sign up",
+        "summary": "I reviewed my own site through a customer's eyes and redesigned it: it now suggests a plan, asks about coverage and opens WhatsApp with the message ready.",
+        "tags": [
+          "Redesign",
+          "Expert review",
+          "Content architecture",
+          "Interaction design",
+          "In production"
+        ],
+        "meta": [
+          {
+            "label": "My role",
+            "value": "UX/UI and development"
+          },
+          {
+            "label": "Method",
+            "value": "Expert review and double diamond"
+          },
+          {
+            "label": "For whom",
+            "value": "Families in rural areas looking for internet"
+          },
+          {
+            "label": "Status",
+            "value": "Live"
+          }
+        ],
+        "context": {
+          "title": "The challenge",
+          "text": "RED1 brings internet to communities the large companies do not reach. The site looked fine but worked like a brochure: it explained the company and left customers alone with their questions.",
+          "constraints": [
+            {
+              "icon": "mdi-map-marker-question-outline",
+              "text": "Coverage depends on the terrain: the site cannot promise it, only make it easy to ask."
+            },
+            {
+              "icon": "mdi-signal-cellular-1",
+              "text": "Visitors may arrive on mobile data with poor signal: the page has to be light."
+            },
+            {
+              "icon": "mdi-cash",
+              "text": "Prices vary by area, and that has to be said openly."
+            },
+            {
+              "icon": "mdi-palette-outline",
+              "text": "The logo and the brand red stay."
+            }
+          ]
+        },
+        "phases": [
+          {
+            "name": "Discover",
+            "mode": "Diverge: open up the problem",
+            "title": "Walking the site as a customer",
+            "intro": "I went through the site on desktop and mobile with a single goal: signing up. I noted every point where I had to guess.",
+            "blocks": [
+              {
+                "type": "findings",
+                "title": "What I found",
+                "items": [
+                  {
+                    "name": "“Sign up” did not sign you up",
+                    "what": "The button scrolled to the contact section and the chosen plan was lost."
+                  },
+                  {
+                    "name": "Nothing about coverage",
+                    "what": "It said “wide network”, with no way to ask about your town."
+                  },
+                  {
+                    "name": "10, 20 or 30 Mbps say little",
+                    "what": "The benefits were almost the same across the three plans, and some were cut off."
+                  },
+                  {
+                    "name": "A broken link",
+                    "what": "The terms and conditions returned a 404 error."
+                  }
+                ]
+              },
+              {
+                "type": "paths",
+                "title": "The path to sign up",
+                "items": [
+                  {
+                    "tone": "bad",
+                    "label": "Before",
+                    "steps": [
+                      "Choose a plan",
+                      "Scroll to contact",
+                      "Pick a channel",
+                      "Explain everything from scratch"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "label": "Now",
+                    "steps": [
+                      "See the suggested plan",
+                      "Tap “Sign up”",
+                      "Send the message, already written"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "note": "This was an expert review, without interviews or usage metrics. The findings are visible problems on the site, not customer opinions."
+          },
+          {
+            "name": "Define",
+            "mode": "Converge: choose the rules",
+            "title": "Answer three questions, in order",
+            "intro": "I reordered the page around what someone needs to know to decide, not around the company.",
+            "blocks": [
+              {
+                "type": "statement",
+                "label": "How might we…?",
+                "text": "How might we help someone choose their internet without having to know what an Mbps is?"
+              },
+              {
+                "type": "list",
+                "title": "The questions that order the page",
+                "items": [
+                  "How much internet do I need, and what does it cost?",
+                  "Does it reach my house, and what do I need?",
+                  "What happens if it fails?"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Develop",
+            "mode": "Diverge: explore solutions",
+            "title": "The signal as the visual idea",
+            "intro": "The logo already held the idea: a dot sending out waves. In the hero that dot is the antenna, and its signal lights up the houses of a rural landscape.",
+            "blocks": [
+              {
+                "type": "beforeAfter",
+                "title": "Before and after",
+                "items": [
+                  {
+                    "title": "Hero",
+                    "before": "beforeHero",
+                    "after": "afterHero",
+                    "beforeCaption": "Before: a generic photo and a single button.",
+                    "afterCaption": "After: the promise, the price up front and two clear paths."
+                  },
+                  {
+                    "title": "Plans",
+                    "before": "beforePlans",
+                    "after": "afterPlans",
+                    "beforeCaption": "Before: three near-identical cards, with cut-off text.",
+                    "afterCaption": "After: the household's usage points to the right plan."
+                  },
+                  {
+                    "title": "Mobile",
+                    "before": "beforeMobile",
+                    "after": "afterMobile",
+                    "beforeCaption": "Before: WhatsApp was at the very end of the page.",
+                    "afterCaption": "After: WhatsApp is there from the first screen and stays within reach."
+                  }
+                ]
+              },
+              {
+                "type": "discarded",
+                "title": "Ideas I discarded",
+                "items": [
+                  {
+                    "idea": "A coverage map",
+                    "why": "There is no data per town to draw one. An invented map would promise signal where there may be none."
+                  },
+                  {
+                    "idea": "Stock photos of antennas",
+                    "why": "The free ones were from other countries or military. They misrepresented the company."
+                  },
+                  {
+                    "idea": "The “Popular” badge",
+                    "why": "It pushed a plan without knowing the person. The suggestion now comes from their usage."
+                  }
+                ]
+              }
+            ],
+            "note": "I used AI to explore options and build the redesign. I reviewed and approved the result."
+          },
+          {
+            "name": "Deliver",
+            "mode": "Converge: shape the solution",
+            "title": "Every section ends in an action",
+            "intro": "The published page goes from question to message without long forms or accounts.",
+            "blocks": [
+              {
+                "type": "figure",
+                "img": "coverage",
+                "caption": "Coverage: they type their town and see the exact message before opening WhatsApp. The town is an example."
+              },
+              {
+                "type": "figure",
+                "img": "service",
+                "caption": "Service: what happens when something fails, with commitments that only appeared in the terms."
+              },
+              {
+                "type": "compare",
+                "title": "What changed",
+                "items": [
+                  {
+                    "from": "Emojis as icons and six generic benefits.",
+                    "to": "Four concrete commitments, such as crediting days without service."
+                  },
+                  {
+                    "from": "The company story in three long paragraphs.",
+                    "to": "Two short paragraphs, with mission and vision in one line each."
+                  },
+                  {
+                    "from": "Fixed opening hours in the footer.",
+                    "to": "The contact section says whether they are open right now."
+                  }
+                ]
+              },
+              {
+                "type": "stats",
+                "items": [
+                  {
+                    "value": "0.15 MB",
+                    "label": "page weight, down from 4 MB"
+                  },
+                  {
+                    "value": "30%",
+                    "label": "less scrolling on mobile"
+                  },
+                  {
+                    "value": "320 px",
+                    "label": "narrowest width tested, with no overflow"
+                  }
+                ]
+              }
+            ],
+            "note": "The calculator's usage figures are approximate, and the page says so."
+          }
+        ],
+        "outcome": {
+          "title": "What I learned",
+          "items": [
+            "A site can look good and still not answer the first thing people want to know.",
+            "The most valuable content already existed, hidden in a PDF. Designing also meant bringing it to light.",
+            "Saying “ask us” is more honest than a map that cannot be backed up."
+          ],
+          "next": {
+            "title": "Next steps",
+            "items": [
+              "Test the calculator with customers and adjust the usage figures.",
+              "Measure how many messages arrive with a plan and a town.",
+              "Replace the stock photo with real photos of their towers and people."
             ]
           }
         },

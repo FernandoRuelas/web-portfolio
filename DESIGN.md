@@ -170,6 +170,7 @@ A neutral cool platform carrying four flat signal colors, one per line, plus per
 ### Tertiary
 - **Contact Violet** (`line-contact`; dark `line-contact-dark`): the line of the Contact station and the end-of-line dot in the footer.
 - **Gestiona Magenta** (`--l-case-gestiona`, `#b4236b`; dark `#ff7fb2`): the Gestiona case's own line.
+- **RED1 Red** (`--l-case-red1`, `#cf1010`; dark `#ff7065`): the RED1 case's own line.
 - **TPM Teal** (`line-case-tpm`): the TPM Plus case's own line on its card and on its case page. Per-case lines are a system rule (each case is its own line); this one is a raw value in `src/data/cases.js` with no dark counterpart yet.
 
 ### Neutral
@@ -220,7 +221,7 @@ Headings use `text-wrap: balance`, paragraphs and list items `text-wrap: pretty`
 
 Single centered column, max 1320px, with a fluid gutter of clamp(20px, 4vw, 56px). Stations are separated by a top padding of clamp(88px, 11vw, 152px) and scroll-anchor 72px below the sticky header. Content is left aligned. The station subtitle indents 70px so it sits under the title, past the disc; the indent drops to 0 below 600px.
 
-Grids are intrinsic: cases are full-width panels (1.15fr text / 1fr preview) that stack with `position: sticky` from 960px wide and 680px tall, and simply follow each other below that; project tiles form a six-column mosaic (first tile 4 columns by 2 rows, the rest 2, the last two 3), two columns from 600px and one below, 32px by 24px gaps. The hero is a 1.55fr / 1fr split with the roundel portrait on the right; below 960px it stacks with the roundel first at 280px. Achievements run four across on the route, two across without the route below 960px, and one column with a vertical route below 600px. Contact is 1.4fr form / 1fr panel, stacking below 960px.
+Grids are intrinsic: cases are full-width panels (1.15fr text / 1fr preview) that stack with `position: sticky` from 960px wide and 680px tall, and simply follow each other below that; project tiles form a six-column mosaic (first tile 4 columns by 2 rows, the next two 2, the last four 3), two columns from 600px and one below, 32px by 24px gaps. The hero is a 1.55fr / 1fr split with the roundel portrait on the right; below 960px it stacks with the roundel first at 280px. Achievements run four across on the route, two across without the route below 960px, and one column with a vertical route below 600px. Contact is 1.4fr form / 1fr panel, stacking below 960px.
 
 Breakpoints follow Vuetify: 600px (sm) and 960px (md). The header line map appears at md and up; below it a drawer shows the same stations as a vertical line.
 
